@@ -1,0 +1,3316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>unheard — Letras para canciones poco conocidas</title>
+
+  <!-- Brand Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128' fill='none'%3E%3Crect x='6' y='6' width='116' height='116' rx='28' fill='%23141316' stroke='%23E89B4C' stroke-opacity='0.35' stroke-width='3'/%3E%3Ccircle cx='64' cy='64' r='46' stroke='%2329262E' stroke-width='2'/%3E%3Cpath d='M43 44V67C43 78.598 52.402 88 64 88C75.598 88 85 78.598 85 67V54' stroke='%23E89B4C' stroke-width='9.5' stroke-linecap='round'/%3E%3Crect x='53' y='56' width='5.5' height='16' rx='2.75' fill='%23F3EFEA'/%3E%3Crect x='61.25' y='48' width='5.5' height='27' rx='2.75' fill='%23E89B4C'/%3E%3Crect x='69.5' y='59' width='5.5' height='12' rx='2.75' fill='%23F3EFEA'/%3E%3Ccircle cx='85' cy='39.5' r='5.5' fill='%23F8C587'/%3E%3C/svg%3E"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Instrument Serif (Warm Editorial), Outfit (Clean Human UI), JetBrains Mono (Timestamps & Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Material Symbols Rounded -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..24,400,1,0"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================================================
+       UNHEARD v1 — NATURAL EDITORIAL & ACOUSTIC DESIGN SYSTEM
+       Calm, human, uncluttered surfaces focused on music & lyric editing.
+       ========================================================================= */
+    :root {
+      /* Theme 1: Ámbar Cálido (Default) */
+      --bg-canvas: #0f0f11;
+      --bg-surface: #161619;
+      --bg-subtle: #1d1d21;
+      --bg-input: #111114;
+
+      --ink-primary: #f2efe9;
+      --ink-secondary: #a29ea8;
+      --ink-muted: #6c6873;
+
+      --border-soft: rgba(242, 239, 233, 0.08);
+      --border-medium: rgba(242, 239, 233, 0.14);
+
+      --accent: #e59a4c;
+      --accent-bright: #f7c78e;
+      --accent-ink: #1a1106;
+      --accent-soft: rgba(229, 154, 76, 0.12);
+      --accent-border: rgba(229, 154, 76, 0.32);
+
+      --status-ok: #6bc28e;
+      --status-danger: #e46c6c;
+      --status-danger-bg: rgba(228, 108, 108, 0.09);
+
+      --card-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Theme 2: Terracota */
+    [data-theme="oxide"] {
+      --bg-canvas: #100e0f;
+      --bg-surface: #181517;
+      --bg-subtle: #211c1f;
+      --bg-input: #120f11;
+
+      --ink-primary: #f4ecee;
+      --ink-secondary: #a89ca1;
+      --ink-muted: #72656a;
+
+      --border-soft: rgba(244, 236, 238, 0.08);
+      --border-medium: rgba(244, 236, 238, 0.14);
+
+      --accent: #dc6d58;
+      --accent-bright: #f3a090;
+      --accent-ink: #1d0905;
+      --accent-soft: rgba(220, 109, 88, 0.12);
+      --accent-border: rgba(220, 109, 88, 0.32);
+    }
+
+    /* Theme 3: Papel Claro */
+    [data-theme="paper"] {
+      --bg-canvas: #f5f2eb;
+      --bg-surface: #fcfbf8;
+      --bg-subtle: #eee9df;
+      --bg-input: #f2ede4;
+
+      --ink-primary: #1b1a1d;
+      --ink-secondary: #5e5a63;
+      --ink-muted: #8e8993;
+
+      --border-soft: rgba(27, 26, 29, 0.08);
+      --border-medium: rgba(27, 26, 29, 0.15);
+
+      --accent: #c25724;
+      --accent-bright: #9e4115;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(194, 87, 36, 0.1);
+      --accent-border: rgba(194, 87, 36, 0.28);
+
+      --status-ok: #277d4d;
+      --status-danger: #c43a3a;
+      --status-danger-bg: rgba(196, 58, 58, 0.08);
+
+      --card-shadow: 0 8px 24px -12px rgba(32, 26, 18, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Instrument Serif', Georgia, serif;
+    }
+
+    .font-mono-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Clean Natural Cards */
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      transition: background-color 0.25s ease, border-color 0.2s ease;
+    }
+
+    .input-field {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      color: var(--ink-primary);
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .input-field:focus-within,
+    .input-field:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    /* Gentle Interactive Buttons */
+    .btn-gentle {
+      transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, opacity 0.18s ease;
+    }
+    .btn-gentle:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+    .btn-gentle:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Scrollbars */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .clean-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .clean-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .clean-scroll::-webkit-scrollbar-thumb {
+      background: var(--border-medium);
+      border-radius: 9999px;
+    }
+
+    .material-symbols-rounded {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      user-select: none;
+      line-height: 1;
+    }
+
+    /* Subtle Platter Rotation */
+    .platter-disc {
+      transform-origin: 50px 50px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .brand-btn:hover .platter-disc {
+      transform: rotate(24deg);
+    }
+    @keyframes gentleSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .is-spinning {
+      animation: gentleSpin 4.5s linear infinite;
+      transform-origin: 50px 50px;
+    }
+
+    /* Soundwave Equalizer Animation */
+    @keyframes waveBarA {
+      0%, 100% { transform: scaleY(0.3); }
+      50% { transform: scaleY(1); }
+    }
+    @keyframes waveBarB {
+      0%, 100% { transform: scaleY(0.85); }
+      50% { transform: scaleY(0.28); }
+    }
+    @keyframes waveBarC {
+      0%, 100% { transform: scaleY(0.45); }
+      40% { transform: scaleY(0.95); }
+      80% { transform: scaleY(0.3); }
+    }
+    .wave-bar { transform-origin: bottom; }
+    .wave-1 { animation: waveBarA 0.9s ease-in-out infinite; }
+    .wave-2 { animation: waveBarB 0.75s ease-in-out infinite; }
+    .wave-3 { animation: waveBarC 0.95s ease-in-out infinite; }
+    .wave-4 { animation: waveBarA 0.7s ease-in-out infinite 0.15s; }
+
+    /* Natural Sliders (Player Scrubber & -5..+5 Offset Slider) */
+    input[type="range"].natural-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: var(--bg-subtle);
+      height: 5px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].natural-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      background: var(--accent);
+      cursor: pointer;
+      border: 2px solid var(--bg-surface);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      transition: transform 0.14s ease;
+    }
+    input[type="range"].natural-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.16);
+    }
+    input[type="range"].natural-slider::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      background: var(--accent);
+      cursor: pointer;
+      border: 2px solid var(--bg-surface);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Lyric Sheet Rows — Spacious, calm, effortless to edit */
+    .verse-row {
+      border-radius: 11px;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .verse-row:hover {
+      background-color: var(--bg-subtle);
+    }
+    .verse-row:focus-within {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-medium);
+    }
+    .verse-row.is-active-verse {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+    .verse-row .verse-tools {
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .verse-row:hover .verse-tools,
+    .verse-row:focus-within .verse-tools {
+      opacity: 1;
+    }
+    @media (hover: none) {
+      .verse-row .verse-tools {
+        opacity: 1;
+      }
+    }
+
+    /* Auto-growing verse textarea */
+    .verse-textarea {
+      resize: none;
+      overflow: hidden;
+      line-height: 1.5;
+      background: transparent;
+      color: var(--ink-primary);
+    }
+    .verse-textarea:focus {
+      outline: none;
+    }
+
+    /* Karaoke Word Highlight inside Live Monitor */
+    .karaoke-word {
+      transition: color 0.12s ease, opacity 0.12s ease;
+    }
+    .karaoke-word-sung {
+      color: var(--ink-primary);
+      opacity: 1;
+    }
+    .karaoke-word-current {
+      color: var(--accent);
+      opacity: 1;
+    }
+    .karaoke-word-upcoming {
+      color: var(--ink-secondary);
+      opacity: 0.45;
+    }
+
+    /* Mobile Tab Visibility (<1024px) */
+    @media (max-width: 1023px) {
+      .mobile-hidden {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-[#e59a4c]/25">
+
+  <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-28 lg:pb-12">
+
+    <!-- =======================================================================
+         HEADER — Simple, human, uncluttered
+         ======================================================================= -->
+    <header class="flex items-center justify-between gap-4 mb-6">
+      <div class="flex items-center gap-3 min-w-0">
+        <button
+          id="brandLogoBtn"
+          type="button"
+          title="unheard"
+          class="brand-btn btn-gentle shrink-0 w-11 h-11 flex items-center justify-center rounded-xl cursor-pointer"
+        >
+          <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="3" y="3" width="94" height="94" rx="22" style="fill: var(--bg-surface); stroke: var(--border-medium);" stroke-width="2" />
+            <g id="headerPlatterDisc" class="platter-disc">
+              <circle cx="50" cy="50" r="37" style="fill: var(--bg-input); stroke: var(--border-soft);" stroke-width="1.5" />
+              <circle cx="50" cy="50" r="31" style="stroke: var(--accent);" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="4 3" />
+            </g>
+            <path
+              d="M 34 35 L 34 52.5 C 34 61.336 41.163 68.5 50 68.5 C 58.837 68.5 66 61.336 66 52.5 L 66 42.5"
+              style="stroke: var(--accent);"
+              stroke-width="7.4"
+              stroke-linecap="round"
+            />
+            <rect x="41.5" y="44" width="4.3" height="12.5" rx="2.15" style="fill: var(--ink-primary);" />
+            <rect x="47.85" y="38" width="4.3" height="20.5" rx="2.15" style="fill: var(--accent);" />
+            <rect x="54.2" y="46.5" width="4.3" height="9.2" rx="2.15" style="fill: var(--ink-primary);" />
+            <circle cx="66" cy="31" r="4.2" style="fill: var(--accent-bright);" />
+          </svg>
+        </button>
+
+        <div class="min-w-0">
+          <div class="flex items-baseline gap-2">
+            <h1 class="text-xl font-bold tracking-tight leading-none">unheard</h1>
+            <span class="text-xs font-medium" style="color: var(--ink-muted);">v1.0</span>
+          </div>
+          <p class="text-sm leading-snug mt-0.5 truncate" style="color: var(--ink-secondary);">
+            Letras para <span class="font-serif-editorial italic text-base" style="color: var(--accent);">canciones poco conocidas</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="quickApiShortcutBtn"
+          type="button"
+          class="btn-gentle h-9 px-3.5 rounded-full border text-xs font-medium flex items-center gap-2 cursor-pointer"
+          style="background-color: var(--bg-surface); border-color: var(--border-medium); color: var(--ink-primary);"
+        >
+          <span id="settingsDot" class="w-2 h-2 rounded-full" style="background-color: var(--accent);"></span>
+          <span id="apiStatusPillLabel" class="truncate max-w-[140px] sm:max-w-none">Configurar Gemini</span>
+        </button>
+
+        <button
+          id="openSettingsBtn"
+          type="button"
+          aria-label="Ajustes"
+          title="Ajustes y tema"
+          class="btn-gentle w-9 h-9 rounded-full border flex items-center justify-center cursor-pointer"
+          style="background-color: var(--bg-surface); border-color: var(--border-medium); color: var(--ink-secondary);"
+        >
+          <span class="material-symbols-rounded text-[19px]">tune</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- =======================================================================
+         TWO-COLUMN WORKSPACE
+         Left (5 cols): Song Input + Synced Player & Karaoke Monitor
+         Right (7 cols): Lyric Sheet Editor & Export
+         ======================================================================= -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- =====================================================================
+           LEFT COLUMN: SONG SOURCE + PLAYER MONITOR
+           ===================================================================== -->
+      <div class="lg:col-span-5 space-y-5">
+
+        <!-- SONG SOURCE CARD -->
+        <section id="view-enlace" class="space-y-4">
+          <div class="surface-card p-5 space-y-3.5">
+            <!-- YouTube Link or Local Audio Input -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="ytUrlInput" class="text-xs font-medium" style="color: var(--ink-secondary);">
+                  Enlace de YouTube o archivo de audio
+                </label>
+                <button
+                  id="attachAudioBtn"
+                  type="button"
+                  class="btn-gentle text-xs font-medium flex items-center gap-1 cursor-pointer hover:underline"
+                  style="color: var(--accent);"
+                >
+                  <span class="material-symbols-rounded text-[15px]">audio_file</span>
+                  <span id="attachAudioLabel">Subir audio local</span>
+                </button>
+                <input
+                  id="localAudioInput"
+                  type="file"
+                  accept="audio/*,video/mp4,video/webm,.mp3,.flac,.m4a,.wav,.ogg,.opus"
+                  class="hidden"
+                />
+              </div>
+
+              <div class="input-field flex items-center gap-2 px-3 py-2.5">
+                <span class="material-symbols-rounded text-[18px] shrink-0" style="color: var(--ink-muted);">link</span>
+                <input
+                  id="ytUrlInput"
+                  type="url"
+                  placeholder="https://youtube.com/watch?v=..."
+                  class="w-full bg-transparent text-sm focus:outline-none placeholder:opacity-45"
+                  style="color: var(--ink-primary);"
+                />
+                <button
+                  id="clearUrlBtn"
+                  type="button"
+                  title="Limpiar enlace"
+                  aria-label="Limpiar enlace"
+                  class="hidden btn-gentle shrink-0 w-6 h-6 rounded-full items-center justify-center cursor-pointer"
+                  style="background-color: var(--bg-subtle); color: var(--ink-secondary);"
+                >
+                  <span class="material-symbols-rounded text-[14px]">close</span>
+                </button>
+              </div>
+
+              <!-- Active Local Audio Pill (Shown when user attaches an MP3/FLAC/etc.) -->
+              <div
+                id="localAudioBadge"
+                class="hidden mt-2 px-3 py-1.5 rounded-lg border text-xs items-center justify-between gap-2"
+                style="background-color: var(--accent-soft); border-color: var(--accent-border); color: var(--ink-primary);"
+              >
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="material-symbols-rounded text-[16px] shrink-0" style="color: var(--accent);">music_note</span>
+                  <span id="localAudioName" class="truncate font-medium">audio.mp3</span>
+                </div>
+                <button
+                  id="removeLocalAudioBtn"
+                  type="button"
+                  title="Quitar audio local"
+                  class="btn-gentle shrink-0 text-xs opacity-75 hover:opacity-100 cursor-pointer"
+                  style="color: var(--ink-secondary);"
+                >
+                  Quitar
+                </button>
+              </div>
+            </div>
+
+            <!-- Title, Artist & Language -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input
+                id="trackTitleInput"
+                type="text"
+                placeholder="Título de la canción"
+                aria-label="Título de la canción"
+                class="input-field w-full px-3 py-2 text-xs placeholder:opacity-50"
+              />
+              <input
+                id="trackArtistInput"
+                type="text"
+                placeholder="Artista"
+                aria-label="Artista"
+                class="input-field w-full px-3 py-2 text-xs placeholder:opacity-50"
+              />
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              <select
+                id="languageSelect"
+                aria-label="Idioma de la canción"
+                class="input-field sm:w-44 px-3 py-2.5 text-xs font-medium cursor-pointer shrink-0"
+              >
+                <option value="auto">Idioma automático</option>
+                <option value="es">Español</option>
+                <option value="en">Inglés</option>
+                <option value="ja">Japonés (Romaji + Original)</option>
+                <option value="pt">Portugués</option>
+                <option value="ko">Coreano</option>
+                <option value="fr">Francés</option>
+                <option value="it">Italiano</option>
+              </select>
+
+              <button
+                id="generateBtn"
+                type="button"
+                class="btn-gentle flex-1 py-2.5 px-4 rounded-[11px] font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                style="background-color: var(--accent); color: var(--accent-ink);"
+              >
+                <span id="generateIcon" class="material-symbols-rounded text-[18px]">auto_awesome</span>
+                <span id="generateLoader" class="hidden items-end gap-[2.5px] h-3.5">
+                  <span class="w-[2.5px] h-full rounded-full wave-bar wave-1" style="background-color: var(--accent-ink);"></span>
+                  <span class="w-[2.5px] h-full rounded-full wave-bar wave-2" style="background-color: var(--accent-ink);"></span>
+                  <span class="w-[2.5px] h-full rounded-full wave-bar wave-3" style="background-color: var(--accent-ink);"></span>
+                  <span class="w-[2.5px] h-full rounded-full wave-bar wave-4" style="background-color: var(--accent-ink);"></span>
+                </span>
+                <span id="generateLabel">Transcribir letra</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- API Error Diagnostic Banner (Hidden unless needed) -->
+          <div
+            id="apiErrorBanner"
+            role="alert"
+            class="hidden rounded-2xl p-4 border space-y-2"
+            style="background-color: var(--status-danger-bg); border-color: rgba(228, 108, 108, 0.32);"
+          >
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="material-symbols-rounded text-[18px] shrink-0" style="color: var(--status-danger);">error</span>
+                <h2 id="apiErrorTitle" class="text-xs font-semibold truncate">No se pudo transcribir</h2>
+              </div>
+              <button
+                id="closeErrorBannerBtn"
+                type="button"
+                aria-label="Cerrar aviso"
+                class="btn-gentle shrink-0 w-6 h-6 rounded-full flex items-center justify-center cursor-pointer"
+                style="color: var(--ink-secondary);"
+              >
+                <span class="material-symbols-rounded text-[15px]">close</span>
+              </button>
+            </div>
+            <p id="apiErrorHint" class="text-xs leading-relaxed" style="color: var(--ink-secondary);"></p>
+            <pre
+              id="apiErrorRaw"
+              class="text-[11px] font-mono-time p-2.5 rounded-xl overflow-x-auto whitespace-pre-wrap break-words"
+              style="background-color: var(--bg-input); color: var(--status-danger);"
+            ></pre>
+          </div>
+        </section>
+
+        <!-- PLAYER & LIVE KARAOKE MONITOR -->
+        <section id="view-preview" class="mobile-hidden">
+          <div class="surface-card overflow-hidden">
+
+            <!-- Hidden HTML5 Audio Element for Local Audio Sync -->
+            <audio id="htmlAudioPlayer" preload="metadata" class="hidden"></audio>
+
+            <!-- Visual Stage (YouTube Player / Cover Art / Local Audio Visualizer) -->
+            <div
+              id="videoStage"
+              class="relative w-full aspect-video flex flex-col items-center justify-center p-6 text-center"
+              style="background-color: var(--bg-input);"
+            >
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Subtle Source Status Strip (Only shown when video/audio loaded) -->
+            <div
+              id="playerSourceBar"
+              class="hidden px-4 py-2 border-t flex items-center justify-between gap-2 text-xs"
+              style="border-color: var(--border-soft); background-color: var(--bg-subtle); color: var(--ink-secondary);"
+            >
+              <span id="playerSourceNote" class="truncate text-[11px]">Listo para sincronizar</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <button
+                  id="quickLoadAudioSyncBtn"
+                  type="button"
+                  class="btn-gentle text-[11px] font-medium hover:underline cursor-pointer"
+                  style="color: var(--accent);"
+                >
+                  Usar audio local
+                </button>
+                <a
+                  id="openYtExternalLink"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hidden btn-gentle text-[11px] font-medium items-center gap-0.5 hover:underline"
+                  style="color: var(--ink-secondary);"
+                >
+                  YouTube <span class="material-symbols-rounded text-[13px]">north_east</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Unified Playback Transport Bar (Controls YouTube API, Local Audio, or Guide Clock) -->
+            <div class="px-4 py-3.5 border-t flex items-center gap-3" style="border-color: var(--border-soft);">
+              <button
+                id="playToggleBtn"
+                type="button"
+                aria-label="Reproducir o pausar"
+                class="btn-gentle w-9 h-9 rounded-full flex items-center justify-center cursor-pointer shrink-0"
+                style="background-color: var(--accent); color: var(--accent-ink);"
+              >
+                <span id="playToggleIcon" class="material-symbols-rounded text-[21px]">play_arrow</span>
+              </button>
+
+              <div class="flex-1 min-w-0">
+                <input
+                  id="timelineScrubber"
+                  type="range"
+                  min="0"
+                  max="60"
+                  step="0.05"
+                  value="0"
+                  aria-label="Progreso de la canción"
+                  class="natural-slider w-full cursor-pointer block"
+                />
+              </div>
+
+              <div class="font-mono-time text-[11px] shrink-0" style="color: var(--ink-secondary);">
+                <span id="currentTimeLabel" style="color: var(--ink-primary);">00:00.0</span>
+                <span class="opacity-45">/</span>
+                <span id="durationTimeLabel">01:00.0</span>
+              </div>
+            </div>
+
+            <!-- Live Karaoke Stage (Word-by-Word & Verse-by-Verse) -->
+            <div class="px-5 py-5 border-t" style="border-color: var(--border-soft); background-color: var(--bg-input);">
+              <div
+                id="previewCurrentLine"
+                class="font-serif-editorial italic text-2xl sm:text-[27px] leading-snug min-h-[36px]"
+                style="color: var(--ink-primary);"
+              >
+                La letra sincronizada aparecerá aquí
+              </div>
+              <p
+                id="previewNextLine"
+                class="text-xs mt-2 min-h-[18px] truncate"
+                style="color: var(--ink-muted);"
+              >
+                Reproduce la canción para comprobar cada verso en tiempo real.
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+
+      <!-- =====================================================================
+           RIGHT COLUMN: NATURAL LYRIC SHEET & CALIBRATION
+           ===================================================================== -->
+      <section id="view-letras" class="lg:col-span-7 mobile-hidden">
+        <div class="surface-card flex flex-col min-h-[580px] lg:min-h-[670px]">
+
+          <!-- Top Bar: Format Selector + Optional [ti/ar] Headers + Editor View Mode -->
+          <div class="p-4 sm:px-5 border-b flex flex-wrap items-center justify-between gap-3" style="border-color: var(--border-soft);">
+            <!-- Format Selector (Clean 3 modes: LRC Estándar, Word-Sync, Texto) -->
+            <div
+              role="tablist"
+              aria-label="Formato de letra"
+              class="flex items-center p-1 rounded-xl border"
+              style="background-color: var(--bg-input); border-color: var(--border-soft);"
+            >
+              <button
+                type="button"
+                data-profile="standard"
+                class="profile-chip btn-gentle px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer"
+              >
+                LRC Estándar
+              </button>
+              <button
+                type="button"
+                data-profile="wordsync"
+                class="profile-chip btn-gentle px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer"
+              >
+                Word-Sync
+              </button>
+              <button
+                type="button"
+                data-profile="plain"
+                class="profile-chip btn-gentle px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer"
+              >
+                Texto
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2.5 ml-auto">
+              <!-- Optional Metadata Headers Switch ([ti:], [ar:], [by:]) -->
+              <button
+                id="metadataToggleBtn"
+                type="button"
+                role="switch"
+                aria-checked="false"
+                title="Incluir u ocultar etiquetas [ti:], [ar:], [by:] al inicio del archivo .lrc"
+                class="btn-gentle px-2.5 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-2 cursor-pointer"
+                style="background-color: var(--bg-input); border-color: var(--border-soft); color: var(--ink-secondary);"
+              >
+                <span>Etiquetas <code class="font-mono-time text-[11px]">[ti/ar]</code></span>
+                <span
+                  id="metadataSwitchTrack"
+                  class="w-7 h-4 rounded-full p-0.5 flex items-center transition-colors"
+                  style="background-color: var(--bg-subtle);"
+                >
+                  <span
+                    id="metadataSwitchThumb"
+                    class="w-3 h-3 rounded-full transition-transform"
+                    style="background-color: var(--ink-muted);"
+                  ></span>
+                </span>
+              </button>
+
+              <!-- Switch between Comfortable Verse Sheet and Raw .LRC Code -->
+              <div
+                class="flex items-center p-1 rounded-xl border"
+                style="background-color: var(--bg-input); border-color: var(--border-soft);"
+              >
+                <button
+                  id="tabVisualBtn"
+                  type="button"
+                  class="btn-gentle px-3 py-1 rounded-lg text-xs font-medium cursor-pointer"
+                >
+                  Versos
+                </button>
+                <button
+                  id="tabRawBtn"
+                  type="button"
+                  class="btn-gentle px-3 py-1 rounded-lg text-xs font-medium cursor-pointer"
+                >
+                  Código
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Global Time Calibration Slider (-5.0s to +5.0s) -->
+          <div class="px-4 sm:px-5 py-3 border-b flex flex-wrap items-center gap-3" style="border-color: var(--border-soft); background-color: var(--bg-subtle);">
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="material-symbols-rounded text-[17px]" style="color: var(--accent);">tune</span>
+              <label for="offsetSlider" class="text-xs font-medium" style="color: var(--ink-secondary);">
+                Sincronía global
+              </label>
+            </div>
+
+            <div class="flex items-center gap-2.5 flex-1 min-w-[190px]">
+              <span class="font-mono-time text-[11px]" style="color: var(--ink-muted);">-5s</span>
+              <input
+                id="offsetSlider"
+                type="range"
+                min="-5"
+                max="5"
+                step="0.05"
+                value="0"
+                class="natural-slider flex-1 cursor-pointer"
+              />
+              <span class="font-mono-time text-[11px]" style="color: var(--ink-muted);">+5s</span>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0 ml-auto sm:ml-0">
+              <button
+                id="offsetMinusFineBtn"
+                type="button"
+                title="Adelantar 0.05s"
+                class="btn-gentle w-6 h-6 rounded-md border flex items-center justify-center text-xs font-mono-time cursor-pointer"
+                style="background-color: var(--bg-surface); border-color: var(--border-soft); color: var(--ink-secondary);"
+              >
+                -
+              </button>
+              <span
+                id="offsetBadge"
+                class="font-mono-time text-xs font-medium min-w-[54px] text-center"
+                style="color: var(--accent);"
+              >
+                0.00s
+              </span>
+              <button
+                id="offsetPlusFineBtn"
+                type="button"
+                title="Retrasar 0.05s"
+                class="btn-gentle w-6 h-6 rounded-md border flex items-center justify-center text-xs font-mono-time cursor-pointer"
+                style="background-color: var(--bg-surface); border-color: var(--border-soft); color: var(--ink-secondary);"
+              >
+                +
+              </button>
+              <button
+                id="offsetResetBtn"
+                type="button"
+                title="Restablecer a 0.00s"
+                class="hidden btn-gentle px-2 py-0.5 rounded-md text-[11px] font-medium cursor-pointer"
+                style="background-color: var(--accent-soft); color: var(--accent);"
+              >
+                0s
+              </button>
+            </div>
+          </div>
+
+          <!-- AI Listening State -->
+          <div id="loadingPanel" class="hidden flex-1 flex-col items-center justify-center py-20 px-6 text-center">
+            <div
+              class="w-16 h-16 mb-4 rounded-2xl border flex items-end justify-center gap-1.5 p-3.5"
+              style="background-color: var(--bg-input); border-color: var(--accent-border);"
+            >
+              <span class="w-1.5 h-full rounded-full wave-bar wave-1" style="background-color: var(--accent);"></span>
+              <span class="w-1.5 h-full rounded-full wave-bar wave-2" style="background-color: var(--accent-bright);"></span>
+              <span class="w-1.5 h-full rounded-full wave-bar wave-3" style="background-color: var(--accent);"></span>
+              <span class="w-1.5 h-full rounded-full wave-bar wave-4" style="background-color: var(--ink-primary);"></span>
+            </div>
+            <p class="font-serif-editorial italic text-2xl" style="color: var(--ink-primary);">
+              Escuchando la canción con calma...
+            </p>
+            <p id="loadingSubtext" class="text-xs mt-1.5 max-w-sm" style="color: var(--ink-secondary);">
+              Detectando cada verso y el ritmo real de cada palabra.
+            </p>
+          </div>
+
+          <!-- Visual Lyric Sheet Container -->
+          <div
+            id="visualLyricsContainer"
+            class="flex-1 overflow-y-auto clean-scroll p-3 sm:p-4 space-y-1 max-h-[470px] lg:max-h-[510px]"
+          >
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Raw LRC Code Textarea -->
+          <div id="rawEditorWrapper" class="hidden flex-1 flex flex-col p-4">
+            <textarea
+              id="rawLyricsTextarea"
+              spellcheck="false"
+              aria-label="Código LRC"
+              class="input-field flex-1 w-full min-h-[430px] p-4 font-mono-time text-xs sm:text-[13px] leading-relaxed resize-none clean-scroll"
+              placeholder="[00:00.00] Pega aquí un código .lrc o genera uno desde una canción..."
+            ></textarea>
+          </div>
+
+          <!-- Bottom Bar: Helpful Editing Actions & Export -->
+          <div class="px-4 sm:px-5 py-3.5 border-t flex flex-wrap items-center justify-between gap-3" style="border-color: var(--border-soft);">
+            <div class="flex items-center gap-2">
+              <button
+                id="addLineBtn"
+                type="button"
+                class="btn-gentle px-3 py-2 rounded-xl border text-xs font-medium flex items-center gap-1.5 cursor-pointer"
+                style="background-color: var(--bg-input); border-color: var(--border-medium); color: var(--ink-primary);"
+              >
+                <span class="material-symbols-rounded text-[16px]">add</span>
+                Añadir verso
+              </button>
+
+              <button
+                id="undoBtn"
+                type="button"
+                disabled
+                title="Deshacer último cambio (Ctrl+Z)"
+                class="btn-gentle px-2.5 py-2 rounded-xl border text-xs font-medium flex items-center gap-1 cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
+                style="background-color: transparent; border-color: var(--border-soft); color: var(--ink-secondary);"
+              >
+                <span class="material-symbols-rounded text-[15px]">undo</span>
+                <span class="hidden sm:inline">Deshacer</span>
+              </button>
+
+              <span id="lineCountBadge" class="text-xs pl-1" style="color: var(--ink-muted);">
+                0 versos
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2 ml-auto">
+              <button
+                id="clearLyricsBtn"
+                type="button"
+                title="Vaciar letra"
+                class="btn-gentle p-2 rounded-xl text-xs flex items-center justify-center cursor-pointer opacity-70 hover:opacity-100"
+                style="color: var(--ink-muted);"
+              >
+                <span class="material-symbols-rounded text-[17px]">delete_sweep</span>
+              </button>
+
+              <button
+                id="copyLyricsBtn"
+                type="button"
+                class="btn-gentle px-3.5 py-2 rounded-xl border text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                style="background-color: var(--bg-subtle); border-color: var(--border-medium); color: var(--ink-primary);"
+              >
+                <span class="material-symbols-rounded text-[16px]">content_copy</span>
+                Copiar
+              </button>
+
+              <button
+                id="downloadLrcBtn"
+                type="button"
+                class="btn-gentle px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                style="background-color: var(--accent); color: var(--accent-ink);"
+              >
+                <span class="material-symbols-rounded text-[16px]">download</span>
+                Descargar .lrc
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       MOBILE BOTTOM NAVIGATION (<1024px)
+       ========================================================================= -->
+  <nav
+    aria-label="Secciones"
+    class="lg:hidden fixed bottom-0 inset-x-0 z-40 px-4 pb-3 pt-2 pointer-events-none flex justify-center"
+  >
+    <div
+      class="pointer-events-auto w-full max-w-sm rounded-2xl p-1.5 border shadow-2xl grid grid-cols-3 gap-1 backdrop-blur-md"
+      style="background-color: color-mix(in srgb, var(--bg-surface) 92%, transparent); border-color: var(--border-medium);"
+    >
+      <button
+        type="button"
+        data-nav-tab="enlace"
+        class="nav-item btn-gentle flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-semibold cursor-pointer"
+      >
+        <span class="material-symbols-rounded text-[17px]">music_note</span>
+        <span>Canción</span>
+      </button>
+      <button
+        type="button"
+        data-nav-tab="preview"
+        class="nav-item btn-gentle flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-semibold cursor-pointer"
+      >
+        <span class="material-symbols-rounded text-[17px]">play_circle</span>
+        <span>Monitor</span>
+      </button>
+      <button
+        type="button"
+        data-nav-tab="letras"
+        class="nav-item btn-gentle flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-semibold cursor-pointer"
+      >
+        <span class="material-symbols-rounded text-[17px]">lyrics</span>
+        <span>Letra</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =========================================================================
+       SETTINGS MODAL
+       ========================================================================= -->
+  <div
+    id="settingsModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="settingsModalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm"
+  >
+    <div
+      class="surface-card w-full max-w-md max-h-[88dvh] overflow-y-auto clean-scroll p-6 space-y-5"
+      style="border-color: var(--border-medium);"
+    >
+      <div class="flex items-center justify-between">
+        <h2 id="settingsModalTitle" class="text-base font-bold">Ajustes</h2>
+        <button
+          id="closeSettingsBtn"
+          type="button"
+          aria-label="Cerrar ajustes"
+          class="btn-gentle w-8 h-8 rounded-full flex items-center justify-center cursor-pointer"
+          style="background-color: var(--bg-subtle); color: var(--ink-primary);"
+        >
+          <span class="material-symbols-rounded text-[18px]">close</span>
+        </button>
+      </div>
+
+      <!-- Theme Picker -->
+      <div>
+        <label class="block text-xs font-medium mb-2" style="color: var(--ink-secondary);">
+          Tema visual
+        </label>
+        <div class="grid grid-cols-3 gap-2">
+          <button
+            type="button"
+            data-theme-pick="phosphor"
+            class="theme-pick-btn btn-gentle p-3 rounded-xl border-2 flex items-center gap-2 cursor-pointer"
+            style="background-color: #161619; border-color: var(--accent);"
+          >
+            <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background-color: #e59a4c;"></span>
+            <span class="text-xs font-medium text-[#f2efe9]">Ámbar</span>
+          </button>
+
+          <button
+            type="button"
+            data-theme-pick="oxide"
+            class="theme-pick-btn btn-gentle p-3 rounded-xl border-2 flex items-center gap-2 cursor-pointer"
+            style="background-color: #181517; border-color: transparent;"
+          >
+            <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background-color: #dc6d58;"></span>
+            <span class="text-xs font-medium text-[#f4ecee]">Terracota</span>
+          </button>
+
+          <button
+            type="button"
+            data-theme-pick="paper"
+            class="theme-pick-btn btn-gentle p-3 rounded-xl border-2 flex items-center gap-2 cursor-pointer"
+            style="background-color: #fcfbf8; border-color: transparent;"
+          >
+            <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background-color: #c25724;"></span>
+            <span class="text-xs font-medium text-[#1b1a1d]">Papel</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Gemini API -->
+      <div class="p-4 rounded-xl border space-y-3" style="background-color: var(--bg-input); border-color: var(--border-soft);">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold" style="color: var(--ink-primary);">Google Gemini (Principal)</span>
+          <a
+            href="https://aistudio.google.com/app/apikey"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs hover:underline"
+            style="color: var(--accent);"
+          >
+            Conseguir clave gratis ↗
+          </a>
+        </div>
+
+        <div>
+          <label for="primaryModelSelect" class="block text-[11px] mb-1" style="color: var(--ink-secondary);">Modelo</label>
+          <select
+            id="primaryModelSelect"
+            class="w-full px-3 py-2 rounded-lg text-xs font-medium cursor-pointer border focus:outline-none"
+            style="background-color: var(--bg-surface); border-color: var(--border-medium); color: var(--ink-primary);"
+          >
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Recomendado)</option>
+            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Más cuota diaria)</option>
+            <option value="gemini-2.5-pro">gemini-2.5-pro (Máxima precisión)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="apiKeyInput" class="block text-[11px] mb-1" style="color: var(--ink-secondary);">API Key</label>
+          <input
+            id="apiKeyInput"
+            type="password"
+            placeholder="AIzaSy..."
+            class="w-full px-3 py-2 rounded-lg text-xs font-mono-time border focus:outline-none"
+            style="background-color: var(--bg-surface); border-color: var(--border-medium); color: var(--ink-primary);"
+          />
+        </div>
+      </div>
+
+      <!-- Secondary Failover Gemini API -->
+      <div class="p-4 rounded-xl border space-y-3" style="background-color: var(--bg-input); border-color: var(--border-soft);">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold" style="color: var(--ink-secondary);">Modelo de respaldo (opcional)</span>
+          <span class="text-[11px]" style="color: var(--ink-muted);">Si se agota la cuota 429</span>
+        </div>
+
+        <div>
+          <select
+            id="secondaryModelSelect"
+            aria-label="Modelo de respaldo"
+            class="w-full px-3 py-2 rounded-lg text-xs font-medium cursor-pointer border focus:outline-none"
+            style="background-color: var(--bg-surface); border-color: var(--border-medium); color: var(--ink-primary);"
+          >
+            <option value="none">Desactivado</option>
+            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Más cuota diaria)</option>
+            <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+            <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+          </select>
+        </div>
+
+        <div>
+          <input
+            id="secondaryApiKeyInput"
+            type="password"
+            aria-label="API Key secundaria opcional"
+            placeholder="Segunda API Key (o vacío para usar la misma)"
+            class="w-full px-3 py-2 rounded-lg text-xs font-mono-time border focus:outline-none"
+            style="background-color: var(--bg-surface); border-color: var(--border-medium); color: var(--ink-primary);"
+          />
+        </div>
+      </div>
+
+      <p class="text-[11px] leading-relaxed" style="color: var(--ink-muted);">
+        Tus claves se guardan únicamente en este navegador (<code class="font-mono-time">localStorage</code>).
+      </p>
+
+      <button
+        id="saveSettingsBtn"
+        type="button"
+        class="btn-gentle w-full py-2.5 rounded-xl font-semibold text-sm cursor-pointer"
+        style="background-color: var(--accent); color: var(--accent-ink);"
+      >
+        Guardar
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       TOAST NOTIFICATION
+       ========================================================================= -->
+  <div
+    id="snackbar"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full border text-xs font-medium shadow-xl flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-200 translate-y-2 max-w-[90vw]"
+    style="background-color: var(--bg-subtle); border-color: var(--border-medium); color: var(--ink-primary);"
+  >
+    <span id="snackbarIcon" class="material-symbols-rounded text-[16px] shrink-0" style="color: var(--accent);">check_circle</span>
+    <span id="snackbarMsg" class="truncate">Listo</span>
+  </div>
+
+  <!-- =========================================================================
+       UNHEARD v1 APPLICATION LOGIC
+       ========================================================================= -->
+  <script>
+    (() => {
+      // -----------------------------------------------------------------------
+      // 1. PROFILES, STORAGE & STATE
+      // -----------------------------------------------------------------------
+      const PROFILES = {
+        standard: { name: 'LRC Estándar', mode: 'standard' },
+        wordsync: { name: 'Word-Sync', mode: 'wordsync' },
+        plain:    { name: 'Texto', mode: 'plain' }
+      };
+
+      const VALID_GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.5-pro'];
+      const VALID_THEMES = ['phosphor', 'oxide', 'paper'];
+      const LEGACY_THEME_MAP = { peach: 'phosphor', violet: 'oxide', moss: 'paper' };
+
+      let savedTheme = 'phosphor';
+      let savedIncludeHeaders = false;
+      let savedProfile = 'standard';
+      let savedPrimary = { model: 'gemini-2.5-flash', key: '' };
+      let savedSecondary = { model: 'none', key: '' };
+
+      try {
+        const rawTheme = localStorage.getItem('unheard_theme') || 'phosphor';
+        savedTheme = VALID_THEMES.includes(rawTheme) ? rawTheme : (LEGACY_THEME_MAP[rawTheme] || 'phosphor');
+
+        savedIncludeHeaders = localStorage.getItem('unheard_include_headers') === 'true';
+
+        const rawProfile = localStorage.getItem('unheard_profile') || 'standard';
+        if (PROFILES[rawProfile]) {
+          savedProfile = rawProfile;
+        } else if (rawProfile === 'archivetune') {
+          savedProfile = 'wordsync';
+        }
+
+        const legacyKey = localStorage.getItem('unheard_gemini_key') || '';
+        const storedPrimary = JSON.parse(localStorage.getItem('unheard_api_primary') || 'null');
+        const storedSecondary = JSON.parse(localStorage.getItem('unheard_api_secondary') || 'null');
+
+        if (storedPrimary && typeof storedPrimary === 'object') {
+          savedPrimary = {
+            model: VALID_GEMINI_MODELS.includes(storedPrimary.model) ? storedPrimary.model : 'gemini-2.5-flash',
+            key: (!storedPrimary.provider || storedPrimary.provider === 'gemini') ? (storedPrimary.key || '') : ''
+          };
+        } else if (legacyKey) {
+          savedPrimary.key = legacyKey;
+        }
+
+        if (storedSecondary && typeof storedSecondary === 'object') {
+          const isValidSecModel = storedSecondary.model === 'none' || VALID_GEMINI_MODELS.includes(storedSecondary.model);
+          const wasDisabled = storedSecondary.provider === 'none';
+          savedSecondary = {
+            model: wasDisabled ? 'none' : (isValidSecModel ? storedSecondary.model : 'gemini-2.5-flash-lite'),
+            key: (!storedSecondary.provider || storedSecondary.provider === 'gemini') ? (storedSecondary.key || '') : ''
+          };
+        }
+      } catch (_) {}
+
+      /**
+       * Lyric Line Schema:
+       * {
+       *   id: string,
+       *   baseTime: number (seconds, before global offset),
+       *   endTime: number | null (seconds, vocal release before offset),
+       *   text: string,
+       *   words: Array<{ baseTime: number, text: string }> | null  // Real acoustic word timings!
+       * }
+       */
+      const state = {
+        activeTab: 'enlace',
+        profile: savedProfile,
+        includeMetadataHeaders: savedIncludeHeaders,
+        viewMode: 'visual', // 'visual' | 'raw'
+
+        videoId: null,
+        autoFilledMetaForVideo: null,
+        ytEmbedBlockedReason: null, // null | 'file_protocol' | 'yt_error'
+        ytErrorCode: null,
+
+        localAudioFile: null,
+        localAudioUrl: null,
+
+        // Unified playback state ('youtube' | 'audio' | 'clock')
+        playbackMode: 'clock',
+        isPlaying: false,
+        currentTime: 0,
+        duration: 60,
+        syncTimer: null,
+
+        offsetSeconds: 0,
+        lyrics: [],
+        expandedWordRowId: null,
+        undoStack: [],
+
+        theme: savedTheme,
+        apiPrimary: savedPrimary,
+        apiSecondary: savedSecondary
+      };
+
+      // -----------------------------------------------------------------------
+      // 2. DOM ELEMENTS
+      // -----------------------------------------------------------------------
+      const els = {
+        brandLogoBtn: document.getElementById('brandLogoBtn'),
+        headerPlatterDisc: document.getElementById('headerPlatterDisc'),
+        ytUrlInput: document.getElementById('ytUrlInput'),
+        clearUrlBtn: document.getElementById('clearUrlBtn'),
+        attachAudioBtn: document.getElementById('attachAudioBtn'),
+        attachAudioLabel: document.getElementById('attachAudioLabel'),
+        localAudioInput: document.getElementById('localAudioInput'),
+        localAudioBadge: document.getElementById('localAudioBadge'),
+        localAudioName: document.getElementById('localAudioName'),
+        removeLocalAudioBtn: document.getElementById('removeLocalAudioBtn'),
+        trackTitleInput: document.getElementById('trackTitleInput'),
+        trackArtistInput: document.getElementById('trackArtistInput'),
+        languageSelect: document.getElementById('languageSelect'),
+        generateBtn: document.getElementById('generateBtn'),
+        generateIcon: document.getElementById('generateIcon'),
+        generateLoader: document.getElementById('generateLoader'),
+        generateLabel: document.getElementById('generateLabel'),
+        quickApiShortcutBtn: document.getElementById('quickApiShortcutBtn'),
+        apiStatusPillLabel: document.getElementById('apiStatusPillLabel'),
+
+        htmlAudioPlayer: document.getElementById('htmlAudioPlayer'),
+        videoStage: document.getElementById('videoStage'),
+        playerSourceBar: document.getElementById('playerSourceBar'),
+        playerSourceNote: document.getElementById('playerSourceNote'),
+        quickLoadAudioSyncBtn: document.getElementById('quickLoadAudioSyncBtn'),
+        openYtExternalLink: document.getElementById('openYtExternalLink'),
+
+        playToggleBtn: document.getElementById('playToggleBtn'),
+        playToggleIcon: document.getElementById('playToggleIcon'),
+        timelineScrubber: document.getElementById('timelineScrubber'),
+        currentTimeLabel: document.getElementById('currentTimeLabel'),
+        durationTimeLabel: document.getElementById('durationTimeLabel'),
+        previewCurrentLine: document.getElementById('previewCurrentLine'),
+        previewNextLine: document.getElementById('previewNextLine'),
+
+        metadataToggleBtn: document.getElementById('metadataToggleBtn'),
+        metadataSwitchTrack: document.getElementById('metadataSwitchTrack'),
+        metadataSwitchThumb: document.getElementById('metadataSwitchThumb'),
+
+        offsetSlider: document.getElementById('offsetSlider'),
+        offsetMinusFineBtn: document.getElementById('offsetMinusFineBtn'),
+        offsetPlusFineBtn: document.getElementById('offsetPlusFineBtn'),
+        offsetBadge: document.getElementById('offsetBadge'),
+        offsetResetBtn: document.getElementById('offsetResetBtn'),
+
+        lineCountBadge: document.getElementById('lineCountBadge'),
+        tabVisualBtn: document.getElementById('tabVisualBtn'),
+        tabRawBtn: document.getElementById('tabRawBtn'),
+        loadingPanel: document.getElementById('loadingPanel'),
+        loadingSubtext: document.getElementById('loadingSubtext'),
+        visualLyricsContainer: document.getElementById('visualLyricsContainer'),
+        rawEditorWrapper: document.getElementById('rawEditorWrapper'),
+        rawLyricsTextarea: document.getElementById('rawLyricsTextarea'),
+
+        addLineBtn: document.getElementById('addLineBtn'),
+        undoBtn: document.getElementById('undoBtn'),
+        clearLyricsBtn: document.getElementById('clearLyricsBtn'),
+        copyLyricsBtn: document.getElementById('copyLyricsBtn'),
+        downloadLrcBtn: document.getElementById('downloadLrcBtn'),
+
+        openSettingsBtn: document.getElementById('openSettingsBtn'),
+        closeSettingsBtn: document.getElementById('closeSettingsBtn'),
+        saveSettingsBtn: document.getElementById('saveSettingsBtn'),
+        settingsModal: document.getElementById('settingsModal'),
+        settingsDot: document.getElementById('settingsDot'),
+        primaryModelSelect: document.getElementById('primaryModelSelect'),
+        apiKeyInput: document.getElementById('apiKeyInput'),
+        secondaryModelSelect: document.getElementById('secondaryModelSelect'),
+        secondaryApiKeyInput: document.getElementById('secondaryApiKeyInput'),
+
+        apiErrorBanner: document.getElementById('apiErrorBanner'),
+        apiErrorTitle: document.getElementById('apiErrorTitle'),
+        apiErrorHint: document.getElementById('apiErrorHint'),
+        apiErrorRaw: document.getElementById('apiErrorRaw'),
+        closeErrorBannerBtn: document.getElementById('closeErrorBannerBtn'),
+
+        snackbar: document.getElementById('snackbar'),
+        snackbarIcon: document.getElementById('snackbarIcon'),
+        snackbarMsg: document.getElementById('snackbarMsg'),
+
+        profileChips: document.querySelectorAll('.profile-chip'),
+        navItems: document.querySelectorAll('.nav-item'),
+        tabViews: {
+          enlace: document.getElementById('view-enlace'),
+          preview: document.getElementById('view-preview'),
+          letras: document.getElementById('view-letras')
+        },
+        themePickBtns: document.querySelectorAll('.theme-pick-btn')
+      };
+
+      // -----------------------------------------------------------------------
+      // 3. UTILITIES: TIME, UNDO & TOASTS
+      // -----------------------------------------------------------------------
+      let uidCounter = 0;
+      function makeId() {
+        return `v_${Date.now().toString(36)}_${(++uidCounter).toString(36)}`;
+      }
+
+      function round2(n) {
+        return Math.round((Number(n) || 0) * 100) / 100;
+      }
+
+      function effectiveTime(baseTime) {
+        return Math.max(0, round2(baseTime + state.offsetSeconds));
+      }
+
+      function formatLrcTime(totalSeconds) {
+        const safe = Math.max(0, Number(totalSeconds) || 0);
+        const mins = Math.floor(safe / 60);
+        const secs = Math.floor(safe % 60);
+        const hundredths = Math.round((safe - Math.floor(safe)) * 100);
+        if (hundredths === 100) {
+          const carry = safe + 0.005;
+          return `${String(Math.floor(carry / 60)).padStart(2, '0')}:${String(Math.floor(carry % 60)).padStart(2, '0')}.00`;
+        }
+        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}.${String(hundredths).padStart(2, '0')}`;
+      }
+
+      function formatShortClock(totalSeconds) {
+        const safe = Math.max(0, Number(totalSeconds) || 0);
+        const mins = Math.floor(safe / 60);
+        const secs = Math.floor(safe % 60);
+        const tenths = Math.floor((safe - Math.floor(safe)) * 10);
+        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}.${tenths}`;
+      }
+
+      function parseTime(str) {
+        const match = String(str || '').trim().match(/^(\d{1,3}):(\d{1,2})(?:[.,](\d{1,3}))?$/);
+        if (!match) return null;
+        const mins = parseInt(match[1], 10);
+        const secs = parseInt(match[2], 10);
+        const fracRaw = match[3] || '0';
+        const frac = parseInt(fracRaw.padEnd(3, '0').slice(0, 3), 10) / 1000;
+        return mins * 60 + secs + frac;
+      }
+
+      function pushUndoSnapshot() {
+        const snapshot = JSON.stringify({
+          lyrics: state.lyrics,
+          offsetSeconds: state.offsetSeconds
+        });
+        if (state.undoStack.length && state.undoStack[state.undoStack.length - 1] === snapshot) return;
+        state.undoStack.push(snapshot);
+        if (state.undoStack.length > 30) state.undoStack.shift();
+        els.undoBtn.disabled = false;
+      }
+
+      function performUndo() {
+        if (!state.undoStack.length) return;
+        try {
+          const prev = JSON.parse(state.undoStack.pop());
+          state.lyrics = prev.lyrics || [];
+          setOffsetSeconds(prev.offsetSeconds || 0, { skipRender: true });
+          els.undoBtn.disabled = state.undoStack.length === 0;
+          refreshAllLyricViews();
+          showToast('Cambio deshecho', 'undo');
+        } catch (_) {}
+      }
+
+      let toastTimer = null;
+      function showToast(msg, icon = 'check_circle') {
+        els.snackbarMsg.textContent = msg;
+        els.snackbarIcon.textContent = icon;
+        els.snackbar.classList.remove('opacity-0', 'translate-y-2');
+        els.snackbar.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.snackbar.classList.add('opacity-0', 'translate-y-2');
+          els.snackbar.classList.remove('opacity-100', 'translate-y-0');
+        }, 2600);
+      }
+
+      // -----------------------------------------------------------------------
+      // 4. THEME, NAVIGATION & TOOLBAR CONTROLS
+      // -----------------------------------------------------------------------
+      function applyTheme(themeName) {
+        const clean = VALID_THEMES.includes(themeName) ? themeName : 'phosphor';
+        state.theme = clean;
+        if (clean === 'phosphor') {
+          document.documentElement.removeAttribute('data-theme');
+        } else {
+          document.documentElement.setAttribute('data-theme', clean);
+        }
+        try { localStorage.setItem('unheard_theme', clean); } catch (_) {}
+
+        els.themePickBtns.forEach((btn) => {
+          btn.style.borderColor = btn.dataset.themePick === clean ? 'var(--accent)' : 'transparent';
+        });
+      }
+
+      function updateApiStatusIndicators() {
+        const hasPrimary = Boolean(state.apiPrimary.key && state.apiPrimary.key.trim());
+        const secKey = (state.apiSecondary.key && state.apiSecondary.key.trim()) || (state.apiPrimary.key && state.apiPrimary.key.trim());
+        const hasSecondary = Boolean(state.apiSecondary.model && state.apiSecondary.model !== 'none' && secKey);
+
+        if (hasPrimary && hasSecondary) {
+          els.apiStatusPillLabel.textContent = `${state.apiPrimary.model} + respaldo`;
+          els.settingsDot.style.backgroundColor = 'var(--status-ok)';
+        } else if (hasPrimary) {
+          els.apiStatusPillLabel.textContent = state.apiPrimary.model;
+          els.settingsDot.style.backgroundColor = 'var(--status-ok)';
+        } else if (hasSecondary) {
+          els.apiStatusPillLabel.textContent = state.apiSecondary.model;
+          els.settingsDot.style.backgroundColor = 'var(--status-ok)';
+        } else {
+          els.apiStatusPillLabel.textContent = 'Configurar Gemini';
+          els.settingsDot.style.backgroundColor = 'var(--accent)';
+        }
+      }
+
+      function switchTab(tabName) {
+        if (!els.tabViews[tabName]) return;
+        state.activeTab = tabName;
+        Object.entries(els.tabViews).forEach(([key, section]) => {
+          if (key === tabName) section.classList.remove('mobile-hidden');
+          else section.classList.add('mobile-hidden');
+        });
+        els.navItems.forEach((btn) => {
+          const active = btn.dataset.navTab === tabName;
+          btn.style.backgroundColor = active ? 'var(--accent)' : 'transparent';
+          btn.style.color = active ? 'var(--accent-ink)' : 'var(--ink-secondary)';
+        });
+      }
+
+      function renderMetadataToggleUI() {
+        const on = state.includeMetadataHeaders;
+        const isPlain = PROFILES[state.profile].mode === 'plain';
+        els.metadataToggleBtn.disabled = isPlain;
+        els.metadataToggleBtn.style.opacity = isPlain ? '0.4' : '1';
+        els.metadataToggleBtn.setAttribute('aria-checked', String(on));
+        els.metadataSwitchTrack.style.backgroundColor = on ? 'var(--accent)' : 'var(--bg-subtle)';
+        els.metadataSwitchThumb.style.backgroundColor = on ? 'var(--accent-ink)' : 'var(--ink-muted)';
+        els.metadataSwitchThumb.style.transform = on ? 'translateX(12px)' : 'translateX(0px)';
+      }
+
+      function setProfile(profileKey) {
+        if (!PROFILES[profileKey]) return;
+        state.profile = profileKey;
+        try { localStorage.setItem('unheard_profile', profileKey); } catch (_) {}
+
+        els.profileChips.forEach((chip) => {
+          const active = chip.dataset.profile === profileKey;
+          chip.style.backgroundColor = active ? 'var(--accent)' : 'transparent';
+          chip.style.color = active ? 'var(--accent-ink)' : 'var(--ink-secondary)';
+        });
+
+        const ext = PROFILES[profileKey].mode === 'plain' ? '.txt' : '.lrc';
+        els.downloadLrcBtn.innerHTML = `<span class="material-symbols-rounded text-[16px]">download</span> Descargar ${ext}`;
+        renderMetadataToggleUI();
+        refreshAllLyricViews();
+      }
+
+      function setOffsetSeconds(val, { skipRender = false } = {}) {
+        const clamped = Math.max(-5, Math.min(5, Math.round((Number(val) || 0) * 20) / 20));
+        state.offsetSeconds = Object.is(clamped, -0) ? 0 : clamped;
+        els.offsetSlider.value = String(state.offsetSeconds);
+
+        const sign = state.offsetSeconds > 0 ? '+' : '';
+        els.offsetBadge.textContent = `${sign}${state.offsetSeconds.toFixed(2)}s`;
+        if (Math.abs(state.offsetSeconds) > 0.001) {
+          els.offsetResetBtn.classList.remove('hidden');
+        } else {
+          els.offsetResetBtn.classList.add('hidden');
+        }
+
+        if (!skipRender) {
+          updateVisibleTimestampsOnly();
+          els.rawLyricsTextarea.value = buildExportText();
+          updateKaraokeMonitor();
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // 5. YOUTUBE IFRAME API + LOCAL AUDIO + REAL-TIME SYNC ENGINE
+      // -----------------------------------------------------------------------
+      let ytApiReady = false;
+      let ytApiLoading = false;
+      let ytPlayer = null;
+      let ytPlayerReady = false;
+
+      function ensureYouTubeIframeApi() {
+        if (window.YT && window.YT.Player) {
+          ytApiReady = true;
+          return Promise.resolve(true);
+        }
+        if (ytApiLoading) {
+          return new Promise((resolve) => {
+            const check = setInterval(() => {
+              if (window.YT && window.YT.Player) {
+                clearInterval(check);
+                ytApiReady = true;
+                resolve(true);
+              }
+            }, 100);
+            setTimeout(() => { clearInterval(check); resolve(false); }, 7000);
+          });
+        }
+        ytApiLoading = true;
+        return new Promise((resolve) => {
+          const prevCallback = window.onYouTubeIframeAPIReady;
+          window.onYouTubeIframeAPIReady = () => {
+            ytApiReady = true;
+            if (typeof prevCallback === 'function') prevCallback();
+            resolve(true);
+          };
+          const tag = document.createElement('script');
+          tag.src = 'https://www.youtube.com/iframe_api';
+          tag.async = true;
+          tag.onerror = () => resolve(false);
+          document.head.appendChild(tag);
+          setTimeout(() => resolve(Boolean(window.YT && window.YT.Player)), 7000);
+        });
+      }
+
+      function destroyYtPlayer() {
+        if (ytPlayer) {
+          try { ytPlayer.destroy(); } catch (_) {}
+          ytPlayer = null;
+        }
+        ytPlayerReady = false;
+      }
+
+      function extractYouTubeId(input) {
+        if (!input) return null;
+        const trimmed = input.trim();
+        if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+        try {
+          const url = new URL(trimmed.startsWith('http') ? trimmed : `https://${trimmed}`);
+          const host = url.hostname.replace(/^www\./, '').replace(/^m\./, '');
+          if (host === 'youtu.be') {
+            const id = url.pathname.split('/').filter(Boolean)[0];
+            return id && /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+          }
+          if (host === 'youtube.com' || host === 'music.youtube.com' || host === 'youtube-nocookie.com') {
+            const v = url.searchParams.get('v');
+            if (v && /^[a-zA-Z0-9_-]{11}$/.test(v)) return v;
+            const parts = url.pathname.split('/').filter(Boolean);
+            const idx = parts.findIndex((p) => ['embed', 'shorts', 'live', 'v'].includes(p));
+            if (idx !== -1 && parts[idx + 1] && /^[a-zA-Z0-9_-]{11}$/.test(parts[idx + 1])) {
+              return parts[idx + 1];
+            }
+          }
+        } catch (_) {}
+        const regexMatch = trimmed.match(/(?:v=|\/embed\/|\/shorts\/|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+        return regexMatch ? regexMatch[1] : null;
+      }
+
+      // Auto-fetch Song Title & Artist via YouTube oEmbed (CORS works even on file://!)
+      async function autoFetchYouTubeMetadata(videoId) {
+        if (!videoId) return;
+        try {
+          const res = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}&format=json`);
+          if (!res.ok) return;
+          const data = await res.json();
+          if (state.videoId !== videoId) return;
+
+          const canOverwrite = !els.trackTitleInput.value.trim() || state.autoFilledMetaForVideo === state.videoId || state.autoFilledMetaForVideo !== null;
+          if (!canOverwrite && els.trackTitleInput.value.trim()) return;
+
+          let rawTitle = String(data.title || '').trim();
+          let rawAuthor = String(data.author_name || '')
+            .replace(/\s*-\s*Topic$/i, '')
+            .replace(/VEVO$/i, '')
+            .trim();
+
+          // Clean common YouTube suffixes like (Official Audio), [Visualizer], (Lyric Video)
+          rawTitle = rawTitle
+            .replace(/\s*[\(\[]\s*(official\s*(music\s*)?(video|audio|lyric\s*video|visualizer)|audio\s*oficial|video\s*oficial|letra|lyrics?|hd|4k)\s*[\)\]]/gi, '')
+            .trim();
+
+          // If title has "Artist - Song Title", split cleanly
+          const dashSplit = rawTitle.split(/\s+[-–—]\s+/);
+          if (dashSplit.length === 2 && dashSplit[0].length < 40) {
+            if (!els.trackArtistInput.value.trim() || state.autoFilledMetaForVideo) {
+              els.trackArtistInput.value = dashSplit[0].trim();
+            }
+            if (!els.trackTitleInput.value.trim() || state.autoFilledMetaForVideo) {
+              els.trackTitleInput.value = dashSplit[1].trim();
+            }
+          } else {
+            if (!els.trackTitleInput.value.trim() || state.autoFilledMetaForVideo) {
+              els.trackTitleInput.value = rawTitle;
+            }
+            if (!els.trackArtistInput.value.trim() || state.autoFilledMetaForVideo) {
+              els.trackArtistInput.value = rawAuthor;
+            }
+          }
+
+          state.autoFilledMetaForVideo = videoId;
+          if (state.includeMetadataHeaders) {
+            els.rawLyricsTextarea.value = buildExportText();
+          }
+        } catch (_) {}
+      }
+
+      function updateSyncLoopState(playing) {
+        state.isPlaying = playing;
+        els.playToggleIcon.textContent = playing ? 'pause' : 'play_arrow';
+        if (playing) {
+          els.headerPlatterDisc.classList.add('is-spinning');
+          if (!state.syncTimer) {
+            state.syncTimer = setInterval(syncTick, 45);
+          }
+        } else {
+          els.headerPlatterDisc.classList.remove('is-spinning');
+          clearInterval(state.syncTimer);
+          state.syncTimer = null;
+          highlightActiveVerseRow();
+        }
+      }
+
+      function syncTick() {
+        if (state.playbackMode === 'audio' && state.localAudioUrl) {
+          state.currentTime = els.htmlAudioPlayer.currentTime || 0;
+          const dur = els.htmlAudioPlayer.duration;
+          if (Number.isFinite(dur) && dur > 0) {
+            state.duration = dur;
+          }
+        } else if (state.playbackMode === 'youtube' && ytPlayer && ytPlayerReady) {
+          try {
+            const t = ytPlayer.getCurrentTime();
+            const d = ytPlayer.getDuration();
+            if (Number.isFinite(t)) state.currentTime = t;
+            if (Number.isFinite(d) && d > 0) state.duration = d;
+          } catch (_) {}
+        } else {
+          // Manual guide clock fallback
+          state.currentTime = round2(state.currentTime + 0.045);
+          if (state.currentTime >= state.duration) {
+            state.currentTime = 0;
+            updateSyncLoopState(false);
+          }
+        }
+
+        renderTransportReadout();
+        updateKaraokeMonitor();
+        highlightActiveVerseRow();
+      }
+
+      function renderTransportReadout() {
+        const lastLyricEnd = state.lyrics.length
+          ? effectiveTime(state.lyrics[state.lyrics.length - 1].baseTime) + 12
+          : 60;
+        if (state.playbackMode === 'clock') {
+          state.duration = Math.max(60, Math.ceil(lastLyricEnd));
+        }
+        const maxDur = Math.max(1, state.duration || 60);
+        els.timelineScrubber.max = String(maxDur);
+        els.timelineScrubber.value = String(Math.min(maxDur, state.currentTime));
+        els.currentTimeLabel.textContent = formatShortClock(state.currentTime);
+        els.durationTimeLabel.textContent = formatShortClock(maxDur);
+      }
+
+      function seekPlaybackTo(seconds, { autoPlay = false } = {}) {
+        const target = Math.max(0, Number(seconds) || 0);
+        state.currentTime = target;
+
+        if (state.playbackMode === 'audio' && state.localAudioUrl) {
+          els.htmlAudioPlayer.currentTime = target;
+          if (autoPlay && els.htmlAudioPlayer.paused) {
+            els.htmlAudioPlayer.play().catch(() => {});
+          }
+        } else if (state.playbackMode === 'youtube' && ytPlayer && ytPlayerReady) {
+          try {
+            ytPlayer.seekTo(target, true);
+            if (autoPlay) ytPlayer.playVideo();
+          } catch (_) {}
+        } else if (autoPlay && !state.isPlaying) {
+          updateSyncLoopState(true);
+        }
+
+        renderTransportReadout();
+        updateKaraokeMonitor();
+        highlightActiveVerseRow({ scrollIntoView: false });
+      }
+
+      function togglePlayback() {
+        if (state.playbackMode === 'audio' && state.localAudioUrl) {
+          if (els.htmlAudioPlayer.paused) {
+            els.htmlAudioPlayer.play().catch(() => {
+              showToast('No se pudo reproducir el archivo de audio', 'error');
+            });
+          } else {
+            els.htmlAudioPlayer.pause();
+          }
+          return;
+        }
+
+        if (state.playbackMode === 'youtube' && ytPlayer && ytPlayerReady) {
+          try {
+            const pState = ytPlayer.getPlayerState();
+            if (pState === 1 || pState === 3) {
+              ytPlayer.pauseVideo();
+            } else {
+              ytPlayer.playVideo();
+            }
+            return;
+          } catch (_) {}
+        }
+
+        // Clock fallback
+        updateSyncLoopState(!state.isPlaying);
+      }
+
+      // Render the Monitor Visual Stage cleanly for all 3 modes (Local Audio, HTTP YouTube API, or file:// Cover Card)
+      async function refreshMonitorStage() {
+        updateSyncLoopState(false);
+
+        // Priority 1: Local Audio File loaded -> 100% native synced audio everywhere (even file://!)
+        if (state.localAudioUrl && state.localAudioFile) {
+          destroyYtPlayer();
+          state.playbackMode = 'audio';
+          els.playerSourceBar.classList.remove('hidden');
+          els.playerSourceNote.textContent = `Audio local sincronizado: ${state.localAudioFile.name}`;
+          els.quickLoadAudioSyncBtn.textContent = 'Cambiar audio';
+
+          if (state.videoId) {
+            els.openYtExternalLink.href = `https://www.youtube.com/watch?v=${encodeURIComponent(state.videoId)}`;
+            els.openYtExternalLink.classList.remove('hidden');
+            els.openYtExternalLink.classList.add('inline-flex');
+          } else {
+            els.openYtExternalLink.classList.add('hidden');
+            els.openYtExternalLink.classList.remove('inline-flex');
+          }
+
+          const thumbHtml = state.videoId
+            ? `<img src="https://i.ytimg.com/vi/${encodeURIComponent(state.videoId)}/hqdefault.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-25" />`
+            : '';
+
+          els.videoStage.innerHTML = `
+            ${thumbHtml}
+            <div class="relative z-10 flex flex-col items-center justify-center p-6 text-center">
+              <div class="w-14 h-14 rounded-2xl border flex items-center justify-center mb-3"
+                   style="background-color: var(--bg-surface); border-color: var(--accent-border); color: var(--accent);">
+                <span class="material-symbols-rounded text-[28px]">graphic_eq</span>
+              </div>
+              <p class="text-sm font-semibold max-w-xs truncate" style="color: var(--ink-primary);">
+                ${escapeHtml(els.trackTitleInput.value.trim() || state.localAudioFile.name)}
+              </p>
+              <p class="text-xs mt-1" style="color: var(--ink-secondary);">
+                Reproducción de audio local activa y sincronizada con la letra
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        // Empty state (neither local audio nor YouTube link)
+        if (!state.videoId) {
+          destroyYtPlayer();
+          state.playbackMode = 'clock';
+          els.playerSourceBar.classList.add('hidden');
+          els.videoStage.innerHTML = `
+            <div class="w-12 h-12 rounded-2xl border flex items-center justify-center mb-3"
+                 style="background-color: var(--bg-surface); border-color: var(--border-soft); color: var(--ink-muted);">
+              <span class="material-symbols-rounded text-[24px]">headphones</span>
+            </div>
+            <p class="text-sm font-medium" style="color: var(--ink-secondary);">Sin pista cargada</p>
+            <p class="text-xs mt-1 max-w-[260px]" style="color: var(--ink-muted);">
+              Pega un enlace de YouTube o sube un archivo de audio arriba para escuchar y sincronizar.
+            </p>
+          `;
+          renderTransportReadout();
+          return;
+        }
+
+        // We have a YouTube videoId!
+        const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(state.videoId)}`;
+        els.openYtExternalLink.href = watchUrl;
+        els.openYtExternalLink.classList.remove('hidden');
+        els.openYtExternalLink.classList.add('inline-flex');
+        els.playerSourceBar.classList.remove('hidden');
+        els.quickLoadAudioSyncBtn.textContent = 'Usar audio local';
+
+        const isHttpOrigin = /^https?:\/\//i.test(window.location.origin || '');
+
+        // Case A: Opened directly from disk via file:// (YouTube blocks 100% of file:// iframes with Error 153)
+        if (!isHttpOrigin) {
+          destroyYtPlayer();
+          state.playbackMode = 'clock';
+          state.ytEmbedBlockedReason = 'file_protocol';
+          els.playerSourceNote.textContent = 'Modo archivo local (file://) · Reloj guía o audio local';
+
+          renderFallbackCoverStage({
+            videoId: state.videoId,
+            watchUrl,
+            headline: 'Vista directa sin servidor (file://)',
+            explanation: 'YouTube bloquea su reproductor incrustado con Error 153 cuando abres el HTML directamente desde una carpeta. Para escuchar y sincronizar aquí mismo abre "Iniciar Unheard.sh" o selecciona el archivo de audio.'
+          });
+          renderTransportReadout();
+          return;
+        }
+
+        // Case B: Running over http:// or https:// -> Mount real YouTube IFrame API Player with strict-origin-when-cross-origin!
+        destroyYtPlayer();
+        state.playbackMode = 'youtube';
+        state.ytEmbedBlockedReason = null;
+        els.playerSourceNote.textContent = 'Conectando con el reproductor de YouTube...';
+
+        const params = new URLSearchParams({
+          enablejsapi: '1',
+          playsinline: '1',
+          rel: '0',
+          modestbranding: '1',
+          origin: window.location.origin
+        });
+
+        // Pre-create iframe WITH explicit referrerpolicy="strict-origin-when-cross-origin" to prevent Error 153
+        els.videoStage.innerHTML = `
+          <iframe
+            id="ytSyncedIframe"
+            class="w-full h-full border-0"
+            src="https://www.youtube.com/embed/${encodeURIComponent(state.videoId)}?${params.toString()}"
+            title="YouTube player"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        `;
+
+        const apiLoaded = await ensureYouTubeIframeApi();
+        const currentVid = state.videoId;
+        const iframeEl = document.getElementById('ytSyncedIframe');
+        if (!apiLoaded || !iframeEl || state.videoId !== currentVid) {
+          els.playerSourceNote.textContent = 'Reproductor YouTube cargado';
+          return;
+        }
+
+        ytPlayer = new window.YT.Player(iframeEl, {
+          events: {
+            onReady: () => {
+              if (state.videoId !== currentVid) return;
+              ytPlayerReady = true;
+              els.playerSourceNote.textContent = 'YouTube sincronizado en tiempo real';
+              try {
+                const dur = ytPlayer.getDuration();
+                if (Number.isFinite(dur) && dur > 0) {
+                  state.duration = dur;
+                  renderTransportReadout();
+                }
+              } catch (_) {}
+            },
+            onStateChange: (ev) => {
+              if (state.videoId !== currentVid) return;
+              // YT.PlayerState.PLAYING === 1, BUFFERING === 3
+              if (ev.data === 1) {
+                updateSyncLoopState(true);
+              } else if (ev.data === 2 || ev.data === 0 || ev.data === 5) {
+                syncTick();
+                updateSyncLoopState(false);
+              }
+            },
+            onError: (ev) => {
+              if (state.videoId !== currentVid) return;
+              const errCode = ev?.data || 153;
+              destroyYtPlayer();
+              state.playbackMode = 'clock';
+              state.ytEmbedBlockedReason = 'yt_error';
+              state.ytErrorCode = errCode;
+              els.playerSourceNote.textContent = `Inserción restringida por YouTube (código ${errCode})`;
+
+              renderFallbackCoverStage({
+                videoId: currentVid,
+                watchUrl,
+                headline: 'Este video no permite reproducirse incrustado',
+                explanation: `La discográfica o configuración de privacidad bloqueó el reproductor externo (Error ${errCode}). Puedes subir el audio local para sincronizar con precisión o escucharlo en YouTube.`
+              });
+            }
+          }
+        });
+      }
+
+      function renderFallbackCoverStage({ videoId, watchUrl, headline, explanation }) {
+        els.videoStage.innerHTML = `
+          <img
+            src="https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg"
+            alt="Portada del video"
+            class="absolute inset-0 w-full h-full object-cover opacity-30"
+          />
+          <div class="relative z-10 flex flex-col items-center justify-center p-5 text-center max-w-sm">
+            <p class="text-sm font-semibold" style="color: var(--ink-primary);">${escapeHtml(headline)}</p>
+            <p class="text-xs mt-1.5 leading-relaxed" style="color: var(--ink-secondary);">
+              ${escapeHtml(explanation)}
+            </p>
+            <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+              <button
+                id="stagePickAudioBtn"
+                type="button"
+                class="btn-gentle px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                style="background-color: var(--accent); color: var(--accent-ink);"
+              >
+                <span class="material-symbols-rounded text-[16px]">audio_file</span>
+                Subir audio local
+              </button>
+              <a
+                href="${watchUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-gentle px-3.5 py-2 rounded-xl border text-xs font-medium inline-flex items-center gap-1"
+                style="background-color: var(--bg-surface); border-color: var(--border-medium); color: var(--ink-primary);"
+              >
+                Abrir en YouTube
+                <span class="material-symbols-rounded text-[14px]">north_east</span>
+              </a>
+            </div>
+          </div>
+        `;
+        const btn = document.getElementById('stagePickAudioBtn');
+        if (btn) btn.addEventListener('click', () => els.localAudioInput.click());
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // -----------------------------------------------------------------------
+      // 6. WORD-SYNC & STANDARD LRC PARSER / FORMATTER / SMART WORD ALIGNMENT
+      // -----------------------------------------------------------------------
+
+      /**
+       * Parses both Enhanced Word-Sync LRC and Standard LRC into rich state:
+       * [00:14.20] <00:14.20> Hazlo <00:14.65> sin <00:14.92> preguntar
+       * or
+       * [00:14.20] Hazlo sin preguntar
+       */
+      function parseRawLrcIntoState(rawText, { stripSilences = false, resetOffset = false } = {}) {
+        const cleaned = String(rawText || '')
+          .replace(/```[a-zA-Z]*\n?/g, '')
+          .replace(/```/g, '')
+          .trim();
+
+        if (resetOffset) {
+          setOffsetSeconds(0, { skipRender: true });
+        }
+
+        if (!cleaned) {
+          state.lyrics = [];
+          return;
+        }
+
+        const currentOffset = resetOffset ? 0 : state.offsetSeconds;
+        const parsed = [];
+        const lines = cleaned.split(/\r?\n/);
+        const lineTagRegex = /\[(\d{1,3}:\d{1,2}(?:[.,]\d{1,3})?)\]/g;
+        const wordTagRegex = /<(\d{1,3}:\d{1,2}(?:[.,]\d{1,3})?)>\s*([^<\[]*)/g;
+        const silenceRegex = /^(\[?(instrumental|música|musica|music|intro|outro|solo|silencio|silence|break|interlude|pausa)\]?|\((instrumental|música|musica|music|intro|outro|solo|silencio|silence|break|interlude|pausa)\)|[♪♫♬•·.\-–—_\s]+)$/i;
+
+        for (const rawLine of lines) {
+          const trimmed = rawLine.trim();
+          if (!trimmed) continue;
+
+          // Extract metadata if present and inputs are empty
+          const metaMatch = trimmed.match(/^\[(ti|ar|al|by|offset):(.*)\]$/i);
+          if (metaMatch) {
+            const key = metaMatch[1].toLowerCase();
+            const val = metaMatch[2].trim();
+            if (key === 'ti' && val && !els.trackTitleInput.value.trim()) els.trackTitleInput.value = val;
+            if (key === 'ar' && val && !els.trackArtistInput.value.trim()) els.trackArtistInput.value = val;
+            continue;
+          }
+
+          const lineTimestamps = [];
+          let m;
+          lineTagRegex.lastIndex = 0;
+          while ((m = lineTagRegex.exec(trimmed)) !== null) {
+            const t = parseTime(m[1]);
+            if (t !== null) lineTimestamps.push(t);
+          }
+
+          const bodyAfterLineTags = trimmed.replace(lineTagRegex, '').trim();
+
+          // Parse inline <mm:ss.xx> word tokens if present
+          const extractedWords = [];
+          let trailingEndTime = null;
+          if (/<\d{1,3}:\d{1,2}/.test(bodyAfterLineTags)) {
+            wordTagRegex.lastIndex = 0;
+            let wm;
+            while ((wm = wordTagRegex.exec(bodyAfterLineTags)) !== null) {
+              const wt = parseTime(wm[1]);
+              const wText = (wm[2] || '').trim();
+              if (wt === null) continue;
+              if (wText) {
+                // Split in case multiple space-separated words shared one tag, or keep token
+                const subTokens = wText.split(/\s+/).filter(Boolean);
+                if (subTokens.length === 1) {
+                  extractedWords.push({ baseTime: round2(wt - currentOffset), text: subTokens[0] });
+                } else {
+                  subTokens.forEach((tok, sIdx) => {
+                    extractedWords.push({ baseTime: round2(wt + sIdx * 0.18 - currentOffset), text: tok });
+                  });
+                }
+              } else {
+                trailingEndTime = round2(wt - currentOffset);
+              }
+            }
+          }
+
+          // Fallback if line only had <mm:ss.xx> tags without leading [mm:ss.xx]
+          if (!lineTimestamps.length && extractedWords.length) {
+            lineTimestamps.push(extractedWords[0].baseTime + currentOffset);
+          }
+
+          if (!lineTimestamps.length) continue;
+
+          const cleanLyricText = extractedWords.length
+            ? extractedWords.map((w) => w.text).join(' ')
+            : bodyAfterLineTags.replace(/<\d{1,3}:\d{1,2}(?:[.,]\d{1,3})?>\s*/g, '').trim();
+
+          if (!cleanLyricText) continue;
+          if (stripSilences && silenceRegex.test(cleanLyricText)) continue;
+
+          lineTimestamps.forEach((lt, dupIdx) => {
+            const baseLineTime = round2(lt - currentOffset);
+            let lineWords = null;
+            if (extractedWords.length) {
+              const shift = dupIdx === 0 ? 0 : (baseLineTime - extractedWords[0].baseTime);
+              lineWords = extractedWords.map((w) => ({
+                baseTime: round2(w.baseTime + shift),
+                text: w.text
+              }));
+            }
+            parsed.push({
+              id: makeId(),
+              baseTime: baseLineTime,
+              endTime: trailingEndTime !== null ? trailingEndTime : null,
+              text: cleanLyricText,
+              words: lineWords
+            });
+          });
+        }
+
+        if (parsed.length) {
+          parsed.sort((a, b) => a.baseTime - b.baseTime);
+          state.lyrics = parsed;
+        }
+      }
+
+      /**
+       * Preserves real acoustic word timings when the user fixes typos or edits words in a verse!
+       * Only interpolates newly inserted/split words based on phonetic character weight.
+       */
+      function reconcileVerseWordsOnEdit(line, newText, nextLineBaseTime) {
+        const cleanTokens = String(newText || '').trim().split(/\s+/).filter(Boolean);
+        line.text = newText;
+
+        if (!cleanTokens.length) {
+          line.words = null;
+          return;
+        }
+
+        const oldWords = Array.isArray(line.words) && line.words.length ? line.words : null;
+        if (!oldWords) {
+          // Line was manually typed without AI Word-Sync data; leave null so syllable-weighted estimation handles Word-Sync if needed
+          return;
+        }
+
+        // Case 1: Same word count (90% of typo/spelling corrections!) -> 100% exact acoustic timestamp preservation
+        if (cleanTokens.length === oldWords.length) {
+          line.words = cleanTokens.map((tok, i) => ({
+            baseTime: oldWords[i].baseTime,
+            text: tok
+          }));
+          return;
+        }
+
+        // Case 2: Word count changed (split/merged/added word) -> Anchor prefix & suffix matches, weight-interpolate middle
+        let prefixLen = 0;
+        while (
+          prefixLen < oldWords.length &&
+          prefixLen < cleanTokens.length &&
+          oldWords[prefixLen].text.toLowerCase() === cleanTokens[prefixLen].toLowerCase()
+        ) {
+          prefixLen++;
+        }
+
+        let oldEnd = oldWords.length - 1;
+        let newEnd = cleanTokens.length - 1;
+        while (
+          oldEnd >= prefixLen &&
+          newEnd >= prefixLen &&
+          oldWords[oldEnd].text.toLowerCase() === cleanTokens[newEnd].toLowerCase()
+        ) {
+          oldEnd--;
+          newEnd--;
+        }
+
+        const result = new Array(cleanTokens.length);
+        for (let i = 0; i < prefixLen; i++) {
+          result[i] = { baseTime: oldWords[i].baseTime, text: cleanTokens[i] };
+        }
+        for (let k = 0; k < cleanTokens.length - 1 - newEnd; k++) {
+          result[cleanTokens.length - 1 - k] = {
+            baseTime: oldWords[oldWords.length - 1 - k].baseTime,
+            text: cleanTokens[cleanTokens.length - 1 - k]
+          };
+        }
+
+        const midStartIdx = prefixLen;
+        const midEndIdx = newEnd;
+        if (midStartIdx <= midEndIdx) {
+          const spanStart = midStartIdx > 0
+            ? (oldWords[Math.min(oldWords.length - 1, midStartIdx)]?.baseTime ?? (result[midStartIdx - 1].baseTime + 0.25))
+            : line.baseTime;
+          const fallbackEnd = line.endTime || (nextLineBaseTime ? Math.min(line.baseTime + 5, nextLineBaseTime - 0.15) : line.baseTime + 2.8);
+          const spanEnd = (midEndIdx + 1 < cleanTokens.length)
+            ? result[midEndIdx + 1].baseTime
+            : Math.max(spanStart + 0.4, oldWords[oldWords.length - 1].baseTime + 0.35, fallbackEnd);
+
+          const midTokens = cleanTokens.slice(midStartIdx, midEndIdx + 1);
+          const weights = midTokens.map(estimatePhoneticWeight);
+          const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
+          const available = Math.max(0.15 * midTokens.length, spanEnd - spanStart);
+
+          let cursor = spanStart;
+          midTokens.forEach((tok, idx) => {
+            result[midStartIdx + idx] = { baseTime: round2(cursor), text: tok };
+            cursor += available * (weights[idx] / totalWeight);
+          });
+        }
+
+        line.words = result;
+      }
+
+      // Natural phonetic syllable/punctuation weighting (only used as fallback for manually added words without AI timing)
+      function estimatePhoneticWeight(word) {
+        const clean = String(word || '');
+        const vowelGroups = (clean.match(/[aeiouáéíóúü]+/gi) || []).length || 1;
+        const charFactor = Math.min(10, clean.length) * 0.12;
+        const pauseBonus = /[,.;:?!]$/.test(clean) ? 0.65 : 0;
+        return vowelGroups * 0.75 + charFactor + pauseBonus;
+      }
+
+      function getEffectiveWordsForLine(line, nextLine) {
+        if (Array.isArray(line.words) && line.words.length) {
+          return line.words.map((w) => ({
+            time: effectiveTime(w.baseTime),
+            text: w.text,
+            isAuthentic: true
+          }));
+        }
+        // Fallback for manually typed lines: phonetic vowel-group & punctuation weighted cadence (not equal division!)
+        const tokens = String(line.text || '').trim().split(/\s+/).filter(Boolean);
+        if (!tokens.length) return [];
+        const lineStart = effectiveTime(line.baseTime);
+        const nextStart = nextLine ? effectiveTime(nextLine.baseTime) : (lineStart + 3.2);
+        const vocalSpan = Math.max(0.6, Math.min(5.5, (nextStart - lineStart) * 0.84));
+        const weights = tokens.map(estimatePhoneticWeight);
+        const sumW = weights.reduce((a, b) => a + b, 0) || 1;
+        let acc = lineStart;
+        return tokens.map((tok, i) => {
+          const item = { time: round2(acc), text: tok, isAuthentic: false };
+          acc += vocalSpan * (weights[i] / sumW);
+          return item;
+        });
+      }
+
+      function buildExportText() {
+        if (!state.lyrics.length) return '';
+
+        const mode = PROFILES[state.profile].mode;
+        const out = [];
+
+        if (mode !== 'plain' && state.includeMetadataHeaders) {
+          const title = els.trackTitleInput.value.trim();
+          const artist = els.trackArtistInput.value.trim();
+          if (title) out.push(`[ti:${title}]`);
+          if (artist) out.push(`[ar:${artist}]`);
+          out.push('[by:unheard]');
+        }
+
+        state.lyrics.forEach((line, i) => {
+          const tLine = effectiveTime(line.baseTime);
+          if (mode === 'plain') {
+            if (line.text.trim()) out.push(line.text.trim());
+          } else if (mode === 'wordsync') {
+            const words = getEffectiveWordsForLine(line, state.lyrics[i + 1]);
+            if (!words.length) {
+              out.push(`[${formatLrcTime(tLine)}]`);
+            } else {
+              const firstTime = Math.min(tLine, words[0].time);
+              const taggedWords = words.map((w) => `<${formatLrcTime(w.time)}> ${w.text}`).join(' ');
+              out.push(`[${formatLrcTime(firstTime)}] ${taggedWords}`);
+            }
+          } else {
+            // Standard LRC: clean verse-by-verse
+            out.push(`[${formatLrcTime(tLine)}] ${line.text.trim()}`);
+          }
+        });
+
+        return out.join('\n');
+      }
+
+      // -----------------------------------------------------------------------
+      // 7. LIVE KARAOKE MONITOR & COMFORTABLE LYRIC SHEET EDITOR
+      // -----------------------------------------------------------------------
+      function getActiveLineIndex(timeSec) {
+        if (!state.lyrics.length) return -1;
+        let active = -1;
+        for (let i = 0; i < state.lyrics.length; i++) {
+          if (timeSec + 0.03 >= effectiveTime(state.lyrics[i].baseTime)) {
+            active = i;
+          } else {
+            break;
+          }
+        }
+        return active;
+      }
+
+      function updateKaraokeMonitor() {
+        if (!state.lyrics.length) {
+          els.previewCurrentLine.textContent = 'La letra sincronizada aparecerá aquí';
+          els.previewNextLine.textContent = 'Reproduce la canción para comprobar cada verso en tiempo real.';
+          return;
+        }
+
+        const idx = getActiveLineIndex(state.currentTime);
+        if (idx === -1) {
+          const first = state.lyrics[0];
+          els.previewCurrentLine.innerHTML = `<span style="color: var(--ink-muted);">• • •</span>`;
+          els.previewNextLine.textContent = `Siguiente (${formatLrcTime(effectiveTime(first.baseTime))}): ${first.text || '...'}`;
+          return;
+        }
+
+        const currentLine = state.lyrics[idx];
+        const nextLine = state.lyrics[idx + 1];
+        const words = getEffectiveWordsForLine(currentLine, nextLine);
+
+        if (words.length > 1 && (Array.isArray(currentLine.words) || state.profile === 'wordsync')) {
+          // Real word-by-word karaoke highlight!
+          let activeWordIdx = -1;
+          for (let w = 0; w < words.length; w++) {
+            if (state.currentTime + 0.03 >= words[w].time) activeWordIdx = w;
+            else break;
+          }
+
+          els.previewCurrentLine.innerHTML = words.map((w, wIdx) => {
+            let cls = 'karaoke-word-upcoming';
+            if (wIdx < activeWordIdx) cls = 'karaoke-word-sung';
+            else if (wIdx === activeWordIdx) cls = 'karaoke-word-current';
+            return `<span class="karaoke-word ${cls}">${escapeHtml(w.text)}</span>`;
+          }).join(' ');
+        } else {
+          els.previewCurrentLine.textContent = currentLine.text || '…';
+        }
+
+        els.previewNextLine.textContent = nextLine
+          ? `${formatLrcTime(effectiveTime(nextLine.baseTime))} · ${nextLine.text}`
+          : 'Fin de la canción';
+      }
+
+      let lastAutoScrolledIdx = -1;
+      function highlightActiveVerseRow({ scrollIntoView = true } = {}) {
+        const idx = getActiveLineIndex(state.currentTime);
+        const rows = els.visualLyricsContainer.querySelectorAll('[data-verse-idx]');
+        const userEditingInsideStudio = els.visualLyricsContainer.contains(document.activeElement);
+
+        rows.forEach((row) => {
+          const rIdx = parseInt(row.dataset.verseIdx, 10);
+          const isCurrent = rIdx === idx && (state.isPlaying || state.currentTime > 0);
+          row.classList.toggle('is-active-verse', isCurrent);
+        });
+
+        if (scrollIntoView && state.isPlaying && idx !== -1 && idx !== lastAutoScrolledIdx && !userEditingInsideStudio) {
+          lastAutoScrolledIdx = idx;
+          const activeEl = els.visualLyricsContainer.querySelector(`[data-verse-idx="${idx}"]`);
+          if (activeEl) {
+            activeEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }
+      }
+
+      function autoResizeTextarea(ta) {
+        if (!ta) return;
+        ta.style.height = 'auto';
+        ta.style.height = `${Math.max(28, ta.scrollHeight)}px`;
+      }
+
+      // Fast update when dragging the -5..+5 slider without rebuilding DOM inputs
+      function updateVisibleTimestampsOnly() {
+        const rows = els.visualLyricsContainer.querySelectorAll('[data-verse-idx]');
+        rows.forEach((row) => {
+          const idx = parseInt(row.dataset.verseIdx, 10);
+          const line = state.lyrics[idx];
+          if (!line) return;
+          const timeInput = row.querySelector('.verse-time-input');
+          if (timeInput && document.activeElement !== timeInput) {
+            timeInput.value = formatLrcTime(effectiveTime(line.baseTime));
+          }
+          const wordInputs = row.querySelectorAll('[data-word-idx]');
+          wordInputs.forEach((wi) => {
+            const wIdx = parseInt(wi.dataset.wordIdx, 10);
+            if (line.words && line.words[wIdx] && document.activeElement !== wi) {
+              wi.value = formatLrcTime(effectiveTime(line.words[wIdx].baseTime));
+            }
+          });
+        });
+      }
+
+      function renderVisualLyrics({ focusRowIndex = null, cursorPos = null } = {}) {
+        els.visualLyricsContainer.innerHTML = '';
+        const count = state.lyrics.length;
+        els.lineCountBadge.textContent = `${count} ${count === 1 ? 'verso' : 'versos'}`;
+
+        if (!count) {
+          const empty = document.createElement('div');
+          empty.className = 'flex flex-col items-center justify-center py-20 px-6 text-center';
+          empty.innerHTML = `
+            <span class="material-symbols-rounded text-[30px] mb-2.5" style="color: var(--ink-muted);">lyrics</span>
+            <p class="font-serif-editorial italic text-2xl" style="color: var(--ink-primary);">Aún no hay versos</p>
+            <p class="text-xs mt-1.5 max-w-xs leading-relaxed" style="color: var(--ink-muted);">
+              Pega un enlace de YouTube o sube un audio a la izquierda y pulsa <strong>Transcribir letra</strong>, o añade versos manualmente.
+            </p>
+          `;
+          els.visualLyricsContainer.appendChild(empty);
+          return;
+        }
+
+        const isWordSyncMode = PROFILES[state.profile].mode === 'wordsync';
+        const fragment = document.createDocumentFragment();
+
+        state.lyrics.forEach((line, idx) => {
+          const wrapper = document.createElement('div');
+          wrapper.dataset.verseIdx = String(idx);
+          wrapper.className = 'verse-row px-2.5 py-2';
+
+          const mainRow = document.createElement('div');
+          mainRow.className = 'flex items-start gap-2';
+
+          // 1. Play / Seek Cue Button + Editable Timestamp + Subtle -0.1 / +0.1 nudges
+          const timeCluster = document.createElement('div');
+          timeCluster.className = 'flex items-center gap-1 shrink-0 pt-0.5';
+
+          const playCueBtn = document.createElement('button');
+          playCueBtn.type = 'button';
+          playCueBtn.title = 'Escuchar desde este verso';
+          playCueBtn.ariaLabel = `Reproducir desde ${formatLrcTime(effectiveTime(line.baseTime))}`;
+          playCueBtn.className = 'btn-gentle w-6 h-6 rounded-full flex items-center justify-center cursor-pointer';
+          playCueBtn.style.color = 'var(--accent)';
+          playCueBtn.innerHTML = '<span class="material-symbols-rounded text-[16px]">play_arrow</span>';
+          playCueBtn.addEventListener('click', () => {
+            seekPlaybackTo(effectiveTime(line.baseTime), { autoPlay: true });
+          });
+
+          const timeInput = document.createElement('input');
+          timeInput.type = 'text';
+          timeInput.value = formatLrcTime(effectiveTime(line.baseTime));
+          timeInput.ariaLabel = `Tiempo del verso ${idx + 1}`;
+          timeInput.className = 'verse-time-input w-[74px] px-1.5 py-1 rounded-md font-mono-time text-xs text-center focus:outline-none border border-transparent focus:border-[var(--accent)]';
+          timeInput.style.backgroundColor = 'var(--bg-input)';
+          timeInput.style.color = 'var(--accent)';
+
+          timeInput.addEventListener('change', () => {
+            const parsed = parseTime(timeInput.value);
+            if (parsed !== null) {
+              pushUndoSnapshot();
+              const newBase = round2(parsed - state.offsetSeconds);
+              const delta = newBase - line.baseTime;
+              line.baseTime = newBase;
+              if (Array.isArray(line.words)) {
+                line.words.forEach((w) => { w.baseTime = round2(w.baseTime + delta); });
+              }
+              state.lyrics.sort((a, b) => a.baseTime - b.baseTime);
+              refreshAllLyricViews();
+            } else {
+              timeInput.value = formatLrcTime(effectiveTime(line.baseTime));
+              showToast('Formato esperado: mm:ss.xx', 'error');
+            }
+          });
+
+          timeCluster.appendChild(playCueBtn);
+          timeCluster.appendChild(timeInput);
+
+          // 2. Comfortable Auto-Wrapping Verse Textarea (Enter splits/adds, Backspace merges/deletes, Up/Down navigates)
+          const textArea = document.createElement('textarea');
+          textArea.rows = 1;
+          textArea.value = line.text;
+          textArea.placeholder = 'Escribe el verso...';
+          textArea.ariaLabel = `Letra del verso ${idx + 1}`;
+          textArea.className = 'verse-textarea flex-1 min-w-0 px-1.5 py-1 text-sm';
+
+          textArea.addEventListener('input', () => {
+            autoResizeTextarea(textArea);
+            reconcileVerseWordsOnEdit(line, textArea.value, state.lyrics[idx + 1]?.baseTime);
+            els.rawLyricsTextarea.value = buildExportText();
+            updateKaraokeMonitor();
+          });
+
+          textArea.addEventListener('keydown', (e) => {
+            // ArrowUp / ArrowDown smooth navigation across verses
+            if (e.key === 'ArrowUp' && textArea.selectionStart === 0 && idx > 0) {
+              e.preventDefault();
+              focusVerseInput(idx - 1, 'end');
+            } else if (e.key === 'ArrowDown' && textArea.selectionEnd === textArea.value.length && idx < state.lyrics.length - 1) {
+              e.preventDefault();
+              focusVerseInput(idx + 1, 'start');
+            } else if (e.key === 'Enter' && !e.shiftKey) {
+              // Split verse at cursor or insert new verse cleanly below!
+              e.preventDefault();
+              pushUndoSnapshot();
+              const pos = textArea.selectionStart ?? textArea.value.length;
+              const before = textArea.value.slice(0, pos).trim();
+              const after = textArea.value.slice(pos).trim();
+
+              const nextLine = state.lyrics[idx + 1];
+              const interpolatedBase = nextLine
+                ? round2(line.baseTime + Math.max(0.5, (nextLine.baseTime - line.baseTime) * 0.5))
+                : round2(line.baseTime + 3.0);
+
+              if (pos > 0 && after.length > 0 && before.length > 0) {
+                // Split existing verse into two! If it had real word timings, split the word array too!
+                let firstWords = null;
+                let secondWords = null;
+                let secondStartBase = interpolatedBase;
+
+                if (Array.isArray(line.words) && line.words.length) {
+                  const beforeCount = before.split(/\s+/).filter(Boolean).length;
+                  if (beforeCount > 0 && beforeCount < line.words.length) {
+                    firstWords = line.words.slice(0, beforeCount);
+                    secondWords = line.words.slice(beforeCount);
+                    secondStartBase = secondWords[0].baseTime;
+                  }
+                }
+
+                line.text = before;
+                line.words = firstWords;
+                reconcileVerseWordsOnEdit(line, before, secondStartBase);
+
+                state.lyrics.splice(idx + 1, 0, {
+                  id: makeId(),
+                  baseTime: secondStartBase,
+                  endTime: line.endTime,
+                  text: after,
+                  words: secondWords
+                });
+              } else {
+                state.lyrics.splice(idx + 1, 0, {
+                  id: makeId(),
+                  baseTime: interpolatedBase,
+                  endTime: null,
+                  text: '',
+                  words: null
+                });
+              }
+              refreshAllLyricViews({ focusRowIndex: idx + 1, cursorPos: 0 });
+            } else if (e.key === 'Backspace' && textArea.value === '' && state.lyrics.length > 1) {
+              e.preventDefault();
+              pushUndoSnapshot();
+              state.lyrics.splice(idx, 1);
+              const targetIdx = Math.max(0, idx - 1);
+              refreshAllLyricViews({ focusRowIndex: targetIdx, cursorPos: 'end' });
+            }
+          });
+
+          // 3. Quiet Hover/Focus Quick Correction Tools (Stamp Time, -0.1/+0.1s Nudge, Word-Sync Drawer, Delete)
+          const tools = document.createElement('div');
+          tools.className = 'verse-tools flex items-center gap-0.5 shrink-0 pt-0.5';
+
+          // Stamp current player time onto this verse
+          const stampBtn = document.createElement('button');
+          stampBtn.type = 'button';
+          stampBtn.title = 'Fijar el tiempo actual del reproductor en este verso';
+          stampBtn.className = 'btn-gentle w-6 h-6 rounded-md flex items-center justify-center cursor-pointer hover:bg-[var(--bg-input)]';
+          stampBtn.style.color = 'var(--ink-secondary)';
+          stampBtn.innerHTML = '<span class="material-symbols-rounded text-[15px]">timer</span>';
+          stampBtn.addEventListener('click', () => {
+            pushUndoSnapshot();
+            const newBase = round2(state.currentTime - state.offsetSeconds);
+            const delta = newBase - line.baseTime;
+            line.baseTime = newBase;
+            if (Array.isArray(line.words)) {
+              line.words.forEach((w) => { w.baseTime = round2(w.baseTime + delta); });
+            }
+            state.lyrics.sort((a, b) => a.baseTime - b.baseTime);
+            refreshAllLyricViews();
+            showToast(`Marcado en ${formatLrcTime(state.currentTime)}`, 'timer');
+          });
+
+          // Micro-nudge -0.15s / +0.15s for this single verse
+          const nudgeMinusBtn = document.createElement('button');
+          nudgeMinusBtn.type = 'button';
+          nudgeMinusBtn.title = 'Adelantar este verso (-0.15s)';
+          nudgeMinusBtn.className = 'btn-gentle px-1 h-6 rounded-md font-mono-time text-[10px] cursor-pointer hover:bg-[var(--bg-input)]';
+          nudgeMinusBtn.style.color = 'var(--ink-muted)';
+          nudgeMinusBtn.textContent = '-.15';
+          nudgeMinusBtn.addEventListener('click', () => nudgeSingleVerse(idx, -0.15));
+
+          const nudgePlusBtn = document.createElement('button');
+          nudgePlusBtn.type = 'button';
+          nudgePlusBtn.title = 'Retrasar este verso (+0.15s)';
+          nudgePlusBtn.className = 'btn-gentle px-1 h-6 rounded-md font-mono-time text-[10px] cursor-pointer hover:bg-[var(--bg-input)]';
+          nudgePlusBtn.style.color = 'var(--ink-muted)';
+          nudgePlusBtn.textContent = '+.15';
+          nudgePlusBtn.addEventListener('click', () => nudgeSingleVerse(idx, 0.15));
+
+          tools.appendChild(stampBtn);
+          tools.appendChild(nudgeMinusBtn);
+          tools.appendChild(nudgePlusBtn);
+
+          // Word-Sync individual word timing drawer toggle (only shown in Word-Sync mode when verse has words)
+          if (isWordSyncMode && line.text.trim()) {
+            const wordsBtn = document.createElement('button');
+            wordsBtn.type = 'button';
+            wordsBtn.title = 'Ajustar tiempos palabra por palabra';
+            const isExpanded = state.expandedWordRowId === line.id;
+            wordsBtn.className = 'btn-gentle w-6 h-6 rounded-md flex items-center justify-center cursor-pointer hover:bg-[var(--bg-input)]';
+            wordsBtn.style.color = isExpanded ? 'var(--accent)' : 'var(--ink-muted)';
+            wordsBtn.innerHTML = '<span class="material-symbols-rounded text-[15px]">graphic_eq</span>';
+            wordsBtn.addEventListener('click', () => {
+              state.expandedWordRowId = isExpanded ? null : line.id;
+              renderVisualLyrics();
+            });
+            tools.appendChild(wordsBtn);
+          }
+
+          // Delete verse
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.title = 'Eliminar verso';
+          delBtn.ariaLabel = `Eliminar verso ${idx + 1}`;
+          delBtn.className = 'btn-gentle w-6 h-6 rounded-md flex items-center justify-center cursor-pointer hover:bg-[var(--bg-input)]';
+          delBtn.style.color = 'var(--ink-muted)';
+          delBtn.innerHTML = '<span class="material-symbols-rounded text-[15px]">close</span>';
+          delBtn.addEventListener('click', () => {
+            pushUndoSnapshot();
+            state.lyrics.splice(idx, 1);
+            refreshAllLyricViews();
+          });
+          tools.appendChild(delBtn);
+
+          mainRow.appendChild(timeCluster);
+          mainRow.appendChild(textArea);
+          mainRow.appendChild(tools);
+          wrapper.appendChild(mainRow);
+
+          // Optional Expanded Word-Sync Chip Editor for fine-tuning individual words
+          if (isWordSyncMode && state.expandedWordRowId === line.id) {
+            if (!Array.isArray(line.words) || !line.words.length) {
+              // Materialize initial phonetic-weighted word timings so user can tweak them individually
+              const est = getEffectiveWordsForLine(line, state.lyrics[idx + 1]);
+              line.words = est.map((w) => ({ baseTime: round2(w.time - state.offsetSeconds), text: w.text }));
+            }
+
+            const drawer = document.createElement('div');
+            drawer.className = 'mt-2 ml-7 p-2.5 rounded-xl border flex flex-wrap gap-1.5';
+            drawer.style.backgroundColor = 'var(--bg-input)';
+            drawer.style.borderColor = 'var(--border-soft)';
+
+            line.words.forEach((wObj, wIdx) => {
+              const chip = document.createElement('div');
+              chip.className = 'inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-xs';
+              chip.style.backgroundColor = 'var(--bg-surface)';
+              chip.style.borderColor = 'var(--border-soft)';
+
+              const wTimeInput = document.createElement('input');
+              wTimeInput.type = 'text';
+              wTimeInput.dataset.wordIdx = String(wIdx);
+              wTimeInput.value = formatLrcTime(effectiveTime(wObj.baseTime));
+              wTimeInput.className = 'w-[64px] bg-transparent font-mono-time text-[11px] focus:outline-none text-center';
+              wTimeInput.style.color = 'var(--accent)';
+              wTimeInput.addEventListener('change', () => {
+                const parsed = parseTime(wTimeInput.value);
+                if (parsed !== null) {
+                  pushUndoSnapshot();
+                  wObj.baseTime = round2(parsed - state.offsetSeconds);
+                  if (wIdx === 0) line.baseTime = wObj.baseTime;
+                  refreshAllLyricViews();
+                } else {
+                  wTimeInput.value = formatLrcTime(effectiveTime(wObj.baseTime));
+                }
+              });
+
+              const wLabel = document.createElement('span');
+              wLabel.textContent = wObj.text;
+              wLabel.style.color = 'var(--ink-primary)';
+
+              chip.appendChild(wTimeInput);
+              chip.appendChild(wLabel);
+              drawer.appendChild(chip);
+            });
+
+            wrapper.appendChild(drawer);
+          }
+
+          fragment.appendChild(wrapper);
+        });
+
+        els.visualLyricsContainer.appendChild(fragment);
+
+        // Resize all multi-line textareas after mount
+        els.visualLyricsContainer.querySelectorAll('.verse-textarea').forEach(autoResizeTextarea);
+        highlightActiveVerseRow({ scrollIntoView: false });
+
+        if (focusRowIndex !== null) {
+          focusVerseInput(focusRowIndex, cursorPos);
+        }
+      }
+
+      function focusVerseInput(idx, pos = 'end') {
+        const row = els.visualLyricsContainer.querySelector(`[data-verse-idx="${idx}"]`);
+        if (!row) return;
+        const ta = row.querySelector('.verse-textarea');
+        if (!ta) return;
+        ta.focus();
+        const len = ta.value.length;
+        const target = pos === 'start' ? 0 : (pos === 'end' ? len : Math.min(len, Number(pos) || 0));
+        ta.setSelectionRange(target, target);
+      }
+
+      function nudgeSingleVerse(idx, deltaSec) {
+        const line = state.lyrics[idx];
+        if (!line) return;
+        pushUndoSnapshot();
+        line.baseTime = round2(line.baseTime + deltaSec);
+        if (Array.isArray(line.words)) {
+          line.words.forEach((w) => { w.baseTime = round2(w.baseTime + deltaSec); });
+        }
+        state.lyrics.sort((a, b) => a.baseTime - b.baseTime);
+        refreshAllLyricViews();
+      }
+
+      function refreshAllLyricViews(focusOpts) {
+        renderVisualLyrics(focusOpts);
+        els.rawLyricsTextarea.value = buildExportText();
+        renderTransportReadout();
+        updateKaraokeMonitor();
+      }
+
+      function setViewMode(mode) {
+        state.viewMode = mode;
+        const isVisual = mode === 'visual';
+        if (isVisual) {
+          els.visualLyricsContainer.classList.remove('hidden');
+          els.rawEditorWrapper.classList.add('hidden');
+          els.tabVisualBtn.style.backgroundColor = 'var(--accent)';
+          els.tabVisualBtn.style.color = 'var(--accent-ink)';
+          els.tabRawBtn.style.backgroundColor = 'transparent';
+          els.tabRawBtn.style.color = 'var(--ink-secondary)';
+          renderVisualLyrics();
+        } else {
+          els.visualLyricsContainer.classList.add('hidden');
+          els.rawEditorWrapper.classList.remove('hidden');
+          els.tabRawBtn.style.backgroundColor = 'var(--accent)';
+          els.tabRawBtn.style.color = 'var(--accent-ink)';
+          els.tabVisualBtn.style.backgroundColor = 'transparent';
+          els.tabVisualBtn.style.color = 'var(--ink-secondary)';
+          els.rawLyricsTextarea.value = buildExportText();
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // 8. REINFORCED GEMINI AUDIO TRANSCRIPTION (UNIVERSAL REAL WORD-SYNC)
+      // -----------------------------------------------------------------------
+      function clearApiError() {
+        els.apiErrorBanner.classList.add('hidden');
+      }
+
+      function showApiError(title, hint, rawDetails) {
+        els.apiErrorTitle.textContent = title;
+        els.apiErrorHint.textContent = hint;
+        els.apiErrorRaw.textContent = rawDetails || '';
+        els.apiErrorBanner.classList.remove('hidden');
+      }
+
+      function buildFriendlyErrorHint(status, rawMsg) {
+        const lower = String(rawMsg || '').toLowerCase();
+        if (status === 429 || lower.includes('quota') || lower.includes('rate limit') || lower.includes('resource_exhausted')) {
+          return 'Se alcanzó el límite gratuito por minuto de Gemini (429). Espera unos segundos, cambia a gemini-2.5-flash-lite o activa el modelo de respaldo en Ajustes.';
+        }
+        if (status === 401 || status === 403 || lower.includes('api key') || lower.includes('unauthorized')) {
+          return 'Tu API Key de Google AI Studio no es válida o tiene espacios extra. Revísala en Ajustes.';
+        }
+        if (status === 400) {
+          return 'Google Gemini rechazó la pista (400). Si es de YouTube, verifica que el video sea público (no oculto ni con restricción de edad), o sube el archivo de audio local.';
+        }
+        if (status >= 500) {
+          return `Error temporal en los servidores de Google Gemini (${status}). Intenta de nuevo en unos momentos.`;
+        }
+        if (lower.includes('failed to fetch') || lower.includes('networkerror')) {
+          return 'Fallo de conexión a internet al contactar con Google Gemini.';
+        }
+        return 'No se pudo completar la transcripción. Revisa el detalle técnico abajo.';
+      }
+
+      async function extractErrorFromResponse(response, modelName) {
+        let rawText = '';
+        let extractedMsg = '';
+        try {
+          rawText = await response.text();
+          const json = JSON.parse(rawText);
+          extractedMsg = json?.error?.message || json?.message || rawText;
+        } catch (_) {
+          extractedMsg = rawText || response.statusText || 'Error desconocido';
+        }
+        const err = new Error(extractedMsg);
+        err.status = response.status;
+        err.model = modelName;
+        err.raw = `[HTTP ${response.status} · ${modelName}] ${extractedMsg}`;
+        return err;
+      }
+
+      function fileToBase64(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const res = String(reader.result || '');
+            const comma = res.indexOf(',');
+            resolve(comma !== -1 ? res.slice(comma + 1) : res);
+          };
+          reader.onerror = () => reject(new Error('No se pudo leer el archivo de audio local.'));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function callGeminiApi(slot, { mediaPart, systemPrompt, userPrompt }) {
+        const model = (slot.model || 'gemini-2.5-flash').trim();
+        const apiKey = (slot.key || '').trim();
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{ text: systemPrompt }]
+            },
+            contents: [{
+              parts: [
+                mediaPart,
+                { text: userPrompt }
+              ]
+            }],
+            generationConfig: {
+              temperature: 0.15,
+              topP: 0.85,
+              maxOutputTokens: 16384
+            }
+          })
+        });
+
+        if (!response.ok) throw await extractErrorFromResponse(response, model);
+        const data = await response.json();
+        const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text).join('\n') || '';
+        if (!text.trim()) {
+          throw new Error('Gemini devolvió una respuesta vacía (la canción podría ser solo instrumental).');
+        }
+        return text;
+      }
+
+      async function handleGenerate() {
+        const rawUrl = els.ytUrlInput.value.trim();
+        const videoId = extractYouTubeId(rawUrl);
+        const hasLocalAudio = Boolean(state.localAudioFile);
+
+        if (!videoId && !hasLocalAudio) {
+          showToast('Pega un enlace de YouTube o sube un archivo de audio', 'error');
+          els.ytUrlInput.focus();
+          return;
+        }
+
+        if (!videoId && hasLocalAudio && state.localAudioFile.size > 20 * 1024 * 1024) {
+          showToast('Para transcribir audio local sin enlace de YouTube usa un archivo menor a 20 MB (ej. MP3/M4A)', 'error');
+          return;
+        }
+
+        const primaryKey = (state.apiPrimary.key || '').trim();
+        const secondaryModel = state.apiSecondary.model || 'none';
+        const secondaryKey = (state.apiSecondary.key || '').trim() || primaryKey;
+        const hasPrimary = Boolean(primaryKey);
+        const hasSecondary = Boolean(secondaryModel !== 'none' && secondaryKey);
+
+        if (!hasPrimary && !hasSecondary) {
+          showToast('Configura tu API Key gratuita de Gemini primero', 'key');
+          openModal();
+          return;
+        }
+
+        clearApiError();
+        if (videoId && videoId !== state.videoId) {
+          state.videoId = videoId;
+          autoFetchYouTubeMetadata(videoId);
+          refreshMonitorStage();
+        }
+
+        // UI Loading State
+        els.generateBtn.disabled = true;
+        els.generateIcon.classList.add('hidden');
+        els.generateLoader.classList.remove('hidden');
+        els.generateLoader.classList.add('inline-flex');
+        els.generateLabel.textContent = 'Escuchando...';
+        els.headerPlatterDisc.classList.add('is-spinning');
+
+        els.visualLyricsContainer.classList.add('hidden');
+        els.rawEditorWrapper.classList.add('hidden');
+        els.loadingPanel.classList.remove('hidden');
+        els.loadingPanel.classList.add('flex');
+
+        try {
+          // Prepare media payload (YouTube native stream URI if available, otherwise local audio inline base64)
+          let mediaPart;
+          if (videoId) {
+            mediaPart = { file_data: { file_uri: `https://www.youtube.com/watch?v=${videoId}` } };
+          } else {
+            els.loadingSubtext.textContent = 'Preparando audio local para Gemini...';
+            const b64 = await fileToBase64(state.localAudioFile);
+            const mime = state.localAudioFile.type || 'audio/mpeg';
+            mediaPart = { inline_data: { mime_type: mime, data: b64 } };
+          }
+
+          const lang = els.languageSelect.value;
+          const titleHint = els.trackTitleInput.value.trim();
+          const artistHint = els.trackArtistInput.value.trim();
+
+          // Reinforced Acoustic & Phonetic Specialist System Prompt (Universal Word-Sync A2 LRC)
+          const systemPrompt = [
+            'You are an expert musicologist, phonetic lyric transcriber, and precision karaoke synchronization engineer specializing in obscure, indie, and uncatalogued songs.',
+            'Your task is to listen directly to the vocal track of the provided audio and produce a 100% faithful, phonetically and grammatically coherent Enhanced LRC (Word-Sync) transcription.',
+            '',
+            'REQUIRED OUTPUT FORMAT (STRICT):',
+            'Every sung verse MUST be output on its own line with both the verse start timestamp [mm:ss.xx] and real acoustic word-by-word onset timestamps <mm:ss.xx>:',
+            '[mm:ss.xx] <mm:ss.xx> FirstWord <mm:ss.xx> second <mm:ss.xx> third',
+            '',
+            'ACOUSTIC TIMING & WORD-SYNC PRECISION:',
+            '1. The verse timestamp [mm:ss.xx] and the first word tag <mm:ss.xx> MUST match the exact hundredth of a second when the singer begins singing that verse.',
+            '2. Every individual word MUST have its own <mm:ss.xx> tag marking the EXACT moment that word is sung in the audio.',
+            '3. NEVER distribute word timestamps evenly or mathematically! Real singing has syncopation, fast syllables, micro-pauses, and long held vowels. Capture the true rhythmic cadence of each word.',
+            '4. All timestamps must be strictly chronological and formatted as mm:ss.xx (two-digit minutes, two-digit seconds, two-digit hundredths).',
+            '',
+            'LYRIC QUALITY & TRANSCRIPTION FIDELITY:',
+            '5. Listen closely to phonetics, rhyme scheme, vocal phrasing, and semantic context so lyrics make natural linguistic sense rather than misheard nonsense.',
+            '6. Use song title and artist hints (when provided) to spell proper nouns, chorus hooks, regional idioms, and recurring phrases accurately.',
+            '7. Break lines at natural vocal breaths and musical phrases (typically 4 to 10 words per line). Never cram multiple long sentences into one giant line.',
+            '8. Transcribe the ENTIRE song from first vocal to final vocal. Write out every repeated chorus, hook, and outro verse in full at its actual timestamp. NEVER write shortcuts like [Chorus], [Verse 1], (x2), or [Repeat].',
+            '9. Use natural capitalization and accurate spelling/diacritics (e.g. proper Spanish accents á, é, í, ó, ú, ñ). Do not put trailing periods at the end of lines.',
+            '',
+            'STRICT SILENCE & INSTRUMENTAL RULES:',
+            '10. NEVER output timestamps for intros, outros, instrumental solos, breaths, or vocal pauses.',
+            '11. NEVER output placeholder tags like [Instrumental], (Music), (Solo), "♪", "...", or empty timestamp lines.',
+            '12. Output ONLY the raw Enhanced LRC lines—no markdown code fences (```), no metadata headers ([ti:], [ar:]), and no commentary.'
+          ].join('\n');
+
+          const langDescriptions = {
+            es: 'Spanish (use accurate Spanish orthography, accents, and natural phrasing)',
+            en: 'English',
+            ja: 'Japanese (write natural Japanese script or clean Romaji matching the vocal phrasing consistently)',
+            pt: 'Portuguese',
+            ko: 'Korean',
+            fr: 'French',
+            it: 'Italian'
+          };
+
+          const userPrompt = [
+            'Transcribe all sung lyrics from this audio with exact verse and word-level timestamps in Enhanced LRC format: [mm:ss.xx] <mm:ss.xx> word1 <mm:ss.xx> word2 ...',
+            lang !== 'auto' ? `Primary vocal language: ${langDescriptions[lang] || lang}.` : 'Detect the sung language(s) automatically with high accuracy.',
+            titleHint ? `Song title context: "${titleHint}".` : '',
+            artistHint ? `Artist context: "${artistHint}".` : ''
+          ].filter(Boolean).join('\n');
+
+          let textOutput = '';
+          let usedLabel = '';
+          let primaryError = null;
+
+          if (hasPrimary) {
+            const pModel = state.apiPrimary.model || 'gemini-2.5-flash';
+            els.loadingSubtext.textContent = `Transcribiendo voz y ritmo por palabra con ${pModel}...`;
+            try {
+              textOutput = await callGeminiApi({ model: pModel, key: primaryKey }, { mediaPart, systemPrompt, userPrompt });
+              usedLabel = pModel;
+            } catch (err) {
+              primaryError = err;
+              if (hasSecondary) {
+                els.loadingSubtext.textContent = `Cambiando automáticamente a respaldo (${secondaryModel})...`;
+                showToast(`Usando modelo de respaldo (${secondaryModel})`, 'swap_horiz');
+              } else {
+                throw err;
+              }
+            }
+          }
+
+          if (!textOutput && hasSecondary) {
+            try {
+              textOutput = await callGeminiApi({ model: secondaryModel, key: secondaryKey }, { mediaPart, systemPrompt, userPrompt });
+              usedLabel = `${secondaryModel} (respaldo)`;
+            } catch (secErr) {
+              secErr.combinedRaw = primaryError
+                ? `Principal:\n${primaryError.raw || primaryError.message}\n\nRespaldo:\n${secErr.raw || secErr.message}`
+                : (secErr.raw || secErr.message);
+              throw secErr;
+            }
+          }
+
+          if (!/[\[<]\d{1,3}:\d{1,2}/.test(textOutput)) {
+            throw new Error(`Gemini no devolvió marcas de tiempo válidas:\n${textOutput.slice(0, 300)}`);
+          }
+
+          if (state.lyrics.length) pushUndoSnapshot();
+          parseRawLrcIntoState(textOutput, { stripSilences: true, resetOffset: true });
+          state.expandedWordRowId = null;
+
+          refreshAllLyricViews();
+          switchTab('letras');
+          showToast(`Letra lista (${state.lyrics.length} versos · ${usedLabel})`, 'auto_awesome');
+        } catch (err) {
+          const statusLabel = err.status ? `Error ${err.status}` : 'Error';
+          const hint = buildFriendlyErrorHint(err.status, err.message);
+          showApiError(statusLabel, hint, err.combinedRaw || err.raw || err.message);
+          showToast('No se pudo transcribir la pista', 'error');
+        } finally {
+          els.generateBtn.disabled = false;
+          els.generateIcon.classList.remove('hidden');
+          els.generateLoader.classList.add('hidden');
+          els.generateLoader.classList.remove('inline-flex');
+          els.generateLabel.textContent = 'Transcribir letra';
+          if (!state.isPlaying) {
+            els.headerPlatterDisc.classList.remove('is-spinning');
+          }
+          els.loadingPanel.classList.add('hidden');
+          els.loadingPanel.classList.remove('flex');
+          setViewMode(state.viewMode);
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // 9. LOCAL AUDIO FILE HANDLING & EXPORT
+      // -----------------------------------------------------------------------
+      function attachLocalAudioFile(file) {
+        if (!file) return;
+        if (state.localAudioUrl) {
+          URL.revokeObjectURL(state.localAudioUrl);
+        }
+        state.localAudioFile = file;
+        state.localAudioUrl = URL.createObjectURL(file);
+        els.htmlAudioPlayer.src = state.localAudioUrl;
+        els.htmlAudioPlayer.load();
+
+        els.localAudioName.textContent = file.name;
+        els.localAudioBadge.classList.remove('hidden');
+        els.localAudioBadge.classList.add('flex');
+        els.attachAudioLabel.textContent = 'Cambiar audio';
+
+        // Auto-fill title from filename if empty
+        if (!els.trackTitleInput.value.trim()) {
+          const base = file.name.replace(/\.[^/.]+$/, '').replace(/[_]+/g, ' ').trim();
+          const parts = base.split(/\s+-\s+/);
+          if (parts.length === 2) {
+            if (!els.trackArtistInput.value.trim()) els.trackArtistInput.value = parts[0].trim();
+            els.trackTitleInput.value = parts[1].trim();
+          } else {
+            els.trackTitleInput.value = base;
+          }
+        }
+
+        refreshMonitorStage();
+        showToast('Audio local listo y sincronizado', 'music_note');
+      }
+
+      function removeLocalAudioFile() {
+        els.htmlAudioPlayer.pause();
+        els.htmlAudioPlayer.removeAttribute('src');
+        if (state.localAudioUrl) {
+          URL.revokeObjectURL(state.localAudioUrl);
+        }
+        state.localAudioFile = null;
+        state.localAudioUrl = null;
+        els.localAudioInput.value = '';
+        els.localAudioBadge.classList.add('hidden');
+        els.localAudioBadge.classList.remove('flex');
+        els.attachAudioLabel.textContent = 'Subir audio local';
+        refreshMonitorStage();
+      }
+
+      async function copyLyricsToClipboard() {
+        if (state.viewMode === 'raw') {
+          parseRawLrcIntoState(els.rawLyricsTextarea.value);
+        }
+        const content = state.viewMode === 'raw' ? els.rawLyricsTextarea.value : buildExportText();
+        if (!content.trim()) {
+          showToast('Todavía no hay letra para copiar', 'info');
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(content);
+          showToast('Letra copiada al portapapeles', 'content_copy');
+        } catch (_) {
+          const temp = document.createElement('textarea');
+          temp.value = content;
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+          showToast('Letra copiada al portapapeles', 'content_copy');
+        }
+      }
+
+      function downloadLrcFile() {
+        if (state.viewMode === 'raw') {
+          parseRawLrcIntoState(els.rawLyricsTextarea.value);
+        }
+        const content = state.viewMode === 'raw' ? els.rawLyricsTextarea.value : buildExportText();
+        if (!content.trim()) {
+          showToast('Todavía no hay letra para descargar', 'info');
+          return;
+        }
+        const isPlain = PROFILES[state.profile].mode === 'plain';
+        const ext = isPlain ? 'txt' : 'lrc';
+        const baseName = (els.trackTitleInput.value.trim() || 'unheard_lyrics')
+          .replace(/[^a-zA-Z0-9áéíóúñÁÉÍÓÚÑ _-]/g, '')
+          .trim()
+          .replace(/\s+/g, '_')
+          .toLowerCase();
+
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${baseName || 'unheard'}.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`Guardado: ${baseName || 'unheard'}.${ext}`, 'download');
+      }
+
+      // -----------------------------------------------------------------------
+      // 10. MODAL & EVENT BINDINGS
+      // -----------------------------------------------------------------------
+      function syncSecondaryInputsState() {
+        const disabled = els.secondaryModelSelect.value === 'none';
+        els.secondaryApiKeyInput.disabled = disabled;
+        els.secondaryApiKeyInput.style.opacity = disabled ? '0.45' : '1';
+      }
+
+      function openModal() {
+        els.primaryModelSelect.value = VALID_GEMINI_MODELS.includes(state.apiPrimary.model)
+          ? state.apiPrimary.model
+          : 'gemini-2.5-flash';
+        els.apiKeyInput.value = state.apiPrimary.key || '';
+        els.secondaryModelSelect.value =
+          state.apiSecondary.model === 'none' || VALID_GEMINI_MODELS.includes(state.apiSecondary.model)
+            ? state.apiSecondary.model
+            : 'none';
+        els.secondaryApiKeyInput.value = state.apiSecondary.key || '';
+        syncSecondaryInputsState();
+
+        els.settingsModal.classList.remove('hidden');
+        els.settingsModal.classList.add('flex');
+        els.closeSettingsBtn.focus();
+      }
+
+      function closeModal() {
+        els.settingsModal.classList.add('hidden');
+        els.settingsModal.classList.remove('flex');
+      }
+
+      // Global keyboard shortcuts (Escape closes modal; Ctrl/Cmd+Z undoes structural verse edits)
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !els.settingsModal.classList.contains('hidden')) {
+          closeModal();
+          return;
+        }
+        const tag = document.activeElement?.tagName;
+        const inTextInput = tag === 'INPUT' || tag === 'TEXTAREA';
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey && !inTextInput) {
+          if (state.undoStack.length) {
+            e.preventDefault();
+            performUndo();
+          }
+        }
+      });
+
+      els.brandLogoBtn.addEventListener('click', () => {
+        switchTab('enlace');
+      });
+
+      els.navItems.forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.navTab));
+      });
+
+      els.profileChips.forEach((chip) => {
+        chip.addEventListener('click', () => setProfile(chip.dataset.profile));
+      });
+
+      // Optional [ti:], [ar:], [by:] Metadata Toggle Switch
+      els.metadataToggleBtn.addEventListener('click', () => {
+        if (PROFILES[state.profile].mode === 'plain') return;
+        state.includeMetadataHeaders = !state.includeMetadataHeaders;
+        try { localStorage.setItem('unheard_include_headers', String(state.includeMetadataHeaders)); } catch (_) {}
+        renderMetadataToggleUI();
+        els.rawLyricsTextarea.value = buildExportText();
+        showToast(
+          state.includeMetadataHeaders ? 'Etiquetas [ti/ar/by] activadas' : 'Etiquetas [ti/ar/by] ocultas',
+          'tune'
+        );
+      });
+
+      // YouTube URL live detection + oEmbed metadata autofill
+      let urlDebounce = null;
+      els.ytUrlInput.addEventListener('input', () => {
+        const val = els.ytUrlInput.value.trim();
+        els.clearUrlBtn.classList.toggle('hidden', !val);
+        els.clearUrlBtn.classList.toggle('flex', Boolean(val));
+
+        clearTimeout(urlDebounce);
+        urlDebounce = setTimeout(() => {
+          const vid = extractYouTubeId(val);
+          if (vid && vid !== state.videoId) {
+            state.videoId = vid;
+            autoFetchYouTubeMetadata(vid);
+            refreshMonitorStage();
+          } else if (!val && state.videoId) {
+            state.videoId = null;
+            state.autoFilledMetaForVideo = null;
+            refreshMonitorStage();
+          }
+        }, 220);
+      });
+
+      els.clearUrlBtn.addEventListener('click', () => {
+        els.ytUrlInput.value = '';
+        els.clearUrlBtn.classList.add('hidden');
+        els.clearUrlBtn.classList.remove('flex');
+        state.videoId = null;
+        state.autoFilledMetaForVideo = null;
+        clearApiError();
+        refreshMonitorStage();
+        els.ytUrlInput.focus();
+      });
+
+      // Local audio file controls
+      els.attachAudioBtn.addEventListener('click', () => els.localAudioInput.click());
+      els.quickLoadAudioSyncBtn.addEventListener('click', () => els.localAudioInput.click());
+      els.localAudioInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (file) attachLocalAudioFile(file);
+      });
+      els.removeLocalAudioBtn.addEventListener('click', removeLocalAudioFile);
+
+      // HTML5 Audio Native Events
+      els.htmlAudioPlayer.addEventListener('loadedmetadata', () => {
+        if (Number.isFinite(els.htmlAudioPlayer.duration) && els.htmlAudioPlayer.duration > 0) {
+          state.duration = els.htmlAudioPlayer.duration;
+          renderTransportReadout();
+        }
+      });
+      els.htmlAudioPlayer.addEventListener('play', () => updateSyncLoopState(true));
+      els.htmlAudioPlayer.addEventListener('pause', () => updateSyncLoopState(false));
+      els.htmlAudioPlayer.addEventListener('ended', () => {
+        state.currentTime = 0;
+        updateSyncLoopState(false);
+        renderTransportReadout();
+      });
+
+      // Metadata fields live sync
+      els.trackTitleInput.addEventListener('input', () => {
+        state.autoFilledMetaForVideo = null;
+        if (state.includeMetadataHeaders) els.rawLyricsTextarea.value = buildExportText();
+      });
+      els.trackArtistInput.addEventListener('input', () => {
+        state.autoFilledMetaForVideo = null;
+        if (state.includeMetadataHeaders) els.rawLyricsTextarea.value = buildExportText();
+      });
+
+      // Generate button
+      els.generateBtn.addEventListener('click', handleGenerate);
+      els.closeErrorBannerBtn.addEventListener('click', clearApiError);
+
+      // Unified Transport Controls
+      els.playToggleBtn.addEventListener('click', togglePlayback);
+      els.timelineScrubber.addEventListener('input', (e) => {
+        seekPlaybackTo(parseFloat(e.target.value) || 0);
+      });
+
+      // Global Offset Slider (-5s to +5s)
+      els.offsetSlider.addEventListener('input', (e) => {
+        setOffsetSeconds(parseFloat(e.target.value) || 0);
+      });
+      els.offsetSlider.addEventListener('dblclick', () => setOffsetSeconds(0));
+      els.offsetMinusFineBtn.addEventListener('click', () => setOffsetSeconds(state.offsetSeconds - 0.05));
+      els.offsetPlusFineBtn.addEventListener('click', () => setOffsetSeconds(state.offsetSeconds + 0.05));
+      els.offsetResetBtn.addEventListener('click', () => setOffsetSeconds(0));
+
+      // Editor Mode Toggle (Versos vs Código)
+      els.tabVisualBtn.addEventListener('click', () => {
+        if (state.viewMode === 'raw' && PROFILES[state.profile].mode !== 'plain') {
+          parseRawLrcIntoState(els.rawLyricsTextarea.value);
+        }
+        setViewMode('visual');
+      });
+      els.tabRawBtn.addEventListener('click', () => setViewMode('raw'));
+
+      els.rawLyricsTextarea.addEventListener('change', () => {
+        if (PROFILES[state.profile].mode !== 'plain') {
+          pushUndoSnapshot();
+          parseRawLrcIntoState(els.rawLyricsTextarea.value);
+          updateKaraokeMonitor();
+          els.lineCountBadge.textContent = `${state.lyrics.length} ${state.lyrics.length === 1 ? 'verso' : 'versos'}`;
+        }
+      });
+
+      // Bottom Lyric Sheet Actions
+      els.addLineBtn.addEventListener('click', () => {
+        pushUndoSnapshot();
+        const defaultTime = state.currentTime > 0.5
+          ? round2(state.currentTime - state.offsetSeconds)
+          : (state.lyrics.length ? round2(state.lyrics[state.lyrics.length - 1].baseTime + 3.5) : 0);
+
+        const newLine = { id: makeId(), baseTime: defaultTime, endTime: null, text: '', words: null };
+        state.lyrics.push(newLine);
+        state.lyrics.sort((a, b) => a.baseTime - b.baseTime);
+        const newIdx = state.lyrics.findIndex((l) => l.id === newLine.id);
+
+        if (state.viewMode !== 'visual') setViewMode('visual');
+        refreshAllLyricViews({ focusRowIndex: newIdx, cursorPos: 0 });
+      });
+
+      els.undoBtn.addEventListener('click', performUndo);
+
+      els.clearLyricsBtn.addEventListener('click', () => {
+        if (!state.lyrics.length && !els.rawLyricsTextarea.value.trim()) return;
+        pushUndoSnapshot();
+        state.lyrics = [];
+        state.expandedWordRowId = null;
+        setOffsetSeconds(0, { skipRender: true });
+        els.rawLyricsTextarea.value = '';
+        refreshAllLyricViews();
+        showToast('Letra vaciada (puedes pulsar Deshacer)', 'delete_sweep');
+      });
+
+      els.copyLyricsBtn.addEventListener('click', copyLyricsToClipboard);
+      els.downloadLrcBtn.addEventListener('click', downloadLrcFile);
+
+      // Settings Modal
+      els.quickApiShortcutBtn.addEventListener('click', openModal);
+      els.openSettingsBtn.addEventListener('click', openModal);
+      els.closeSettingsBtn.addEventListener('click', closeModal);
+      els.settingsModal.addEventListener('click', (e) => {
+        if (e.target === els.settingsModal) closeModal();
+      });
+      els.secondaryModelSelect.addEventListener('change', syncSecondaryInputsState);
+
+      els.themePickBtns.forEach((btn) => {
+        btn.addEventListener('click', () => applyTheme(btn.dataset.themePick));
+      });
+
+      els.saveSettingsBtn.addEventListener('click', () => {
+        state.apiPrimary = {
+          model: els.primaryModelSelect.value || 'gemini-2.5-flash',
+          key: els.apiKeyInput.value.trim()
+        };
+        state.apiSecondary = {
+          model: els.secondaryModelSelect.value || 'none',
+          key: els.secondaryApiKeyInput.value.trim()
+        };
+        try {
+          localStorage.setItem('unheard_api_primary', JSON.stringify(state.apiPrimary));
+          localStorage.setItem('unheard_api_secondary', JSON.stringify(state.apiSecondary));
+        } catch (_) {}
+        updateApiStatusIndicators();
+        clearApiError();
+        closeModal();
+        showToast('Ajustes guardados', 'check_circle');
+      });
+
+      // -----------------------------------------------------------------------
+      // 11. INITIALIZATION
+      // -----------------------------------------------------------------------
+      applyTheme(state.theme);
+      updateApiStatusIndicators();
+      renderMetadataToggleUI();
+      setOffsetSeconds(0, { skipRender: true });
+      setProfile(state.profile);
+      setViewMode('visual');
+      switchTab('enlace');
+      refreshMonitorStage();
+    })();
+  </script>
+</body>
+</html>

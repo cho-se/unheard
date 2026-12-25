@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>unheard — Letras para canciones poco conocidas</title>
+  <title>unheard — The Place for Unknown Songs</title>
 
   <!-- Brand Favicon -->
   <link
@@ -16,7 +16,7 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Instrument Serif (Warm Editorial), Outfit (Clean Human UI), JetBrains Mono (Timestamps & Code) -->
+  <!-- Google Fonts: Instrument Serif (Editorial Soul), Outfit (Clean Human UI), JetBrains Mono (Timestamps & Code) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -32,11 +32,11 @@
 
   <style>
     /* =========================================================================
-       UNHEARD v1 — NATURAL EDITORIAL & ACOUSTIC DESIGN SYSTEM
-       Calm, human, uncluttered surfaces focused on music & lyric editing.
+       UNHEARD v1.1.0 — NATURAL EDITORIAL & ACOUSTIC DESIGN SYSTEM
+       6 Curated Studio Themes + Live 360° Custom Accent Tone Engine
        ========================================================================= */
     :root {
-      /* Theme 1: Ámbar Cálido (Default) */
+      /* Theme 1: Phosphor (Warm Obsidian + Amber) */
       --bg-canvas: #0f0f11;
       --bg-surface: #161619;
       --bg-subtle: #1d1d21;
@@ -52,8 +52,8 @@
       --accent: #e59a4c;
       --accent-bright: #f7c78e;
       --accent-ink: #1a1106;
-      --accent-soft: rgba(229, 154, 76, 0.12);
-      --accent-border: rgba(229, 154, 76, 0.32);
+      --accent-soft: rgba(229, 154, 76, 0.13);
+      --accent-border: rgba(229, 154, 76, 0.34);
 
       --status-ok: #6bc28e;
       --status-danger: #e46c6c;
@@ -62,7 +62,7 @@
       --card-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.45);
     }
 
-    /* Theme 2: Terracota */
+    /* Theme 2: Oxide (Analog Graphite + Terracotta) */
     [data-theme="oxide"] {
       --bg-canvas: #100e0f;
       --bg-surface: #181517;
@@ -79,11 +79,74 @@
       --accent: #dc6d58;
       --accent-bright: #f3a090;
       --accent-ink: #1d0905;
-      --accent-soft: rgba(220, 109, 88, 0.12);
-      --accent-border: rgba(220, 109, 88, 0.32);
+      --accent-soft: rgba(220, 109, 88, 0.13);
+      --accent-border: rgba(220, 109, 88, 0.34);
     }
 
-    /* Theme 3: Papel Claro */
+    /* Theme 3: Midnight (Deep Vinyl Navy + Periwinkle) */
+    [data-theme="midnight"] {
+      --bg-canvas: #0b0e14;
+      --bg-surface: #121721;
+      --bg-subtle: #19202e;
+      --bg-input: #0d1119;
+
+      --ink-primary: #ebeef5;
+      --ink-secondary: #97a1b5;
+      --ink-muted: #626c80;
+
+      --border-soft: rgba(235, 238, 245, 0.08);
+      --border-medium: rgba(235, 238, 245, 0.14);
+
+      --accent: #7aa2f7;
+      --accent-bright: #a9c4ff;
+      --accent-ink: #0a1224;
+      --accent-soft: rgba(122, 162, 247, 0.13);
+      --accent-border: rgba(122, 162, 247, 0.34);
+    }
+
+    /* Theme 4: Forest (Dark Moss + Sage Mint) */
+    [data-theme="forest"] {
+      --bg-canvas: #0c110e;
+      --bg-surface: #131a16;
+      --bg-subtle: #1a241e;
+      --bg-input: #0e1410;
+
+      --ink-primary: #eaf2ec;
+      --ink-secondary: #98aa9e;
+      --ink-muted: #637569;
+
+      --border-soft: rgba(234, 242, 236, 0.08);
+      --border-medium: rgba(234, 242, 236, 0.14);
+
+      --accent: #76c294;
+      --accent-bright: #a5e0bc;
+      --accent-ink: #081a0f;
+      --accent-soft: rgba(118, 194, 148, 0.13);
+      --accent-border: rgba(118, 194, 148, 0.34);
+    }
+
+    /* Theme 5: Pure OLED (True Pitch Dark + Champagne Gold) */
+    [data-theme="oled"] {
+      --bg-canvas: #040405;
+      --bg-surface: #0c0c0e;
+      --bg-subtle: #151518;
+      --bg-input: #070709;
+
+      --ink-primary: #f4f4f6;
+      --ink-secondary: #9c9ca6;
+      --ink-muted: #63636e;
+
+      --border-soft: rgba(244, 244, 246, 0.09);
+      --border-medium: rgba(244, 244, 246, 0.16);
+
+      --accent: #e2be78;
+      --accent-bright: #f5dba3;
+      --accent-ink: #171206;
+      --accent-soft: rgba(226, 190, 120, 0.13);
+      --accent-border: rgba(226, 190, 120, 0.34);
+    }
+
+    /* Theme 6: Paper (Warm Daylight Vellum + Burnt Sienna) */
     [data-theme="paper"] {
       --bg-canvas: #f5f2eb;
       --bg-surface: #fcfbf8;
@@ -108,6 +171,11 @@
       --status-danger-bg: rgba(196, 58, 58, 0.08);
 
       --card-shadow: 0 8px 24px -12px rgba(32, 26, 18, 0.08);
+    }
+
+    ::selection {
+      background-color: var(--accent-soft);
+      color: var(--ink-primary);
     }
 
     * {
@@ -265,6 +333,50 @@
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
     }
 
+    /* 360° Full-Spectrum Accent Hue Slider */
+    input[type="range"].hue-spectrum-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      outline: none;
+      background: linear-gradient(
+        to right,
+        hsl(0, 72%, 60%),
+        hsl(45, 75%, 60%),
+        hsl(90, 65%, 55%),
+        hsl(150, 65%, 55%),
+        hsl(200, 75%, 60%),
+        hsl(255, 75%, 66%),
+        hsl(310, 72%, 63%),
+        hsl(360, 72%, 60%)
+      );
+    }
+    input[type="range"].hue-spectrum-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--accent);
+      cursor: pointer;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+      transition: transform 0.14s ease;
+    }
+    input[type="range"].hue-spectrum-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.14);
+    }
+    input[type="range"].hue-spectrum-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--accent);
+      cursor: pointer;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+    }
+
     /* Lyric Sheet Rows — Spacious, calm, effortless to edit */
     .verse-row {
       border-radius: 11px;
@@ -334,26 +446,26 @@
   </style>
 </head>
 
-<body class="antialiased selection:bg-[#e59a4c]/25">
+<body class="antialiased">
 
-  <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-28 lg:pb-12">
+  <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-28 lg:pb-10">
 
     <!-- =======================================================================
-         HEADER — Simple, human, uncluttered
+         HEADER — Editorial Spanglish Soul
          ======================================================================= -->
     <header class="flex items-center justify-between gap-4 mb-6">
       <div class="flex items-center gap-3 min-w-0">
         <button
           id="brandLogoBtn"
           type="button"
-          title="unheard"
+          title="unheard — The Place for Unknown Songs"
           class="brand-btn btn-gentle shrink-0 w-11 h-11 flex items-center justify-center rounded-xl cursor-pointer"
         >
           <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <rect x="3" y="3" width="94" height="94" rx="22" style="fill: var(--bg-surface); stroke: var(--border-medium);" stroke-width="2" />
             <g id="headerPlatterDisc" class="platter-disc">
               <circle cx="50" cy="50" r="37" style="fill: var(--bg-input); stroke: var(--border-soft);" stroke-width="1.5" />
-              <circle cx="50" cy="50" r="31" style="stroke: var(--accent);" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="4 3" />
+              <circle cx="50" cy="50" r="31" style="stroke: var(--accent);" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 3" />
             </g>
             <path
               d="M 34 35 L 34 52.5 C 34 61.336 41.163 68.5 50 68.5 C 58.837 68.5 66 61.336 66 52.5 L 66 42.5"
@@ -370,11 +482,11 @@
 
         <div class="min-w-0">
           <div class="flex items-baseline gap-2">
-            <h1 class="text-xl font-bold tracking-tight leading-none">unheard</h1>
-            <span class="text-xs font-medium" style="color: var(--ink-muted);">v1.0</span>
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight leading-none">unheard</h1>
+            <span class="text-xs font-mono-time" style="color: var(--ink-muted);">v1.1.0</span>
           </div>
           <p class="text-sm leading-snug mt-0.5 truncate" style="color: var(--ink-secondary);">
-            Letras para <span class="font-serif-editorial italic text-base" style="color: var(--accent);">canciones poco conocidas</span>
+            The place for <span class="font-serif-editorial italic text-base sm:text-lg" style="color: var(--accent);">unknown &amp; forgotten songs</span>
           </p>
         </div>
       </div>
@@ -387,74 +499,80 @@
           style="background-color: var(--bg-surface); border-color: var(--border-medium); color: var(--ink-primary);"
         >
           <span id="settingsDot" class="w-2 h-2 rounded-full" style="background-color: var(--accent);"></span>
-          <span id="apiStatusPillLabel" class="truncate max-w-[140px] sm:max-w-none">Configurar Gemini</span>
+          <span id="apiStatusPillLabel" class="truncate max-w-[140px] sm:max-w-none">Setup Gemini</span>
         </button>
 
         <button
           id="openSettingsBtn"
           type="button"
-          aria-label="Ajustes"
-          title="Ajustes y tema"
+          aria-label="Settings & Themes"
+          title="Settings, Themes & Accent Tone"
           class="btn-gentle w-9 h-9 rounded-full border flex items-center justify-center cursor-pointer"
           style="background-color: var(--bg-surface); border-color: var(--border-medium); color: var(--ink-secondary);"
         >
-          <span class="material-symbols-rounded text-[19px]">tune</span>
+          <span class="material-symbols-rounded text-[19px]">palette</span>
         </button>
       </div>
     </header>
 
     <!-- =======================================================================
          TWO-COLUMN WORKSPACE
-         Left (5 cols): Song Input + Synced Player & Karaoke Monitor
-         Right (7 cols): Lyric Sheet Editor & Export
+         Left (5 cols): Track Source + Live Karaoke Monitor
+         Right (7 cols): Lyric Studio & Export
          ======================================================================= -->
     <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
       <!-- =====================================================================
-           LEFT COLUMN: SONG SOURCE + PLAYER MONITOR
+           LEFT COLUMN: TRACK SOURCE + LIVE MONITOR
            ===================================================================== -->
       <div class="lg:col-span-5 space-y-5">
 
-        <!-- SONG SOURCE CARD -->
+        <!-- TRACK SOURCE CARD -->
         <section id="view-enlace" class="space-y-4">
           <div class="surface-card p-5 space-y-3.5">
-            <!-- YouTube Link or Local Audio Input -->
-            <div>
-              <div class="flex items-center justify-between mb-1.5">
-                <label for="ytUrlInput" class="text-xs font-medium" style="color: var(--ink-secondary);">
-                  Enlace de YouTube o archivo de audio
-                </label>
-                <button
-                  id="attachAudioBtn"
-                  type="button"
-                  class="btn-gentle text-xs font-medium flex items-center gap-1 cursor-pointer hover:underline"
-                  style="color: var(--accent);"
-                >
-                  <span class="material-symbols-rounded text-[15px]">audio_file</span>
-                  <span id="attachAudioLabel">Subir audio local</span>
-                </button>
-                <input
-                  id="localAudioInput"
-                  type="file"
-                  accept="audio/*,video/mp4,video/webm,.mp3,.flac,.m4a,.wav,.ogg,.opus"
-                  class="hidden"
-                />
+            <!-- Section Heading + Local Audio Upload -->
+            <div class="flex items-baseline justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-semibold tracking-tight" style="color: var(--ink-primary);">
+                  Track Source
+                </h2>
+                <p class="text-xs" style="color: var(--ink-muted);">
+                  Pega un link de YouTube o sube un audio local
+                </p>
               </div>
+              <button
+                id="attachAudioBtn"
+                type="button"
+                class="btn-gentle text-xs font-medium flex items-center gap-1 cursor-pointer hover:underline shrink-0"
+                style="color: var(--accent);"
+              >
+                <span class="material-symbols-rounded text-[15px]">audio_file</span>
+                <span id="attachAudioLabel">Local Audio</span>
+              </button>
+              <input
+                id="localAudioInput"
+                type="file"
+                accept="audio/*,video/mp4,video/webm,.mp3,.flac,.m4a,.wav,.ogg,.opus"
+                class="hidden"
+              />
+            </div>
 
+            <div>
               <div class="input-field flex items-center gap-2 px-3 py-2.5">
                 <span class="material-symbols-rounded text-[18px] shrink-0" style="color: var(--ink-muted);">link</span>
                 <input
                   id="ytUrlInput"
                   type="url"
-                  placeholder="https://youtube.com/watch?v=..."
+                  aria-label="YouTube or YouTube Music URL"
+                  placeholder="https://youtube.com/watch?v=... o music.youtube.com/..."
                   class="w-full bg-transparent text-sm focus:outline-none placeholder:opacity-45"
                   style="color: var(--ink-primary);"
                 />
                 <button
                   id="clearUrlBtn"
                   type="button"
-                  title="Limpiar enlace"
-                  aria-label="Limpiar enlace"
+                  title="Limpiar link"
+                  aria-label="Limpiar link"
                   class="hidden btn-gentle shrink-0 w-6 h-6 rounded-full items-center justify-center cursor-pointer"
                   style="background-color: var(--bg-subtle); color: var(--ink-secondary);"
                 >
@@ -462,7 +580,7 @@
                 </button>
               </div>
 
-              <!-- Active Local Audio Pill (Shown when user attaches an MP3/FLAC/etc.) -->
+              <!-- Active Local Audio Pill -->
               <div
                 id="localAudioBadge"
                 class="hidden mt-2 px-3 py-1.5 rounded-lg border text-xs items-center justify-between gap-2"
@@ -470,7 +588,7 @@
               >
                 <div class="flex items-center gap-1.5 min-w-0">
                   <span class="material-symbols-rounded text-[16px] shrink-0" style="color: var(--accent);">music_note</span>
-                  <span id="localAudioName" class="truncate font-medium">audio.mp3</span>
+                  <span id="localAudioName" class="truncate font-medium">track.mp3</span>
                 </div>
                 <button
                   id="removeLocalAudioBtn"
@@ -484,37 +602,38 @@
               </div>
             </div>
 
-            <!-- Title, Artist & Language -->
+            <!-- Title & Artist -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <input
                 id="trackTitleInput"
                 type="text"
-                placeholder="Título de la canción"
-                aria-label="Título de la canción"
+                placeholder="Track Title (opcional)"
+                aria-label="Track Title"
                 class="input-field w-full px-3 py-2 text-xs placeholder:opacity-50"
               />
               <input
                 id="trackArtistInput"
                 type="text"
-                placeholder="Artista"
-                aria-label="Artista"
+                placeholder="Artist (opcional)"
+                aria-label="Artist"
                 class="input-field w-full px-3 py-2 text-xs placeholder:opacity-50"
               />
             </div>
 
+            <!-- Language + Generate CTA -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
               <select
                 id="languageSelect"
                 aria-label="Idioma de la canción"
                 class="input-field sm:w-44 px-3 py-2.5 text-xs font-medium cursor-pointer shrink-0"
               >
-                <option value="auto">Idioma automático</option>
+                <option value="auto">Auto Language</option>
                 <option value="es">Español</option>
-                <option value="en">Inglés</option>
-                <option value="ja">Japonés (Romaji + Original)</option>
-                <option value="pt">Portugués</option>
-                <option value="ko">Coreano</option>
-                <option value="fr">Francés</option>
+                <option value="en">English</option>
+                <option value="ja">Japanese (Romaji / JP)</option>
+                <option value="pt">Português</option>
+                <option value="ko">Korean</option>
+                <option value="fr">Français</option>
                 <option value="it">Italiano</option>
               </select>
 
@@ -531,12 +650,12 @@
                   <span class="w-[2.5px] h-full rounded-full wave-bar wave-3" style="background-color: var(--accent-ink);"></span>
                   <span class="w-[2.5px] h-full rounded-full wave-bar wave-4" style="background-color: var(--accent-ink);"></span>
                 </span>
-                <span id="generateLabel">Transcribir letra</span>
+                <span id="generateLabel">Transcribe Track</span>
               </button>
             </div>
           </div>
 
-          <!-- API Error Diagnostic Banner (Hidden unless needed) -->
+          <!-- API Error Diagnostic Banner -->
           <div
             id="apiErrorBanner"
             role="alert"
@@ -567,14 +686,23 @@
           </div>
         </section>
 
-        <!-- PLAYER & LIVE KARAOKE MONITOR -->
+        <!-- LIVE MONITOR & KARAOKE SYNC -->
         <section id="view-preview" class="mobile-hidden">
           <div class="surface-card overflow-hidden">
+
+            <div class="px-4 py-3 border-b flex items-baseline justify-between gap-2" style="border-color: var(--border-soft);">
+              <h2 class="text-sm font-semibold tracking-tight" style="color: var(--ink-primary);">
+                Live Monitor
+              </h2>
+              <span class="text-xs" style="color: var(--ink-muted);">
+                Real-time karaoke sync
+              </span>
+            </div>
 
             <!-- Hidden HTML5 Audio Element for Local Audio Sync -->
             <audio id="htmlAudioPlayer" preload="metadata" class="hidden"></audio>
 
-            <!-- Visual Stage (YouTube Player / Cover Art / Local Audio Visualizer) -->
+            <!-- Visual Stage -->
             <div
               id="videoStage"
               class="relative w-full aspect-video flex flex-col items-center justify-center p-6 text-center"
@@ -583,13 +711,13 @@
               <!-- Populated dynamically -->
             </div>
 
-            <!-- Subtle Source Status Strip (Only shown when video/audio loaded) -->
+            <!-- Subtle Source Status Strip -->
             <div
               id="playerSourceBar"
               class="hidden px-4 py-2 border-t flex items-center justify-between gap-2 text-xs"
               style="border-color: var(--border-soft); background-color: var(--bg-subtle); color: var(--ink-secondary);"
             >
-              <span id="playerSourceNote" class="truncate text-[11px]">Listo para sincronizar</span>
+              <span id="playerSourceNote" class="truncate text-[11px]">Ready to sync</span>
               <div class="flex items-center gap-2 shrink-0">
                 <button
                   id="quickLoadAudioSyncBtn"
@@ -597,7 +725,7 @@
                   class="btn-gentle text-[11px] font-medium hover:underline cursor-pointer"
                   style="color: var(--accent);"
                 >
-                  Usar audio local
+                  Local Audio
                 </button>
                 <a
                   id="openYtExternalLink"
@@ -612,12 +740,12 @@
               </div>
             </div>
 
-            <!-- Unified Playback Transport Bar (Controls YouTube API, Local Audio, or Guide Clock) -->
+            <!-- Unified Playback Transport Bar -->
             <div class="px-4 py-3.5 border-t flex items-center gap-3" style="border-color: var(--border-soft);">
               <button
                 id="playToggleBtn"
                 type="button"
-                aria-label="Reproducir o pausar"
+                aria-label="Play / Pause"
                 class="btn-gentle w-9 h-9 rounded-full flex items-center justify-center cursor-pointer shrink-0"
                 style="background-color: var(--accent); color: var(--accent-ink);"
               >
@@ -632,7 +760,7 @@
                   max="60"
                   step="0.05"
                   value="0"
-                  aria-label="Progreso de la canción"
+                  aria-label="Track timeline"
                   class="natural-slider w-full cursor-pointer block"
                 />
               </div>
@@ -644,21 +772,21 @@
               </div>
             </div>
 
-            <!-- Live Karaoke Stage (Word-by-Word & Verse-by-Verse) -->
+            <!-- Live Karaoke Stage -->
             <div class="px-5 py-5 border-t" style="border-color: var(--border-soft); background-color: var(--bg-input);">
               <div
                 id="previewCurrentLine"
                 class="font-serif-editorial italic text-2xl sm:text-[27px] leading-snug min-h-[36px]"
                 style="color: var(--ink-primary);"
               >
-                La letra sincronizada aparecerá aquí
+                Waiting for lyrics...
               </div>
               <p
                 id="previewNextLine"
                 class="text-xs mt-2 min-h-[18px] truncate"
                 style="color: var(--ink-muted);"
               >
-                Reproduce la canción para comprobar cada verso en tiempo real.
+                Dale play a la canción para probar cada verso en vivo.
               </p>
             </div>
 
@@ -668,55 +796,87 @@
       </div>
 
       <!-- =====================================================================
-           RIGHT COLUMN: NATURAL LYRIC SHEET & CALIBRATION
+           RIGHT COLUMN: LYRIC STUDIO & CALIBRATION
            ===================================================================== -->
       <section id="view-letras" class="lg:col-span-7 mobile-hidden">
-        <div class="surface-card flex flex-col min-h-[580px] lg:min-h-[670px]">
+        <div class="surface-card flex flex-col min-h-[580px] lg:min-h-[675px]">
 
-          <!-- Top Bar: Format Selector + Optional [ti/ar] Headers + Editor View Mode -->
-          <div class="p-4 sm:px-5 border-b flex flex-wrap items-center justify-between gap-3" style="border-color: var(--border-soft);">
-            <!-- Format Selector (Clean 3 modes: LRC Estándar, Word-Sync, Texto) -->
-            <div
-              role="tablist"
-              aria-label="Formato de letra"
-              class="flex items-center p-1 rounded-xl border"
-              style="background-color: var(--bg-input); border-color: var(--border-soft);"
-            >
-              <button
-                type="button"
-                data-profile="standard"
-                class="profile-chip btn-gentle px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer"
+          <!-- Top Bar: Studio Title + Format Selector + Optional [ti/ar] Headers + View Mode -->
+          <div class="p-4 sm:px-5 border-b space-y-3" style="border-color: var(--border-soft);">
+            <div class="flex items-baseline justify-between gap-2">
+              <div>
+                <h2 class="text-sm sm:text-base font-semibold tracking-tight" style="color: var(--ink-primary);">
+                  Lyric Studio
+                </h2>
+                <p class="text-xs" style="color: var(--ink-muted);">
+                  Corrige versos cómodamente y exporta en tu formato favorito
+                </p>
+              </div>
+
+              <!-- Switch between Comfortable Verse Sheet and Raw .LRC Code -->
+              <div
+                class="flex items-center p-1 rounded-xl border shrink-0"
+                style="background-color: var(--bg-input); border-color: var(--border-soft);"
               >
-                LRC Estándar
-              </button>
-              <button
-                type="button"
-                data-profile="wordsync"
-                class="profile-chip btn-gentle px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer"
-              >
-                Word-Sync
-              </button>
-              <button
-                type="button"
-                data-profile="plain"
-                class="profile-chip btn-gentle px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer"
-              >
-                Texto
-              </button>
+                <button
+                  id="tabVisualBtn"
+                  type="button"
+                  class="btn-gentle px-3 py-1 rounded-lg text-xs font-medium cursor-pointer"
+                >
+                  Verses
+                </button>
+                <button
+                  id="tabRawBtn"
+                  type="button"
+                  class="btn-gentle px-3 py-1 rounded-lg text-xs font-medium cursor-pointer"
+                >
+                  Raw .LRC
+                </button>
+              </div>
             </div>
 
-            <div class="flex items-center gap-2.5 ml-auto">
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+              <!-- Format Selector (LRC Estándar, Word-Sync, Plain Text) -->
+              <div
+                role="tablist"
+                aria-label="Output format"
+                class="flex items-center p-1 rounded-xl border"
+                style="background-color: var(--bg-input); border-color: var(--border-soft);"
+              >
+                <button
+                  type="button"
+                  data-profile="standard"
+                  class="profile-chip btn-gentle px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer"
+                >
+                  Standard LRC
+                </button>
+                <button
+                  type="button"
+                  data-profile="wordsync"
+                  class="profile-chip btn-gentle px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer"
+                >
+                  Word-Sync
+                </button>
+                <button
+                  type="button"
+                  data-profile="plain"
+                  class="profile-chip btn-gentle px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer"
+                >
+                  Plain Text
+                </button>
+              </div>
+
               <!-- Optional Metadata Headers Switch ([ti:], [ar:], [by:]) -->
               <button
                 id="metadataToggleBtn"
                 type="button"
                 role="switch"
                 aria-checked="false"
-                title="Incluir u ocultar etiquetas [ti:], [ar:], [by:] al inicio del archivo .lrc"
+                title="Incluir u ocultar tags [ti:], [ar:], [by:] al inicio del código .lrc"
                 class="btn-gentle px-2.5 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-2 cursor-pointer"
                 style="background-color: var(--bg-input); border-color: var(--border-soft); color: var(--ink-secondary);"
               >
-                <span>Etiquetas <code class="font-mono-time text-[11px]">[ti/ar]</code></span>
+                <span>Tags <code class="font-mono-time text-[11px]">[ti/ar]</code></span>
                 <span
                   id="metadataSwitchTrack"
                   class="w-7 h-4 rounded-full p-0.5 flex items-center transition-colors"
@@ -729,40 +889,19 @@
                   ></span>
                 </span>
               </button>
-
-              <!-- Switch between Comfortable Verse Sheet and Raw .LRC Code -->
-              <div
-                class="flex items-center p-1 rounded-xl border"
-                style="background-color: var(--bg-input); border-color: var(--border-soft);"
-              >
-                <button
-                  id="tabVisualBtn"
-                  type="button"
-                  class="btn-gentle px-3 py-1 rounded-lg text-xs font-medium cursor-pointer"
-                >
-                  Versos
-                </button>
-                <button
-                  id="tabRawBtn"
-                  type="button"
-                  class="btn-gentle px-3 py-1 rounded-lg text-xs font-medium cursor-pointer"
-                >
-                  Código
-                </button>
-              </div>
             </div>
           </div>
 
-          <!-- Global Time Calibration Slider (-5.0s to +5.0s) -->
+          <!-- Global Time Offset Slider (-5.0s to +5.0s) -->
           <div class="px-4 sm:px-5 py-3 border-b flex flex-wrap items-center gap-3" style="border-color: var(--border-soft); background-color: var(--bg-subtle);">
             <div class="flex items-center gap-1.5 shrink-0">
               <span class="material-symbols-rounded text-[17px]" style="color: var(--accent);">tune</span>
               <label for="offsetSlider" class="text-xs font-medium" style="color: var(--ink-secondary);">
-                Sincronía global
+                Time Offset
               </label>
             </div>
 
-            <div class="flex items-center gap-2.5 flex-1 min-w-[190px]">
+            <div class="flex items-center gap-2.5 flex-1 min-w-[180px]">
               <span class="font-mono-time text-[11px]" style="color: var(--ink-muted);">-5s</span>
               <input
                 id="offsetSlider"
@@ -805,7 +944,7 @@
               <button
                 id="offsetResetBtn"
                 type="button"
-                title="Restablecer a 0.00s"
+                title="Reset a 0.00s"
                 class="hidden btn-gentle px-2 py-0.5 rounded-md text-[11px] font-medium cursor-pointer"
                 style="background-color: var(--accent-soft); color: var(--accent);"
               >
@@ -826,17 +965,17 @@
               <span class="w-1.5 h-full rounded-full wave-bar wave-4" style="background-color: var(--ink-primary);"></span>
             </div>
             <p class="font-serif-editorial italic text-2xl" style="color: var(--ink-primary);">
-              Escuchando la canción con calma...
+              Listening &amp; syncing every verse...
             </p>
             <p id="loadingSubtext" class="text-xs mt-1.5 max-w-sm" style="color: var(--ink-secondary);">
-              Detectando cada verso y el ritmo real de cada palabra.
+              Separando frases musicales y midiendo cada palabra con IA.
             </p>
           </div>
 
           <!-- Visual Lyric Sheet Container -->
           <div
             id="visualLyricsContainer"
-            class="flex-1 overflow-y-auto clean-scroll p-3 sm:p-4 space-y-1 max-h-[470px] lg:max-h-[510px]"
+            class="flex-1 overflow-y-auto clean-scroll p-3 sm:p-4 space-y-1 max-h-[460px] lg:max-h-[495px]"
           >
             <!-- Populated dynamically -->
           </div>
@@ -846,9 +985,9 @@
             <textarea
               id="rawLyricsTextarea"
               spellcheck="false"
-              aria-label="Código LRC"
-              class="input-field flex-1 w-full min-h-[430px] p-4 font-mono-time text-xs sm:text-[13px] leading-relaxed resize-none clean-scroll"
-              placeholder="[00:00.00] Pega aquí un código .lrc o genera uno desde una canción..."
+              aria-label="Raw LRC code"
+              class="input-field flex-1 w-full min-h-[420px] p-4 font-mono-time text-xs sm:text-[13px] leading-relaxed resize-none clean-scroll"
+              placeholder="[00:00.00] Pega aquí un código .lrc o genera uno desde Track Source..."
             ></textarea>
           </div>
 
@@ -862,7 +1001,7 @@
                 style="background-color: var(--bg-input); border-color: var(--border-medium); color: var(--ink-primary);"
               >
                 <span class="material-symbols-rounded text-[16px]">add</span>
-                Añadir verso
+                Add Verse
               </button>
 
               <button
@@ -874,11 +1013,11 @@
                 style="background-color: transparent; border-color: var(--border-soft); color: var(--ink-secondary);"
               >
                 <span class="material-symbols-rounded text-[15px]">undo</span>
-                <span class="hidden sm:inline">Deshacer</span>
+                <span class="hidden sm:inline">Undo</span>
               </button>
 
               <span id="lineCountBadge" class="text-xs pl-1" style="color: var(--ink-muted);">
-                0 versos
+                0 verses
               </span>
             </div>
 
@@ -900,7 +1039,7 @@
                 style="background-color: var(--bg-subtle); border-color: var(--border-medium); color: var(--ink-primary);"
               >
                 <span class="material-symbols-rounded text-[16px]">content_copy</span>
-                Copiar
+                Copy
               </button>
 
               <button
@@ -910,7 +1049,7 @@
                 style="background-color: var(--accent); color: var(--accent-ink);"
               >
                 <span class="material-symbols-rounded text-[16px]">download</span>
-                Descargar .lrc
+                Download .lrc
               </button>
             </div>
           </div>
@@ -919,13 +1058,23 @@
       </section>
 
     </main>
+
+    <!-- Subtle Editorial Footer Credit -->
+    <footer class="mt-8 pt-4 border-t flex flex-wrap items-center justify-between gap-2 text-xs" style="border-color: var(--border-soft); color: var(--ink-muted);">
+      <span>
+        <strong style="color: var(--ink-secondary);">unheard</strong> v1.1.0 — The place for unknown songs
+      </span>
+      <span>
+        Crafted with <strong style="color: var(--accent);">Antigravity</strong>
+      </span>
+    </footer>
   </div>
 
   <!-- =========================================================================
        MOBILE BOTTOM NAVIGATION (<1024px)
        ========================================================================= -->
   <nav
-    aria-label="Secciones"
+    aria-label="Navigation"
     class="lg:hidden fixed bottom-0 inset-x-0 z-40 px-4 pb-3 pt-2 pointer-events-none flex justify-center"
   >
     <div
@@ -938,7 +1087,7 @@
         class="nav-item btn-gentle flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-semibold cursor-pointer"
       >
         <span class="material-symbols-rounded text-[17px]">music_note</span>
-        <span>Canción</span>
+        <span>Track</span>
       </button>
       <button
         type="button"
@@ -954,13 +1103,13 @@
         class="nav-item btn-gentle flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-semibold cursor-pointer"
       >
         <span class="material-symbols-rounded text-[17px]">lyrics</span>
-        <span>Letra</span>
+        <span>Lyrics</span>
       </button>
     </div>
   </nav>
 
   <!-- =========================================================================
-       SETTINGS MODAL
+       SETTINGS, THEMES & ACCENT TONE MODAL
        ========================================================================= -->
   <div
     id="settingsModal"
@@ -970,11 +1119,14 @@
     class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm"
   >
     <div
-      class="surface-card w-full max-w-md max-h-[88dvh] overflow-y-auto clean-scroll p-6 space-y-5"
+      class="surface-card w-full max-w-md max-h-[90dvh] overflow-y-auto clean-scroll p-6 space-y-5"
       style="border-color: var(--border-medium);"
     >
       <div class="flex items-center justify-between">
-        <h2 id="settingsModalTitle" class="text-base font-bold">Ajustes</h2>
+        <div>
+          <h2 id="settingsModalTitle" class="text-base font-bold">Studio Settings</h2>
+          <p class="text-xs" style="color: var(--ink-muted);">Temas, tono de acento y API gratuita de Gemini</p>
+        </div>
         <button
           id="closeSettingsBtn"
           type="button"
@@ -986,48 +1138,128 @@
         </button>
       </div>
 
-      <!-- Theme Picker -->
+      <!-- 6 Curated Base Themes -->
       <div>
         <label class="block text-xs font-medium mb-2" style="color: var(--ink-secondary);">
-          Tema visual
+          Theme Palette
         </label>
         <div class="grid grid-cols-3 gap-2">
           <button
             type="button"
             data-theme-pick="phosphor"
-            class="theme-pick-btn btn-gentle p-3 rounded-xl border-2 flex items-center gap-2 cursor-pointer"
+            class="theme-pick-btn btn-gentle p-2.5 rounded-xl border-2 flex items-center gap-2 cursor-pointer"
             style="background-color: #161619; border-color: var(--accent);"
           >
             <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background-color: #e59a4c;"></span>
-            <span class="text-xs font-medium text-[#f2efe9]">Ámbar</span>
+            <span class="text-xs font-medium text-[#f2efe9] truncate">Phosphor</span>
           </button>
 
           <button
             type="button"
             data-theme-pick="oxide"
-            class="theme-pick-btn btn-gentle p-3 rounded-xl border-2 flex items-center gap-2 cursor-pointer"
+            class="theme-pick-btn btn-gentle p-2.5 rounded-xl border-2 flex items-center gap-2 cursor-pointer"
             style="background-color: #181517; border-color: transparent;"
           >
             <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background-color: #dc6d58;"></span>
-            <span class="text-xs font-medium text-[#f4ecee]">Terracota</span>
+            <span class="text-xs font-medium text-[#f4ecee] truncate">Oxide</span>
+          </button>
+
+          <button
+            type="button"
+            data-theme-pick="midnight"
+            class="theme-pick-btn btn-gentle p-2.5 rounded-xl border-2 flex items-center gap-2 cursor-pointer"
+            style="background-color: #121721; border-color: transparent;"
+          >
+            <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background-color: #7aa2f7;"></span>
+            <span class="text-xs font-medium text-[#ebeef5] truncate">Midnight</span>
+          </button>
+
+          <button
+            type="button"
+            data-theme-pick="forest"
+            class="theme-pick-btn btn-gentle p-2.5 rounded-xl border-2 flex items-center gap-2 cursor-pointer"
+            style="background-color: #131a16; border-color: transparent;"
+          >
+            <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background-color: #76c294;"></span>
+            <span class="text-xs font-medium text-[#eaf2ec] truncate">Forest</span>
+          </button>
+
+          <button
+            type="button"
+            data-theme-pick="oled"
+            class="theme-pick-btn btn-gentle p-2.5 rounded-xl border-2 flex items-center gap-2 cursor-pointer"
+            style="background-color: #09090b; border-color: transparent;"
+          >
+            <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background-color: #e2be78;"></span>
+            <span class="text-xs font-medium text-[#f4f4f6] truncate">Pure OLED</span>
           </button>
 
           <button
             type="button"
             data-theme-pick="paper"
-            class="theme-pick-btn btn-gentle p-3 rounded-xl border-2 flex items-center gap-2 cursor-pointer"
+            class="theme-pick-btn btn-gentle p-2.5 rounded-xl border-2 flex items-center gap-2 cursor-pointer"
             style="background-color: #fcfbf8; border-color: transparent;"
           >
             <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background-color: #c25724;"></span>
-            <span class="text-xs font-medium text-[#1b1a1d]">Papel</span>
+            <span class="text-xs font-medium text-[#1b1a1d] truncate">Paper</span>
           </button>
+        </div>
+      </div>
+
+      <!-- 360° Custom Accent Tone Adjuster -->
+      <div class="p-3.5 rounded-xl border space-y-2.5" style="background-color: var(--bg-input); border-color: var(--border-soft);">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full" style="background-color: var(--accent);"></span>
+            <label for="accentHueSlider" class="text-xs font-medium" style="color: var(--ink-primary);">
+              Accent Tone
+            </label>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="accentHueLabel" class="font-mono-time text-[11px]" style="color: var(--ink-muted);">
+              Del tema
+            </span>
+            <button
+              id="resetAccentHueBtn"
+              type="button"
+              class="hidden btn-gentle px-2 py-0.5 rounded-md text-[11px] font-medium cursor-pointer"
+              style="background-color: var(--accent-soft); color: var(--accent);"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <input
+          id="accentHueSlider"
+          type="range"
+          min="0"
+          max="360"
+          step="1"
+          value="32"
+          aria-label="Personalizar tono de acento"
+          class="hue-spectrum-slider w-full cursor-pointer block"
+        />
+
+        <!-- Quick Accent Swatches -->
+        <div class="flex items-center justify-between pt-1">
+          <span class="text-[11px]" style="color: var(--ink-muted);">Tonos rápidos:</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-hue-preset="32" title="Ámbar" class="hue-preset-btn btn-gentle w-5 h-5 rounded-full border border-white/20 cursor-pointer" style="background-color: hsl(32, 74%, 60%);"></button>
+            <button type="button" data-hue-preset="10" title="Coral" class="hue-preset-btn btn-gentle w-5 h-5 rounded-full border border-white/20 cursor-pointer" style="background-color: hsl(10, 74%, 62%);"></button>
+            <button type="button" data-hue-preset="340" title="Rose" class="hue-preset-btn btn-gentle w-5 h-5 rounded-full border border-white/20 cursor-pointer" style="background-color: hsl(340, 74%, 65%);"></button>
+            <button type="button" data-hue-preset="262" title="Lavender" class="hue-preset-btn btn-gentle w-5 h-5 rounded-full border border-white/20 cursor-pointer" style="background-color: hsl(262, 76%, 70%);"></button>
+            <button type="button" data-hue-preset="215" title="Sky" class="hue-preset-btn btn-gentle w-5 h-5 rounded-full border border-white/20 cursor-pointer" style="background-color: hsl(215, 78%, 66%);"></button>
+            <button type="button" data-hue-preset="152" title="Mint" class="hue-preset-btn btn-gentle w-5 h-5 rounded-full border border-white/20 cursor-pointer" style="background-color: hsl(152, 62%, 58%);"></button>
+            <button type="button" data-hue-preset="48" title="Gold" class="hue-preset-btn btn-gentle w-5 h-5 rounded-full border border-white/20 cursor-pointer" style="background-color: hsl(48, 78%, 62%);"></button>
+          </div>
         </div>
       </div>
 
       <!-- Primary Gemini API -->
       <div class="p-4 rounded-xl border space-y-3" style="background-color: var(--bg-input); border-color: var(--border-soft);">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-semibold" style="color: var(--ink-primary);">Google Gemini (Principal)</span>
+          <span class="text-xs font-semibold" style="color: var(--ink-primary);">Google Gemini (Primary)</span>
           <a
             href="https://aistudio.google.com/app/apikey"
             target="_blank"
@@ -1035,12 +1267,12 @@
             class="text-xs hover:underline"
             style="color: var(--accent);"
           >
-            Conseguir clave gratis ↗
+            Get free API Key ↗
           </a>
         </div>
 
         <div>
-          <label for="primaryModelSelect" class="block text-[11px] mb-1" style="color: var(--ink-secondary);">Modelo</label>
+          <label for="primaryModelSelect" class="block text-[11px] mb-1" style="color: var(--ink-secondary);">Model</label>
           <select
             id="primaryModelSelect"
             class="w-full px-3 py-2 rounded-lg text-xs font-medium cursor-pointer border focus:outline-none"
@@ -1067,14 +1299,14 @@
       <!-- Secondary Failover Gemini API -->
       <div class="p-4 rounded-xl border space-y-3" style="background-color: var(--bg-input); border-color: var(--border-soft);">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-semibold" style="color: var(--ink-secondary);">Modelo de respaldo (opcional)</span>
-          <span class="text-[11px]" style="color: var(--ink-muted);">Si se agota la cuota 429</span>
+          <span class="text-xs font-semibold" style="color: var(--ink-secondary);">Fallback Model (opcional)</span>
+          <span class="text-[11px]" style="color: var(--ink-muted);">Auto-relevo en error 429</span>
         </div>
 
         <div>
           <select
             id="secondaryModelSelect"
-            aria-label="Modelo de respaldo"
+            aria-label="Fallback model"
             class="w-full px-3 py-2 rounded-lg text-xs font-medium cursor-pointer border focus:outline-none"
             style="background-color: var(--bg-surface); border-color: var(--border-medium); color: var(--ink-primary);"
           >
@@ -1089,8 +1321,8 @@
           <input
             id="secondaryApiKeyInput"
             type="password"
-            aria-label="API Key secundaria opcional"
-            placeholder="Segunda API Key (o vacío para usar la misma)"
+            aria-label="Secondary API Key"
+            placeholder="Segunda API Key (o vacío para reusar la principal)"
             class="w-full px-3 py-2 rounded-lg text-xs font-mono-time border focus:outline-none"
             style="background-color: var(--bg-surface); border-color: var(--border-medium); color: var(--ink-primary);"
           />
@@ -1098,7 +1330,7 @@
       </div>
 
       <p class="text-[11px] leading-relaxed" style="color: var(--ink-muted);">
-        Tus claves se guardan únicamente en este navegador (<code class="font-mono-time">localStorage</code>).
+        Tus claves se guardan únicamente en tu navegador (<code class="font-mono-time">localStorage</code>).
       </p>
 
       <button
@@ -1107,7 +1339,7 @@
         class="btn-gentle w-full py-2.5 rounded-xl font-semibold text-sm cursor-pointer"
         style="background-color: var(--accent); color: var(--accent-ink);"
       >
-        Guardar
+        Save Settings
       </button>
     </div>
   </div>
@@ -1123,28 +1355,37 @@
     style="background-color: var(--bg-subtle); border-color: var(--border-medium); color: var(--ink-primary);"
   >
     <span id="snackbarIcon" class="material-symbols-rounded text-[16px] shrink-0" style="color: var(--accent);">check_circle</span>
-    <span id="snackbarMsg" class="truncate">Listo</span>
+    <span id="snackbarMsg" class="truncate">Ready</span>
   </div>
 
   <!-- =========================================================================
-       UNHEARD v1 APPLICATION LOGIC
+       UNHEARD v1.1.0 APPLICATION LOGIC
        ========================================================================= -->
   <script>
     (() => {
       // -----------------------------------------------------------------------
-      // 1. PROFILES, STORAGE & STATE
+      // 1. PROFILES, THEMES, ACCENT TONE & STATE
       // -----------------------------------------------------------------------
       const PROFILES = {
-        standard: { name: 'LRC Estándar', mode: 'standard' },
+        standard: { name: 'Standard LRC', mode: 'standard' },
         wordsync: { name: 'Word-Sync', mode: 'wordsync' },
-        plain:    { name: 'Texto', mode: 'plain' }
+        plain:    { name: 'Plain Text', mode: 'plain' }
       };
 
       const VALID_GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.5-pro'];
-      const VALID_THEMES = ['phosphor', 'oxide', 'paper'];
-      const LEGACY_THEME_MAP = { peach: 'phosphor', violet: 'oxide', moss: 'paper' };
+      const VALID_THEMES = ['phosphor', 'oxide', 'midnight', 'forest', 'oled', 'paper'];
+      const THEME_DEFAULT_HUES = {
+        phosphor: 31,
+        oxide: 10,
+        midnight: 221,
+        forest: 144,
+        oled: 40,
+        paper: 19
+      };
+      const LEGACY_THEME_MAP = { peach: 'phosphor', violet: 'midnight', moss: 'forest' };
 
       let savedTheme = 'phosphor';
+      let savedAccentHue = null; // null = theme's native accent; 0..360 = custom hue
       let savedIncludeHeaders = false;
       let savedProfile = 'standard';
       let savedPrimary = { model: 'gemini-2.5-flash', key: '' };
@@ -1153,6 +1394,14 @@
       try {
         const rawTheme = localStorage.getItem('unheard_theme') || 'phosphor';
         savedTheme = VALID_THEMES.includes(rawTheme) ? rawTheme : (LEGACY_THEME_MAP[rawTheme] || 'phosphor');
+
+        const rawHue = localStorage.getItem('unheard_accent_hue');
+        if (rawHue !== null && rawHue !== '' && rawHue !== 'default') {
+          const parsedHue = Number(rawHue);
+          if (Number.isFinite(parsedHue)) {
+            savedAccentHue = ((Math.round(parsedHue) % 360) + 360) % 360;
+          }
+        }
 
         savedIncludeHeaders = localStorage.getItem('unheard_include_headers') === 'true';
 
@@ -1186,31 +1435,20 @@
         }
       } catch (_) {}
 
-      /**
-       * Lyric Line Schema:
-       * {
-       *   id: string,
-       *   baseTime: number (seconds, before global offset),
-       *   endTime: number | null (seconds, vocal release before offset),
-       *   text: string,
-       *   words: Array<{ baseTime: number, text: string }> | null  // Real acoustic word timings!
-       * }
-       */
       const state = {
         activeTab: 'enlace',
         profile: savedProfile,
         includeMetadataHeaders: savedIncludeHeaders,
-        viewMode: 'visual', // 'visual' | 'raw'
+        viewMode: 'visual',
 
         videoId: null,
         autoFilledMetaForVideo: null,
-        ytEmbedBlockedReason: null, // null | 'file_protocol' | 'yt_error'
+        ytEmbedBlockedReason: null,
         ytErrorCode: null,
 
         localAudioFile: null,
         localAudioUrl: null,
 
-        // Unified playback state ('youtube' | 'audio' | 'clock')
         playbackMode: 'clock',
         isPlaying: false,
         currentTime: 0,
@@ -1223,6 +1461,7 @@
         undoStack: [],
 
         theme: savedTheme,
+        accentHue: savedAccentHue,
         apiPrimary: savedPrimary,
         apiSecondary: savedSecondary
       };
@@ -1296,6 +1535,10 @@
         saveSettingsBtn: document.getElementById('saveSettingsBtn'),
         settingsModal: document.getElementById('settingsModal'),
         settingsDot: document.getElementById('settingsDot'),
+        accentHueSlider: document.getElementById('accentHueSlider'),
+        accentHueLabel: document.getElementById('accentHueLabel'),
+        resetAccentHueBtn: document.getElementById('resetAccentHueBtn'),
+        huePresetBtns: document.querySelectorAll('.hue-preset-btn'),
         primaryModelSelect: document.getElementById('primaryModelSelect'),
         apiKeyInput: document.getElementById('apiKeyInput'),
         secondaryModelSelect: document.getElementById('secondaryModelSelect'),
@@ -1322,7 +1565,7 @@
       };
 
       // -----------------------------------------------------------------------
-      // 3. UTILITIES: TIME, UNDO & TOASTS
+      // 3. UTILITIES: TIME, COLOR CONTRAST, UNDO & TOASTS
       // -----------------------------------------------------------------------
       let uidCounter = 0;
       function makeId() {
@@ -1367,6 +1610,17 @@
         return mins * 60 + secs + frac;
       }
 
+      // Compute accessible button ink (#121215 vs #ffffff) for any custom HSL accent
+      function hslToLuminance(h, sPct, lPct) {
+        const s = sPct / 100;
+        const l = lPct / 100;
+        const k = (n) => (n + h / 30) % 12;
+        const a = s * Math.min(l, 1 - l);
+        const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+        const toLinear = (c) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+        return 0.2126 * toLinear(f(0)) + 0.7152 * toLinear(f(8)) + 0.0722 * toLinear(f(4));
+      }
+
       function pushUndoSnapshot() {
         const snapshot = JSON.stringify({
           lyrics: state.lyrics,
@@ -1404,9 +1658,57 @@
       }
 
       // -----------------------------------------------------------------------
-      // 4. THEME, NAVIGATION & TOOLBAR CONTROLS
+      // 4. THEME & 360° ACCENT TONE ENGINE
       // -----------------------------------------------------------------------
-      function applyTheme(themeName) {
+      function applyAccentTone(hueValue) {
+        const rootStyle = document.documentElement.style;
+        if (hueValue === null || hueValue === undefined || hueValue === 'default') {
+          state.accentHue = null;
+          rootStyle.removeProperty('--accent');
+          rootStyle.removeProperty('--accent-bright');
+          rootStyle.removeProperty('--accent-ink');
+          rootStyle.removeProperty('--accent-soft');
+          rootStyle.removeProperty('--accent-border');
+
+          const fallbackHue = THEME_DEFAULT_HUES[state.theme] ?? 32;
+          els.accentHueSlider.value = String(fallbackHue);
+          els.accentHueLabel.textContent = 'Del tema';
+          els.resetAccentHueBtn.classList.add('hidden');
+          try { localStorage.removeItem('unheard_accent_hue'); } catch (_) {}
+        } else {
+          const h = ((Math.round(Number(hueValue)) % 360) + 360) % 360;
+          state.accentHue = h;
+          const isLightTheme = state.theme === 'paper';
+
+          // Perceptually balanced saturation & lightness so deep blues/purples don't turn muddy and yellows don't wash out
+          const isBlueViolet = h >= 210 && h <= 290;
+          const sat = isLightTheme ? 68 : (isBlueViolet ? 78 : 70);
+          const light = isLightTheme ? (isBlueViolet ? 48 : 41) : (isBlueViolet ? 69 : 61);
+          const brightLight = isLightTheme ? Math.max(28, light - 9) : Math.min(84, light + 14);
+
+          const lum = hslToLuminance(h, sat, light);
+          const ink = lum > 0.24 ? '#121215' : '#ffffff';
+
+          rootStyle.setProperty('--accent', `hsl(${h}, ${sat}%, ${light}%)`);
+          rootStyle.setProperty('--accent-bright', `hsl(${h}, ${Math.min(88, sat + 10)}%, ${brightLight}%)`);
+          rootStyle.setProperty('--accent-ink', ink);
+          rootStyle.setProperty('--accent-soft', `hsla(${h}, ${sat}%, ${light}%, ${isLightTheme ? 0.11 : 0.14})`);
+          rootStyle.setProperty('--accent-border', `hsla(${h}, ${sat}%, ${light}%, ${isLightTheme ? 0.29 : 0.35})`);
+
+          els.accentHueSlider.value = String(h);
+          els.accentHueLabel.textContent = `${h}°`;
+          els.resetAccentHueBtn.classList.remove('hidden');
+          try { localStorage.setItem('unheard_accent_hue', String(h)); } catch (_) {}
+        }
+
+        // Keep active theme border indicator synced with current --accent
+        els.themePickBtns.forEach((btn) => {
+          btn.style.borderColor = btn.dataset.themePick === state.theme ? 'var(--accent)' : 'transparent';
+        });
+        updateApiStatusIndicators();
+      }
+
+      function applyTheme(themeName, { resetCustomAccent = false } = {}) {
         const clean = VALID_THEMES.includes(themeName) ? themeName : 'phosphor';
         state.theme = clean;
         if (clean === 'phosphor') {
@@ -1416,9 +1718,12 @@
         }
         try { localStorage.setItem('unheard_theme', clean); } catch (_) {}
 
-        els.themePickBtns.forEach((btn) => {
-          btn.style.borderColor = btn.dataset.themePick === clean ? 'var(--accent)' : 'transparent';
-        });
+        if (resetCustomAccent) {
+          applyAccentTone(null);
+        } else {
+          // Re-compute contrast if user had a custom accent hue and switched between Dark <-> Paper
+          applyAccentTone(state.accentHue);
+        }
       }
 
       function updateApiStatusIndicators() {
@@ -1427,7 +1732,7 @@
         const hasSecondary = Boolean(state.apiSecondary.model && state.apiSecondary.model !== 'none' && secKey);
 
         if (hasPrimary && hasSecondary) {
-          els.apiStatusPillLabel.textContent = `${state.apiPrimary.model} + respaldo`;
+          els.apiStatusPillLabel.textContent = `${state.apiPrimary.model} + fallback`;
           els.settingsDot.style.backgroundColor = 'var(--status-ok)';
         } else if (hasPrimary) {
           els.apiStatusPillLabel.textContent = state.apiPrimary.model;
@@ -1436,7 +1741,7 @@
           els.apiStatusPillLabel.textContent = state.apiSecondary.model;
           els.settingsDot.style.backgroundColor = 'var(--status-ok)';
         } else {
-          els.apiStatusPillLabel.textContent = 'Configurar Gemini';
+          els.apiStatusPillLabel.textContent = 'Setup Gemini';
           els.settingsDot.style.backgroundColor = 'var(--accent)';
         }
       }
@@ -1478,7 +1783,7 @@
         });
 
         const ext = PROFILES[profileKey].mode === 'plain' ? '.txt' : '.lrc';
-        els.downloadLrcBtn.innerHTML = `<span class="material-symbols-rounded text-[16px]">download</span> Descargar ${ext}`;
+        els.downloadLrcBtn.innerHTML = `<span class="material-symbols-rounded text-[16px]">download</span> Download ${ext}`;
         renderMetadataToggleUI();
         refreshAllLyricViews();
       }
@@ -1506,14 +1811,12 @@
       // -----------------------------------------------------------------------
       // 5. YOUTUBE IFRAME API + LOCAL AUDIO + REAL-TIME SYNC ENGINE
       // -----------------------------------------------------------------------
-      let ytApiReady = false;
       let ytApiLoading = false;
       let ytPlayer = null;
       let ytPlayerReady = false;
 
       function ensureYouTubeIframeApi() {
         if (window.YT && window.YT.Player) {
-          ytApiReady = true;
           return Promise.resolve(true);
         }
         if (ytApiLoading) {
@@ -1521,7 +1824,6 @@
             const check = setInterval(() => {
               if (window.YT && window.YT.Player) {
                 clearInterval(check);
-                ytApiReady = true;
                 resolve(true);
               }
             }, 100);
@@ -1532,7 +1834,6 @@
         return new Promise((resolve) => {
           const prevCallback = window.onYouTubeIframeAPIReady;
           window.onYouTubeIframeAPIReady = () => {
-            ytApiReady = true;
             if (typeof prevCallback === 'function') prevCallback();
             resolve(true);
           };
@@ -1578,7 +1879,6 @@
         return regexMatch ? regexMatch[1] : null;
       }
 
-      // Auto-fetch Song Title & Artist via YouTube oEmbed (CORS works even on file://!)
       async function autoFetchYouTubeMetadata(videoId) {
         if (!videoId) return;
         try {
@@ -1587,7 +1887,7 @@
           const data = await res.json();
           if (state.videoId !== videoId) return;
 
-          const canOverwrite = !els.trackTitleInput.value.trim() || state.autoFilledMetaForVideo === state.videoId || state.autoFilledMetaForVideo !== null;
+          const canOverwrite = !els.trackTitleInput.value.trim() || state.autoFilledMetaForVideo !== null;
           if (!canOverwrite && els.trackTitleInput.value.trim()) return;
 
           let rawTitle = String(data.title || '').trim();
@@ -1596,12 +1896,10 @@
             .replace(/VEVO$/i, '')
             .trim();
 
-          // Clean common YouTube suffixes like (Official Audio), [Visualizer], (Lyric Video)
           rawTitle = rawTitle
             .replace(/\s*[\(\[]\s*(official\s*(music\s*)?(video|audio|lyric\s*video|visualizer)|audio\s*oficial|video\s*oficial|letra|lyrics?|hd|4k)\s*[\)\]]/gi, '')
             .trim();
 
-          // If title has "Artist - Song Title", split cleanly
           const dashSplit = rawTitle.split(/\s+[-–—]\s+/);
           if (dashSplit.length === 2 && dashSplit[0].length < 40) {
             if (!els.trackArtistInput.value.trim() || state.autoFilledMetaForVideo) {
@@ -1646,9 +1944,7 @@
         if (state.playbackMode === 'audio' && state.localAudioUrl) {
           state.currentTime = els.htmlAudioPlayer.currentTime || 0;
           const dur = els.htmlAudioPlayer.duration;
-          if (Number.isFinite(dur) && dur > 0) {
-            state.duration = dur;
-          }
+          if (Number.isFinite(dur) && dur > 0) state.duration = dur;
         } else if (state.playbackMode === 'youtube' && ytPlayer && ytPlayerReady) {
           try {
             const t = ytPlayer.getCurrentTime();
@@ -1657,7 +1953,6 @@
             if (Number.isFinite(d) && d > 0) state.duration = d;
           } catch (_) {}
         } else {
-          // Manual guide clock fallback
           state.currentTime = round2(state.currentTime + 0.045);
           if (state.currentTime >= state.duration) {
             state.currentTime = 0;
@@ -1711,7 +2006,7 @@
         if (state.playbackMode === 'audio' && state.localAudioUrl) {
           if (els.htmlAudioPlayer.paused) {
             els.htmlAudioPlayer.play().catch(() => {
-              showToast('No se pudo reproducir el archivo de audio', 'error');
+              showToast('No se pudo reproducir el audio', 'error');
             });
           } else {
             els.htmlAudioPlayer.pause();
@@ -1722,30 +2017,24 @@
         if (state.playbackMode === 'youtube' && ytPlayer && ytPlayerReady) {
           try {
             const pState = ytPlayer.getPlayerState();
-            if (pState === 1 || pState === 3) {
-              ytPlayer.pauseVideo();
-            } else {
-              ytPlayer.playVideo();
-            }
+            if (pState === 1 || pState === 3) ytPlayer.pauseVideo();
+            else ytPlayer.playVideo();
             return;
           } catch (_) {}
         }
 
-        // Clock fallback
         updateSyncLoopState(!state.isPlaying);
       }
 
-      // Render the Monitor Visual Stage cleanly for all 3 modes (Local Audio, HTTP YouTube API, or file:// Cover Card)
       async function refreshMonitorStage() {
         updateSyncLoopState(false);
 
-        // Priority 1: Local Audio File loaded -> 100% native synced audio everywhere (even file://!)
         if (state.localAudioUrl && state.localAudioFile) {
           destroyYtPlayer();
           state.playbackMode = 'audio';
           els.playerSourceBar.classList.remove('hidden');
-          els.playerSourceNote.textContent = `Audio local sincronizado: ${state.localAudioFile.name}`;
-          els.quickLoadAudioSyncBtn.textContent = 'Cambiar audio';
+          els.playerSourceNote.textContent = `Local Audio synced: ${state.localAudioFile.name}`;
+          els.quickLoadAudioSyncBtn.textContent = 'Change Audio';
 
           if (state.videoId) {
             els.openYtExternalLink.href = `https://www.youtube.com/watch?v=${encodeURIComponent(state.videoId)}`;
@@ -1771,14 +2060,13 @@
                 ${escapeHtml(els.trackTitleInput.value.trim() || state.localAudioFile.name)}
               </p>
               <p class="text-xs mt-1" style="color: var(--ink-secondary);">
-                Reproducción de audio local activa y sincronizada con la letra
+                Local audio ready &amp; synced con la letra
               </p>
             </div>
           `;
           return;
         }
 
-        // Empty state (neither local audio nor YouTube link)
         if (!state.videoId) {
           destroyYtPlayer();
           state.playbackMode = 'clock';
@@ -1788,47 +2076,44 @@
                  style="background-color: var(--bg-surface); border-color: var(--border-soft); color: var(--ink-muted);">
               <span class="material-symbols-rounded text-[24px]">headphones</span>
             </div>
-            <p class="text-sm font-medium" style="color: var(--ink-secondary);">Sin pista cargada</p>
+            <p class="text-sm font-medium" style="color: var(--ink-secondary);">No Track Loaded</p>
             <p class="text-xs mt-1 max-w-[260px]" style="color: var(--ink-muted);">
-              Pega un enlace de YouTube o sube un archivo de audio arriba para escuchar y sincronizar.
+              Pega un link de YouTube o sube un audio local en <strong>Track Source</strong>.
             </p>
           `;
           renderTransportReadout();
           return;
         }
 
-        // We have a YouTube videoId!
         const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(state.videoId)}`;
         els.openYtExternalLink.href = watchUrl;
         els.openYtExternalLink.classList.remove('hidden');
         els.openYtExternalLink.classList.add('inline-flex');
         els.playerSourceBar.classList.remove('hidden');
-        els.quickLoadAudioSyncBtn.textContent = 'Usar audio local';
+        els.quickLoadAudioSyncBtn.textContent = 'Local Audio';
 
         const isHttpOrigin = /^https?:\/\//i.test(window.location.origin || '');
 
-        // Case A: Opened directly from disk via file:// (YouTube blocks 100% of file:// iframes with Error 153)
         if (!isHttpOrigin) {
           destroyYtPlayer();
           state.playbackMode = 'clock';
           state.ytEmbedBlockedReason = 'file_protocol';
-          els.playerSourceNote.textContent = 'Modo archivo local (file://) · Reloj guía o audio local';
+          els.playerSourceNote.textContent = 'Local file:// mode · Usa servidor local o sube audio';
 
           renderFallbackCoverStage({
             videoId: state.videoId,
             watchUrl,
-            headline: 'Vista directa sin servidor (file://)',
-            explanation: 'YouTube bloquea su reproductor incrustado con Error 153 cuando abres el HTML directamente desde una carpeta. Para escuchar y sincronizar aquí mismo abre "Iniciar Unheard.sh" o selecciona el archivo de audio.'
+            headline: 'Local File Preview (file://)',
+            explanation: 'YouTube bloquea su reproductor con Error 153 al abrir el HTML sin servidor. Ábrelo desde GitHub Pages / Iniciar Unheard.sh o sube el archivo de audio local.'
           });
           renderTransportReadout();
           return;
         }
 
-        // Case B: Running over http:// or https:// -> Mount real YouTube IFrame API Player with strict-origin-when-cross-origin!
         destroyYtPlayer();
         state.playbackMode = 'youtube';
         state.ytEmbedBlockedReason = null;
-        els.playerSourceNote.textContent = 'Conectando con el reproductor de YouTube...';
+        els.playerSourceNote.textContent = 'Connecting YouTube Player...';
 
         const params = new URLSearchParams({
           enablejsapi: '1',
@@ -1838,7 +2123,6 @@
           origin: window.location.origin
         });
 
-        // Pre-create iframe WITH explicit referrerpolicy="strict-origin-when-cross-origin" to prevent Error 153
         els.videoStage.innerHTML = `
           <iframe
             id="ytSyncedIframe"
@@ -1855,7 +2139,7 @@
         const currentVid = state.videoId;
         const iframeEl = document.getElementById('ytSyncedIframe');
         if (!apiLoaded || !iframeEl || state.videoId !== currentVid) {
-          els.playerSourceNote.textContent = 'Reproductor YouTube cargado';
+          els.playerSourceNote.textContent = 'YouTube Player loaded';
           return;
         }
 
@@ -1864,7 +2148,7 @@
             onReady: () => {
               if (state.videoId !== currentVid) return;
               ytPlayerReady = true;
-              els.playerSourceNote.textContent = 'YouTube sincronizado en tiempo real';
+              els.playerSourceNote.textContent = 'YouTube Live Sync activo';
               try {
                 const dur = ytPlayer.getDuration();
                 if (Number.isFinite(dur) && dur > 0) {
@@ -1875,7 +2159,6 @@
             },
             onStateChange: (ev) => {
               if (state.videoId !== currentVid) return;
-              // YT.PlayerState.PLAYING === 1, BUFFERING === 3
               if (ev.data === 1) {
                 updateSyncLoopState(true);
               } else if (ev.data === 2 || ev.data === 0 || ev.data === 5) {
@@ -1890,13 +2173,13 @@
               state.playbackMode = 'clock';
               state.ytEmbedBlockedReason = 'yt_error';
               state.ytErrorCode = errCode;
-              els.playerSourceNote.textContent = `Inserción restringida por YouTube (código ${errCode})`;
+              els.playerSourceNote.textContent = `Embed restringido por YouTube (code ${errCode})`;
 
               renderFallbackCoverStage({
                 videoId: currentVid,
                 watchUrl,
-                headline: 'Este video no permite reproducirse incrustado',
-                explanation: `La discográfica o configuración de privacidad bloqueó el reproductor externo (Error ${errCode}). Puedes subir el audio local para sincronizar con precisión o escucharlo en YouTube.`
+                headline: 'Embed bloqueado por el propietario',
+                explanation: `Este video no permite reproducirse fuera de YouTube (Error ${errCode}). Sube el archivo de audio local para sincronizar con precisión o escúchalo en YouTube.`
               });
             }
           }
@@ -1907,7 +2190,7 @@
         els.videoStage.innerHTML = `
           <img
             src="https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg"
-            alt="Portada del video"
+            alt="Track cover"
             class="absolute inset-0 w-full h-full object-cover opacity-30"
           />
           <div class="relative z-10 flex flex-col items-center justify-center p-5 text-center max-w-sm">
@@ -1923,7 +2206,7 @@
                 style="background-color: var(--accent); color: var(--accent-ink);"
               >
                 <span class="material-symbols-rounded text-[16px]">audio_file</span>
-                Subir audio local
+                Local Audio
               </button>
               <a
                 href="${watchUrl}"
@@ -1932,7 +2215,7 @@
                 class="btn-gentle px-3.5 py-2 rounded-xl border text-xs font-medium inline-flex items-center gap-1"
                 style="background-color: var(--bg-surface); border-color: var(--border-medium); color: var(--ink-primary);"
               >
-                Abrir en YouTube
+                Open YouTube
                 <span class="material-symbols-rounded text-[14px]">north_east</span>
               </a>
             </div>
@@ -1951,17 +2234,88 @@
       }
 
       // -----------------------------------------------------------------------
-      // 6. WORD-SYNC & STANDARD LRC PARSER / FORMATTER / SMART WORD ALIGNMENT
+      // 6. WORD-SYNC PARSER + ACOUSTIC PHRASE AUTO-SEGMENTER (FIXES 1-LINE COLLAPSE!)
       // -----------------------------------------------------------------------
 
       /**
-       * Parses both Enhanced Word-Sync LRC and Standard LRC into rich state:
-       * [00:14.20] <00:14.20> Hazlo <00:14.65> sin <00:14.92> preguntar
-       * or
-       * [00:14.20] Hazlo sin preguntar
+       * Safety Net: If an AI model outputs a long stream of <mm:ss.xx> words inside a single
+       * verse line (> 11 words), automatically segment it into natural 4–9 word karaoke verses
+       * using real acoustic breath pauses, sentence punctuation, and phrasing boundaries!
        */
+      function segmentWordStreamIntoVerses(words, initialBaseTime, trailingEndTime) {
+        if (!Array.isArray(words) || !words.length) return [];
+        if (words.length <= 11) {
+          return [{
+            baseTime: initialBaseTime,
+            endTime: trailingEndTime,
+            words
+          }];
+        }
+
+        const chunks = [];
+        let current = [words[0]];
+
+        for (let i = 1; i < words.length; i++) {
+          const prev = words[i - 1];
+          const curr = words[i];
+          const gap = curr.baseTime - prev.baseTime;
+          const prevText = prev.text || '';
+          const currText = curr.text || '';
+
+          const endsSentence = /[.?!;:]$/.test(prevText);
+          const endsClause = /[,—–]$/.test(prevText);
+          const startsUpper = /^[A-ZÁÉÍÓÚÜÑ¿¡]/.test(currText);
+
+          let shouldBreak = false;
+
+          // 1. Clear vocal breath / pause between phrases
+          if (gap >= 1.15 && current.length >= 2) {
+            shouldBreak = true;
+          } else if (gap >= 0.75 && current.length >= 4) {
+            shouldBreak = true;
+          } else if (endsSentence && current.length >= 3) {
+            shouldBreak = true;
+          } else if ((endsClause || (startsUpper && gap >= 0.45)) && current.length >= 5) {
+            shouldBreak = true;
+          } else if (current.length >= 8 && (gap >= 0.36 || startsUpper || endsClause)) {
+            shouldBreak = true;
+          } else if (current.length >= 9) {
+            // Hard breathable karaoke line cap
+            shouldBreak = true;
+          }
+
+          if (shouldBreak) {
+            chunks.push(current);
+            current = [curr];
+          } else {
+            current.push(curr);
+          }
+        }
+
+        if (current.length) {
+          // If final leftover word is tiny (1 word) and gap was small, merge with previous chunk
+          if (current.length === 1 && chunks.length > 0) {
+            const lastChunk = chunks[chunks.length - 1];
+            const lastWord = lastChunk[lastChunk.length - 1];
+            if (current[0].baseTime - lastWord.baseTime < 0.8 && lastChunk.length < 10) {
+              lastChunk.push(current[0]);
+            } else {
+              chunks.push(current);
+            }
+          } else {
+            chunks.push(current);
+          }
+        }
+
+        return chunks.map((chunk, cIdx) => ({
+          baseTime: cIdx === 0 ? Math.min(initialBaseTime, chunk[0].baseTime) : chunk[0].baseTime,
+          endTime: cIdx === chunks.length - 1 ? trailingEndTime : chunk[chunk.length - 1].baseTime,
+          words: chunk
+        }));
+      }
+
       function parseRawLrcIntoState(rawText, { stripSilences = false, resetOffset = false } = {}) {
-        const cleaned = String(rawText || '')
+        let cleaned = String(rawText || '')
           .replace(/```[a-zA-Z]*\n?/g, '')
           .replace(/```/g, '')
           .trim();
@@ -1975,6 +2329,10 @@
           return;
         }
 
+        // Normalize missing newlines if AI placed multiple [mm:ss.xx] verses on the same line
+        // Preserves adjacent chorus tags like [00:12.00][01:12.00] because ']' precedes '['
+        cleaned = cleaned.replace(/([^\r\n\[\]])\s*(\[\d{1,3}:\d{1,2}(?:[.,]\d{1,3})?\])/g, '$1\n$2');
+
         const currentOffset = resetOffset ? 0 : state.offsetSeconds;
         const parsed = [];
         const lines = cleaned.split(/\r?\n/);
@@ -1986,7 +2344,6 @@
           const trimmed = rawLine.trim();
           if (!trimmed) continue;
 
-          // Extract metadata if present and inputs are empty
           const metaMatch = trimmed.match(/^\[(ti|ar|al|by|offset):(.*)\]$/i);
           if (metaMatch) {
             const key = metaMatch[1].toLowerCase();
@@ -2006,7 +2363,6 @@
 
           const bodyAfterLineTags = trimmed.replace(lineTagRegex, '').trim();
 
-          // Parse inline <mm:ss.xx> word tokens if present
           const extractedWords = [];
           let trailingEndTime = null;
           if (/<\d{1,3}:\d{1,2}/.test(bodyAfterLineTags)) {
@@ -2017,7 +2373,6 @@
               const wText = (wm[2] || '').trim();
               if (wt === null) continue;
               if (wText) {
-                // Split in case multiple space-separated words shared one tag, or keep token
                 const subTokens = wText.split(/\s+/).filter(Boolean);
                 if (subTokens.length === 1) {
                   extractedWords.push({ baseTime: round2(wt - currentOffset), text: subTokens[0] });
@@ -2032,38 +2387,56 @@
             }
           }
 
-          // Fallback if line only had <mm:ss.xx> tags without leading [mm:ss.xx]
           if (!lineTimestamps.length && extractedWords.length) {
             lineTimestamps.push(extractedWords[0].baseTime + currentOffset);
           }
 
           if (!lineTimestamps.length) continue;
 
-          const cleanLyricText = extractedWords.length
-            ? extractedWords.map((w) => w.text).join(' ')
-            : bodyAfterLineTags.replace(/<\d{1,3}:\d{1,2}(?:[.,]\d{1,3})?>\s*/g, '').trim();
-
-          if (!cleanLyricText) continue;
-          if (stripSilences && silenceRegex.test(cleanLyricText)) continue;
-
-          lineTimestamps.forEach((lt, dupIdx) => {
-            const baseLineTime = round2(lt - currentOffset);
-            let lineWords = null;
-            if (extractedWords.length) {
+          if (extractedWords.length > 0) {
+            lineTimestamps.forEach((lt, dupIdx) => {
+              const baseLineTime = round2(lt - currentOffset);
               const shift = dupIdx === 0 ? 0 : (baseLineTime - extractedWords[0].baseTime);
-              lineWords = extractedWords.map((w) => ({
+              const shiftedWords = extractedWords.map((w) => ({
                 baseTime: round2(w.baseTime + shift),
                 text: w.text
               }));
-            }
-            parsed.push({
-              id: makeId(),
-              baseTime: baseLineTime,
-              endTime: trailingEndTime !== null ? trailingEndTime : null,
-              text: cleanLyricText,
-              words: lineWords
+
+              // Automatically segment if AI ever collapsed multiple verses into one giant line!
+              const segments = segmentWordStreamIntoVerses(
+                shiftedWords,
+                baseLineTime,
+                trailingEndTime !== null ? round2(trailingEndTime + shift) : null
+              );
+
+              segments.forEach((seg) => {
+                const textStr = seg.words.map((w) => w.text).join(' ').trim();
+                if (!textStr) return;
+                if (stripSilences && silenceRegex.test(textStr)) return;
+                parsed.push({
+                  id: makeId(),
+                  baseTime: seg.baseTime,
+                  endTime: seg.endTime,
+                  text: textStr,
+                  words: seg.words
+                });
+              });
             });
-          });
+          } else {
+            const cleanLyricText = bodyAfterLineTags.replace(/<\d{1,3}:\d{1,2}(?:[.,]\d{1,3})?>\s*/g, '').trim();
+            if (!cleanLyricText) continue;
+            if (stripSilences && silenceRegex.test(cleanLyricText)) continue;
+
+            lineTimestamps.forEach((lt) => {
+              parsed.push({
+                id: makeId(),
+                baseTime: round2(lt - currentOffset),
+                endTime: null,
+                text: cleanLyricText,
+                words: null
+              });
+            });
+          }
         }
 
         if (parsed.length) {
@@ -2072,10 +2445,6 @@
         }
       }
 
-      /**
-       * Preserves real acoustic word timings when the user fixes typos or edits words in a verse!
-       * Only interpolates newly inserted/split words based on phonetic character weight.
-       */
       function reconcileVerseWordsOnEdit(line, newText, nextLineBaseTime) {
         const cleanTokens = String(newText || '').trim().split(/\s+/).filter(Boolean);
         line.text = newText;
@@ -2086,12 +2455,8 @@
         }
 
         const oldWords = Array.isArray(line.words) && line.words.length ? line.words : null;
-        if (!oldWords) {
-          // Line was manually typed without AI Word-Sync data; leave null so syllable-weighted estimation handles Word-Sync if needed
-          return;
-        }
+        if (!oldWords) return;
 
-        // Case 1: Same word count (90% of typo/spelling corrections!) -> 100% exact acoustic timestamp preservation
         if (cleanTokens.length === oldWords.length) {
           line.words = cleanTokens.map((tok, i) => ({
             baseTime: oldWords[i].baseTime,
@@ -2100,7 +2465,6 @@
           return;
         }
 
-        // Case 2: Word count changed (split/merged/added word) -> Anchor prefix & suffix matches, weight-interpolate middle
         let prefixLen = 0;
         while (
           prefixLen < oldWords.length &&
@@ -2158,7 +2522,6 @@
         line.words = result;
       }
 
-      // Natural phonetic syllable/punctuation weighting (only used as fallback for manually added words without AI timing)
       function estimatePhoneticWeight(word) {
         const clean = String(word || '');
         const vowelGroups = (clean.match(/[aeiouáéíóúü]+/gi) || []).length || 1;
@@ -2175,7 +2538,6 @@
             isAuthentic: true
           }));
         }
-        // Fallback for manually typed lines: phonetic vowel-group & punctuation weighted cadence (not equal division!)
         const tokens = String(line.text || '').trim().split(/\s+/).filter(Boolean);
         if (!tokens.length) return [];
         const lineStart = effectiveTime(line.baseTime);
@@ -2219,7 +2581,6 @@
               out.push(`[${formatLrcTime(firstTime)}] ${taggedWords}`);
             }
           } else {
-            // Standard LRC: clean verse-by-verse
             out.push(`[${formatLrcTime(tLine)}] ${line.text.trim()}`);
           }
         });
@@ -2245,8 +2606,8 @@
 
       function updateKaraokeMonitor() {
         if (!state.lyrics.length) {
-          els.previewCurrentLine.textContent = 'La letra sincronizada aparecerá aquí';
-          els.previewNextLine.textContent = 'Reproduce la canción para comprobar cada verso en tiempo real.';
+          els.previewCurrentLine.textContent = 'Waiting for lyrics...';
+          els.previewNextLine.textContent = 'Dale play a la canción para probar cada verso en vivo.';
           return;
         }
 
@@ -2254,7 +2615,7 @@
         if (idx === -1) {
           const first = state.lyrics[0];
           els.previewCurrentLine.innerHTML = `<span style="color: var(--ink-muted);">• • •</span>`;
-          els.previewNextLine.textContent = `Siguiente (${formatLrcTime(effectiveTime(first.baseTime))}): ${first.text || '...'}`;
+          els.previewNextLine.textContent = `Next (${formatLrcTime(effectiveTime(first.baseTime))}): ${first.text || '...'}`;
           return;
         }
 
@@ -2263,7 +2624,6 @@
         const words = getEffectiveWordsForLine(currentLine, nextLine);
 
         if (words.length > 1 && (Array.isArray(currentLine.words) || state.profile === 'wordsync')) {
-          // Real word-by-word karaoke highlight!
           let activeWordIdx = -1;
           for (let w = 0; w < words.length; w++) {
             if (state.currentTime + 0.03 >= words[w].time) activeWordIdx = w;
@@ -2282,7 +2642,7 @@
 
         els.previewNextLine.textContent = nextLine
           ? `${formatLrcTime(effectiveTime(nextLine.baseTime))} · ${nextLine.text}`
-          : 'Fin de la canción';
+          : 'End of track';
       }
 
       let lastAutoScrolledIdx = -1;
@@ -2312,7 +2672,6 @@
         ta.style.height = `${Math.max(28, ta.scrollHeight)}px`;
       }
 
-      // Fast update when dragging the -5..+5 slider without rebuilding DOM inputs
       function updateVisibleTimestampsOnly() {
         const rows = els.visualLyricsContainer.querySelectorAll('[data-verse-idx]');
         rows.forEach((row) => {
@@ -2336,16 +2695,16 @@
       function renderVisualLyrics({ focusRowIndex = null, cursorPos = null } = {}) {
         els.visualLyricsContainer.innerHTML = '';
         const count = state.lyrics.length;
-        els.lineCountBadge.textContent = `${count} ${count === 1 ? 'verso' : 'versos'}`;
+        els.lineCountBadge.textContent = `${count} ${count === 1 ? 'verse' : 'verses'}`;
 
         if (!count) {
           const empty = document.createElement('div');
           empty.className = 'flex flex-col items-center justify-center py-20 px-6 text-center';
           empty.innerHTML = `
             <span class="material-symbols-rounded text-[30px] mb-2.5" style="color: var(--ink-muted);">lyrics</span>
-            <p class="font-serif-editorial italic text-2xl" style="color: var(--ink-primary);">Aún no hay versos</p>
+            <p class="font-serif-editorial italic text-2xl" style="color: var(--ink-primary);">No lyrics yet</p>
             <p class="text-xs mt-1.5 max-w-xs leading-relaxed" style="color: var(--ink-muted);">
-              Pega un enlace de YouTube o sube un audio a la izquierda y pulsa <strong>Transcribir letra</strong>, o añade versos manualmente.
+              Pega un link de YouTube o sube un audio en <strong>Track Source</strong> y pulsa <strong>Transcribe Track</strong>, o añade versos manualmente.
             </p>
           `;
           els.visualLyricsContainer.appendChild(empty);
@@ -2363,14 +2722,13 @@
           const mainRow = document.createElement('div');
           mainRow.className = 'flex items-start gap-2';
 
-          // 1. Play / Seek Cue Button + Editable Timestamp + Subtle -0.1 / +0.1 nudges
           const timeCluster = document.createElement('div');
           timeCluster.className = 'flex items-center gap-1 shrink-0 pt-0.5';
 
           const playCueBtn = document.createElement('button');
           playCueBtn.type = 'button';
           playCueBtn.title = 'Escuchar desde este verso';
-          playCueBtn.ariaLabel = `Reproducir desde ${formatLrcTime(effectiveTime(line.baseTime))}`;
+          playCueBtn.ariaLabel = `Play from ${formatLrcTime(effectiveTime(line.baseTime))}`;
           playCueBtn.className = 'btn-gentle w-6 h-6 rounded-full flex items-center justify-center cursor-pointer';
           playCueBtn.style.color = 'var(--accent)';
           playCueBtn.innerHTML = '<span class="material-symbols-rounded text-[16px]">play_arrow</span>';
@@ -2381,7 +2739,7 @@
           const timeInput = document.createElement('input');
           timeInput.type = 'text';
           timeInput.value = formatLrcTime(effectiveTime(line.baseTime));
-          timeInput.ariaLabel = `Tiempo del verso ${idx + 1}`;
+          timeInput.ariaLabel = `Timestamp verse ${idx + 1}`;
           timeInput.className = 'verse-time-input w-[74px] px-1.5 py-1 rounded-md font-mono-time text-xs text-center focus:outline-none border border-transparent focus:border-[var(--accent)]';
           timeInput.style.backgroundColor = 'var(--bg-input)';
           timeInput.style.color = 'var(--accent)';
@@ -2400,19 +2758,18 @@
               refreshAllLyricViews();
             } else {
               timeInput.value = formatLrcTime(effectiveTime(line.baseTime));
-              showToast('Formato esperado: mm:ss.xx', 'error');
+              showToast('Usa el formato mm:ss.xx', 'error');
             }
           });
 
           timeCluster.appendChild(playCueBtn);
           timeCluster.appendChild(timeInput);
 
-          // 2. Comfortable Auto-Wrapping Verse Textarea (Enter splits/adds, Backspace merges/deletes, Up/Down navigates)
           const textArea = document.createElement('textarea');
           textArea.rows = 1;
           textArea.value = line.text;
           textArea.placeholder = 'Escribe el verso...';
-          textArea.ariaLabel = `Letra del verso ${idx + 1}`;
+          textArea.ariaLabel = `Verse ${idx + 1}`;
           textArea.className = 'verse-textarea flex-1 min-w-0 px-1.5 py-1 text-sm';
 
           textArea.addEventListener('input', () => {
@@ -2423,7 +2780,6 @@
           });
 
           textArea.addEventListener('keydown', (e) => {
-            // ArrowUp / ArrowDown smooth navigation across verses
             if (e.key === 'ArrowUp' && textArea.selectionStart === 0 && idx > 0) {
               e.preventDefault();
               focusVerseInput(idx - 1, 'end');
@@ -2431,7 +2787,6 @@
               e.preventDefault();
               focusVerseInput(idx + 1, 'start');
             } else if (e.key === 'Enter' && !e.shiftKey) {
-              // Split verse at cursor or insert new verse cleanly below!
               e.preventDefault();
               pushUndoSnapshot();
               const pos = textArea.selectionStart ?? textArea.value.length;
@@ -2444,7 +2799,6 @@
                 : round2(line.baseTime + 3.0);
 
               if (pos > 0 && after.length > 0 && before.length > 0) {
-                // Split existing verse into two! If it had real word timings, split the word array too!
                 let firstWords = null;
                 let secondWords = null;
                 let secondStartBase = interpolatedBase;
@@ -2488,14 +2842,12 @@
             }
           });
 
-          // 3. Quiet Hover/Focus Quick Correction Tools (Stamp Time, -0.1/+0.1s Nudge, Word-Sync Drawer, Delete)
           const tools = document.createElement('div');
           tools.className = 'verse-tools flex items-center gap-0.5 shrink-0 pt-0.5';
 
-          // Stamp current player time onto this verse
           const stampBtn = document.createElement('button');
           stampBtn.type = 'button';
-          stampBtn.title = 'Fijar el tiempo actual del reproductor en este verso';
+          stampBtn.title = 'Fijar el segundo actual del reproductor en este verso';
           stampBtn.className = 'btn-gentle w-6 h-6 rounded-md flex items-center justify-center cursor-pointer hover:bg-[var(--bg-input)]';
           stampBtn.style.color = 'var(--ink-secondary)';
           stampBtn.innerHTML = '<span class="material-symbols-rounded text-[15px]">timer</span>';
@@ -2509,13 +2861,12 @@
             }
             state.lyrics.sort((a, b) => a.baseTime - b.baseTime);
             refreshAllLyricViews();
-            showToast(`Marcado en ${formatLrcTime(state.currentTime)}`, 'timer');
+            showToast(`Stamped at ${formatLrcTime(state.currentTime)}`, 'timer');
           });
 
-          // Micro-nudge -0.15s / +0.15s for this single verse
           const nudgeMinusBtn = document.createElement('button');
           nudgeMinusBtn.type = 'button';
-          nudgeMinusBtn.title = 'Adelantar este verso (-0.15s)';
+          nudgeMinusBtn.title = 'Adelantar verso (-0.15s)';
           nudgeMinusBtn.className = 'btn-gentle px-1 h-6 rounded-md font-mono-time text-[10px] cursor-pointer hover:bg-[var(--bg-input)]';
           nudgeMinusBtn.style.color = 'var(--ink-muted)';
           nudgeMinusBtn.textContent = '-.15';
@@ -2523,7 +2874,7 @@
 
           const nudgePlusBtn = document.createElement('button');
           nudgePlusBtn.type = 'button';
-          nudgePlusBtn.title = 'Retrasar este verso (+0.15s)';
+          nudgePlusBtn.title = 'Retrasar verso (+0.15s)';
           nudgePlusBtn.className = 'btn-gentle px-1 h-6 rounded-md font-mono-time text-[10px] cursor-pointer hover:bg-[var(--bg-input)]';
           nudgePlusBtn.style.color = 'var(--ink-muted)';
           nudgePlusBtn.textContent = '+.15';
@@ -2533,7 +2884,6 @@
           tools.appendChild(nudgeMinusBtn);
           tools.appendChild(nudgePlusBtn);
 
-          // Word-Sync individual word timing drawer toggle (only shown in Word-Sync mode when verse has words)
           if (isWordSyncMode && line.text.trim()) {
             const wordsBtn = document.createElement('button');
             wordsBtn.type = 'button';
@@ -2549,11 +2899,10 @@
             tools.appendChild(wordsBtn);
           }
 
-          // Delete verse
           const delBtn = document.createElement('button');
           delBtn.type = 'button';
           delBtn.title = 'Eliminar verso';
-          delBtn.ariaLabel = `Eliminar verso ${idx + 1}`;
+          delBtn.ariaLabel = `Delete verse ${idx + 1}`;
           delBtn.className = 'btn-gentle w-6 h-6 rounded-md flex items-center justify-center cursor-pointer hover:bg-[var(--bg-input)]';
           delBtn.style.color = 'var(--ink-muted)';
           delBtn.innerHTML = '<span class="material-symbols-rounded text-[15px]">close</span>';
@@ -2569,10 +2918,8 @@
           mainRow.appendChild(tools);
           wrapper.appendChild(mainRow);
 
-          // Optional Expanded Word-Sync Chip Editor for fine-tuning individual words
           if (isWordSyncMode && state.expandedWordRowId === line.id) {
             if (!Array.isArray(line.words) || !line.words.length) {
-              // Materialize initial phonetic-weighted word timings so user can tweak them individually
               const est = getEffectiveWordsForLine(line, state.lyrics[idx + 1]);
               line.words = est.map((w) => ({ baseTime: round2(w.time - state.offsetSeconds), text: w.text }));
             }
@@ -2622,8 +2969,6 @@
         });
 
         els.visualLyricsContainer.appendChild(fragment);
-
-        // Resize all multi-line textareas after mount
         els.visualLyricsContainer.querySelectorAll('.verse-textarea').forEach(autoResizeTextarea);
         highlightActiveVerseRow({ scrollIntoView: false });
 
@@ -2685,7 +3030,7 @@
       }
 
       // -----------------------------------------------------------------------
-      // 8. REINFORCED GEMINI AUDIO TRANSCRIPTION (UNIVERSAL REAL WORD-SYNC)
+      // 8. MULTI-VERSE WORD-SYNC GEMINI TRANSCRIPTION ENGINE
       // -----------------------------------------------------------------------
       function clearApiError() {
         els.apiErrorBanner.classList.add('hidden');
@@ -2701,13 +3046,13 @@
       function buildFriendlyErrorHint(status, rawMsg) {
         const lower = String(rawMsg || '').toLowerCase();
         if (status === 429 || lower.includes('quota') || lower.includes('rate limit') || lower.includes('resource_exhausted')) {
-          return 'Se alcanzó el límite gratuito por minuto de Gemini (429). Espera unos segundos, cambia a gemini-2.5-flash-lite o activa el modelo de respaldo en Ajustes.';
+          return 'Se alcanzó el límite gratuito por minuto de Gemini (429). Espera unos segundos, cambia a gemini-2.5-flash-lite o activa el Fallback Model en Studio Settings.';
         }
         if (status === 401 || status === 403 || lower.includes('api key') || lower.includes('unauthorized')) {
-          return 'Tu API Key de Google AI Studio no es válida o tiene espacios extra. Revísala en Ajustes.';
+          return 'Tu API Key de Google AI Studio no es válida o tiene espacios extra. Revísala en Studio Settings.';
         }
         if (status === 400) {
-          return 'Google Gemini rechazó la pista (400). Si es de YouTube, verifica que el video sea público (no oculto ni con restricción de edad), o sube el archivo de audio local.';
+          return 'Google Gemini rechazó la pista (400). Si es de YouTube, verifica que el video sea público (no privado ni con restricción de edad), o sube el archivo en Local Audio.';
         }
         if (status >= 500) {
           return `Error temporal en los servidores de Google Gemini (${status}). Intenta de nuevo en unos momentos.`;
@@ -2726,7 +3071,7 @@
           const json = JSON.parse(rawText);
           extractedMsg = json?.error?.message || json?.message || rawText;
         } catch (_) {
-          extractedMsg = rawText || response.statusText || 'Error desconocido';
+          extractedMsg = rawText || response.statusText || 'Unknown error';
         }
         const err = new Error(extractedMsg);
         err.status = response.status;
@@ -2778,7 +3123,7 @@
         const data = await response.json();
         const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text).join('\n') || '';
         if (!text.trim()) {
-          throw new Error('Gemini devolvió una respuesta vacía (la canción podría ser solo instrumental).');
+          throw new Error('Gemini devolvió una respuesta vacía (la pista podría ser solo instrumental).');
         }
         return text;
       }
@@ -2789,13 +3134,13 @@
         const hasLocalAudio = Boolean(state.localAudioFile);
 
         if (!videoId && !hasLocalAudio) {
-          showToast('Pega un enlace de YouTube o sube un archivo de audio', 'error');
+          showToast('Pega un link de YouTube o sube un audio local', 'error');
           els.ytUrlInput.focus();
           return;
         }
 
         if (!videoId && hasLocalAudio && state.localAudioFile.size > 20 * 1024 * 1024) {
-          showToast('Para transcribir audio local sin enlace de YouTube usa un archivo menor a 20 MB (ej. MP3/M4A)', 'error');
+          showToast('Para transcribir audio local sin link de YouTube usa un archivo menor a 20 MB (MP3/M4A)', 'error');
           return;
         }
 
@@ -2818,12 +3163,11 @@
           refreshMonitorStage();
         }
 
-        // UI Loading State
         els.generateBtn.disabled = true;
         els.generateIcon.classList.add('hidden');
         els.generateLoader.classList.remove('hidden');
         els.generateLoader.classList.add('inline-flex');
-        els.generateLabel.textContent = 'Escuchando...';
+        els.generateLabel.textContent = 'Listening...';
         els.headerPlatterDisc.classList.add('is-spinning');
 
         els.visualLyricsContainer.classList.add('hidden');
@@ -2832,7 +3176,6 @@
         els.loadingPanel.classList.add('flex');
 
         try {
-          // Prepare media payload (YouTube native stream URI if available, otherwise local audio inline base64)
           let mediaPart;
           if (videoId) {
             mediaPart = { file_data: { file_uri: `https://www.youtube.com/watch?v=${videoId}` } };
@@ -2847,38 +3190,41 @@
           const titleHint = els.trackTitleInput.value.trim();
           const artistHint = els.trackArtistInput.value.trim();
 
-          // Reinforced Acoustic & Phonetic Specialist System Prompt (Universal Word-Sync A2 LRC)
+          // Multi-Verse Enforced Word-Sync System Prompt (with multi-line few-shot format!)
           const systemPrompt = [
             'You are an expert musicologist, phonetic lyric transcriber, and precision karaoke synchronization engineer specializing in obscure, indie, and uncatalogued songs.',
-            'Your task is to listen directly to the vocal track of the provided audio and produce a 100% faithful, phonetically and grammatically coherent Enhanced LRC (Word-Sync) transcription.',
+            'Listen directly to the vocal track of the provided audio and produce a faithful, phonetically coherent Enhanced LRC (Word-Sync) transcription.',
             '',
-            'REQUIRED OUTPUT FORMAT (STRICT):',
-            'Every sung verse MUST be output on its own line with both the verse start timestamp [mm:ss.xx] and real acoustic word-by-word onset timestamps <mm:ss.xx>:',
-            '[mm:ss.xx] <mm:ss.xx> FirstWord <mm:ss.xx> second <mm:ss.xx> third',
+            'CRITICAL RULE #1 — STRICT MULTI-LINE VERSE SEGMENTATION (NEVER ONE GIANT LINE!):',
+            '- You MUST split the lyrics into separate, short karaoke verses — ONE musical phrase per line, separated by actual newline characters (\\n).',
+            '- NEVER put the whole song or multiple phrases on a single line!',
+            '- Each line MUST have between 2 and 8 words maximum (NEVER exceed 9 words on a single line).',
+            '- Every time the singer takes a breath, pauses for >= 0.45 seconds, finishes a rhyme/clause, or reaches ~7 words, you MUST insert a newline (\\n) and begin a new [mm:ss.xx] line.',
+            '',
+            'REQUIRED MULTI-LINE FORMAT EXAMPLE (FOLLOW THIS STRUCTURE EXACTLY):',
+            '[00:12.40] <00:12.40> Caminando <00:12.95> solo <00:13.38> por <00:13.62> la <00:13.85> ciudad',
+            '[00:16.10] <00:16.10> Buscando <00:16.68> una <00:17.02> señal <00:17.65> en <00:17.90> la <00:18.22> oscuridad',
+            '[00:21.05] <00:21.05> Nadie <00:21.50> sabe <00:21.95> a <00:22.12> dónde <00:22.58> voy',
+            '[00:24.80] <00:24.80> Solo <00:25.25> sigo <00:25.70> el <00:25.92> eco <00:26.35> de <00:26.58> tu <00:26.85> voz',
             '',
             'ACOUSTIC TIMING & WORD-SYNC PRECISION:',
-            '1. The verse timestamp [mm:ss.xx] and the first word tag <mm:ss.xx> MUST match the exact hundredth of a second when the singer begins singing that verse.',
-            '2. Every individual word MUST have its own <mm:ss.xx> tag marking the EXACT moment that word is sung in the audio.',
-            '3. NEVER distribute word timestamps evenly or mathematically! Real singing has syncopation, fast syllables, micro-pauses, and long held vowels. Capture the true rhythmic cadence of each word.',
-            '4. All timestamps must be strictly chronological and formatted as mm:ss.xx (two-digit minutes, two-digit seconds, two-digit hundredths).',
+            '1. On every line, the leading [mm:ss.xx] and first <mm:ss.xx> MUST match the exact hundredth of a second when that specific verse begins.',
+            '2. Every word on the line MUST have its own <mm:ss.xx> tag marking the EXACT moment that word is sung.',
+            '3. NEVER space word timestamps evenly! Capture real vocal rhythm: fast syllables, syncopation, micro-pauses, and held vowels.',
+            '4. All timestamps must be strictly chronological in mm:ss.xx format.',
             '',
-            'LYRIC QUALITY & TRANSCRIPTION FIDELITY:',
-            '5. Listen closely to phonetics, rhyme scheme, vocal phrasing, and semantic context so lyrics make natural linguistic sense rather than misheard nonsense.',
-            '6. Use song title and artist hints (when provided) to spell proper nouns, chorus hooks, regional idioms, and recurring phrases accurately.',
-            '7. Break lines at natural vocal breaths and musical phrases (typically 4 to 10 words per line). Never cram multiple long sentences into one giant line.',
-            '8. Transcribe the ENTIRE song from first vocal to final vocal. Write out every repeated chorus, hook, and outro verse in full at its actual timestamp. NEVER write shortcuts like [Chorus], [Verse 1], (x2), or [Repeat].',
-            '9. Use natural capitalization and accurate spelling/diacritics (e.g. proper Spanish accents á, é, í, ó, ú, ñ). Do not put trailing periods at the end of lines.',
-            '',
-            'STRICT SILENCE & INSTRUMENTAL RULES:',
-            '10. NEVER output timestamps for intros, outros, instrumental solos, breaths, or vocal pauses.',
-            '11. NEVER output placeholder tags like [Instrumental], (Music), (Solo), "♪", "...", or empty timestamp lines.',
-            '12. Output ONLY the raw Enhanced LRC lines—no markdown code fences (```), no metadata headers ([ti:], [ar:]), and no commentary.'
+            'LYRIC QUALITY & SILENCE RULES:',
+            '5. Listen carefully to phonetics, grammar, rhyme, and any provided title/artist context so every phrase makes natural linguistic sense.',
+            '6. Transcribe the ENTIRE song from first vocal to final vocal. Write out every repeated chorus line in full at its actual timestamp. NEVER write [Chorus], [Verse], (x2), or [Repeat].',
+            '7. Use natural sentence capitalization and proper accents/diacritics (á, é, í, ó, ú, ñ). Avoid trailing periods at the end of verses.',
+            '8. NEVER emit timestamps for intros, outros, solos, or instrumental gaps. NEVER write [Instrumental], (Music), "♪", or empty lines.',
+            '9. Output ONLY the multi-line Enhanced LRC verses — no markdown code fences (```), no metadata headers ([ti:], [ar:]), and no commentary.'
           ].join('\n');
 
           const langDescriptions = {
             es: 'Spanish (use accurate Spanish orthography, accents, and natural phrasing)',
             en: 'English',
-            ja: 'Japanese (write natural Japanese script or clean Romaji matching the vocal phrasing consistently)',
+            ja: 'Japanese (use consistent Japanese script or clean Romaji matching vocal phrasing)',
             pt: 'Portuguese',
             ko: 'Korean',
             fr: 'French',
@@ -2886,9 +3232,10 @@
           };
 
           const userPrompt = [
-            'Transcribe all sung lyrics from this audio with exact verse and word-level timestamps in Enhanced LRC format: [mm:ss.xx] <mm:ss.xx> word1 <mm:ss.xx> word2 ...',
+            'Transcribe all sung lyrics from this audio into separate multi-line Enhanced LRC verses.',
+            'Remember: put ONE short sung phrase (3 to 8 words max) per line, separated by newlines, starting every line with [mm:ss.xx] followed by <mm:ss.xx> before each word.',
             lang !== 'auto' ? `Primary vocal language: ${langDescriptions[lang] || lang}.` : 'Detect the sung language(s) automatically with high accuracy.',
-            titleHint ? `Song title context: "${titleHint}".` : '',
+            titleHint ? `Track title context: "${titleHint}".` : '',
             artistHint ? `Artist context: "${artistHint}".` : ''
           ].filter(Boolean).join('\n');
 
@@ -2898,15 +3245,15 @@
 
           if (hasPrimary) {
             const pModel = state.apiPrimary.model || 'gemini-2.5-flash';
-            els.loadingSubtext.textContent = `Transcribiendo voz y ritmo por palabra con ${pModel}...`;
+            els.loadingSubtext.textContent = `Transcribiendo versos y Word-Sync con ${pModel}...`;
             try {
               textOutput = await callGeminiApi({ model: pModel, key: primaryKey }, { mediaPart, systemPrompt, userPrompt });
               usedLabel = pModel;
             } catch (err) {
               primaryError = err;
               if (hasSecondary) {
-                els.loadingSubtext.textContent = `Cambiando automáticamente a respaldo (${secondaryModel})...`;
-                showToast(`Usando modelo de respaldo (${secondaryModel})`, 'swap_horiz');
+                els.loadingSubtext.textContent = `Switching to fallback (${secondaryModel})...`;
+                showToast(`Fallback activo (${secondaryModel})`, 'swap_horiz');
               } else {
                 throw err;
               }
@@ -2916,10 +3263,10 @@
           if (!textOutput && hasSecondary) {
             try {
               textOutput = await callGeminiApi({ model: secondaryModel, key: secondaryKey }, { mediaPart, systemPrompt, userPrompt });
-              usedLabel = `${secondaryModel} (respaldo)`;
+              usedLabel = `${secondaryModel} (fallback)`;
             } catch (secErr) {
               secErr.combinedRaw = primaryError
-                ? `Principal:\n${primaryError.raw || primaryError.message}\n\nRespaldo:\n${secErr.raw || secErr.message}`
+                ? `Primary:\n${primaryError.raw || primaryError.message}\n\nFallback:\n${secErr.raw || secErr.message}`
                 : (secErr.raw || secErr.message);
               throw secErr;
             }
@@ -2935,7 +3282,7 @@
 
           refreshAllLyricViews();
           switchTab('letras');
-          showToast(`Letra lista (${state.lyrics.length} versos · ${usedLabel})`, 'auto_awesome');
+          showToast(`Ready! ${state.lyrics.length} verses · ${usedLabel}`, 'auto_awesome');
         } catch (err) {
           const statusLabel = err.status ? `Error ${err.status}` : 'Error';
           const hint = buildFriendlyErrorHint(err.status, err.message);
@@ -2946,7 +3293,7 @@
           els.generateIcon.classList.remove('hidden');
           els.generateLoader.classList.add('hidden');
           els.generateLoader.classList.remove('inline-flex');
-          els.generateLabel.textContent = 'Transcribir letra';
+          els.generateLabel.textContent = 'Transcribe Track';
           if (!state.isPlaying) {
             els.headerPlatterDisc.classList.remove('is-spinning');
           }
@@ -2961,9 +3308,7 @@
       // -----------------------------------------------------------------------
       function attachLocalAudioFile(file) {
         if (!file) return;
-        if (state.localAudioUrl) {
-          URL.revokeObjectURL(state.localAudioUrl);
-        }
+        if (state.localAudioUrl) URL.revokeObjectURL(state.localAudioUrl);
         state.localAudioFile = file;
         state.localAudioUrl = URL.createObjectURL(file);
         els.htmlAudioPlayer.src = state.localAudioUrl;
@@ -2972,9 +3317,8 @@
         els.localAudioName.textContent = file.name;
         els.localAudioBadge.classList.remove('hidden');
         els.localAudioBadge.classList.add('flex');
-        els.attachAudioLabel.textContent = 'Cambiar audio';
+        els.attachAudioLabel.textContent = 'Change Audio';
 
-        // Auto-fill title from filename if empty
         if (!els.trackTitleInput.value.trim()) {
           const base = file.name.replace(/\.[^/.]+$/, '').replace(/[_]+/g, ' ').trim();
           const parts = base.split(/\s+-\s+/);
@@ -2987,21 +3331,19 @@
         }
 
         refreshMonitorStage();
-        showToast('Audio local listo y sincronizado', 'music_note');
+        showToast('Local Audio synced', 'music_note');
       }
 
       function removeLocalAudioFile() {
         els.htmlAudioPlayer.pause();
         els.htmlAudioPlayer.removeAttribute('src');
-        if (state.localAudioUrl) {
-          URL.revokeObjectURL(state.localAudioUrl);
-        }
+        if (state.localAudioUrl) URL.revokeObjectURL(state.localAudioUrl);
         state.localAudioFile = null;
         state.localAudioUrl = null;
         els.localAudioInput.value = '';
         els.localAudioBadge.classList.add('hidden');
         els.localAudioBadge.classList.remove('flex');
-        els.attachAudioLabel.textContent = 'Subir audio local';
+        els.attachAudioLabel.textContent = 'Local Audio';
         refreshMonitorStage();
       }
 
@@ -3016,7 +3358,7 @@
         }
         try {
           await navigator.clipboard.writeText(content);
-          showToast('Letra copiada al portapapeles', 'content_copy');
+          showToast('Copied to clipboard', 'content_copy');
         } catch (_) {
           const temp = document.createElement('textarea');
           temp.value = content;
@@ -3026,7 +3368,7 @@
           temp.select();
           document.execCommand('copy');
           document.body.removeChild(temp);
-          showToast('Letra copiada al portapapeles', 'content_copy');
+          showToast('Copied to clipboard', 'content_copy');
         }
       }
 
@@ -3056,7 +3398,7 @@
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast(`Guardado: ${baseName || 'unheard'}.${ext}`, 'download');
+        showToast(`Saved: ${baseName || 'unheard'}.${ext}`, 'download');
       }
 
       // -----------------------------------------------------------------------
@@ -3090,7 +3432,6 @@
         els.settingsModal.classList.remove('flex');
       }
 
-      // Global keyboard shortcuts (Escape closes modal; Ctrl/Cmd+Z undoes structural verse edits)
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && !els.settingsModal.classList.contains('hidden')) {
           closeModal();
@@ -3106,9 +3447,7 @@
         }
       });
 
-      els.brandLogoBtn.addEventListener('click', () => {
-        switchTab('enlace');
-      });
+      els.brandLogoBtn.addEventListener('click', () => switchTab('enlace'));
 
       els.navItems.forEach((btn) => {
         btn.addEventListener('click', () => switchTab(btn.dataset.navTab));
@@ -3118,7 +3457,6 @@
         chip.addEventListener('click', () => setProfile(chip.dataset.profile));
       });
 
-      // Optional [ti:], [ar:], [by:] Metadata Toggle Switch
       els.metadataToggleBtn.addEventListener('click', () => {
         if (PROFILES[state.profile].mode === 'plain') return;
         state.includeMetadataHeaders = !state.includeMetadataHeaders;
@@ -3126,12 +3464,11 @@
         renderMetadataToggleUI();
         els.rawLyricsTextarea.value = buildExportText();
         showToast(
-          state.includeMetadataHeaders ? 'Etiquetas [ti/ar/by] activadas' : 'Etiquetas [ti/ar/by] ocultas',
+          state.includeMetadataHeaders ? 'Tags [ti/ar/by] activados' : 'Tags [ti/ar/by] ocultos',
           'tune'
         );
       });
 
-      // YouTube URL live detection + oEmbed metadata autofill
       let urlDebounce = null;
       els.ytUrlInput.addEventListener('input', () => {
         const val = els.ytUrlInput.value.trim();
@@ -3164,7 +3501,6 @@
         els.ytUrlInput.focus();
       });
 
-      // Local audio file controls
       els.attachAudioBtn.addEventListener('click', () => els.localAudioInput.click());
       els.quickLoadAudioSyncBtn.addEventListener('click', () => els.localAudioInput.click());
       els.localAudioInput.addEventListener('change', (e) => {
@@ -3173,7 +3509,6 @@
       });
       els.removeLocalAudioBtn.addEventListener('click', removeLocalAudioFile);
 
-      // HTML5 Audio Native Events
       els.htmlAudioPlayer.addEventListener('loadedmetadata', () => {
         if (Number.isFinite(els.htmlAudioPlayer.duration) && els.htmlAudioPlayer.duration > 0) {
           state.duration = els.htmlAudioPlayer.duration;
@@ -3188,7 +3523,6 @@
         renderTransportReadout();
       });
 
-      // Metadata fields live sync
       els.trackTitleInput.addEventListener('input', () => {
         state.autoFilledMetaForVideo = null;
         if (state.includeMetadataHeaders) els.rawLyricsTextarea.value = buildExportText();
@@ -3198,17 +3532,14 @@
         if (state.includeMetadataHeaders) els.rawLyricsTextarea.value = buildExportText();
       });
 
-      // Generate button
       els.generateBtn.addEventListener('click', handleGenerate);
       els.closeErrorBannerBtn.addEventListener('click', clearApiError);
 
-      // Unified Transport Controls
       els.playToggleBtn.addEventListener('click', togglePlayback);
       els.timelineScrubber.addEventListener('input', (e) => {
         seekPlaybackTo(parseFloat(e.target.value) || 0);
       });
 
-      // Global Offset Slider (-5s to +5s)
       els.offsetSlider.addEventListener('input', (e) => {
         setOffsetSeconds(parseFloat(e.target.value) || 0);
       });
@@ -3217,7 +3548,6 @@
       els.offsetPlusFineBtn.addEventListener('click', () => setOffsetSeconds(state.offsetSeconds + 0.05));
       els.offsetResetBtn.addEventListener('click', () => setOffsetSeconds(0));
 
-      // Editor Mode Toggle (Versos vs Código)
       els.tabVisualBtn.addEventListener('click', () => {
         if (state.viewMode === 'raw' && PROFILES[state.profile].mode !== 'plain') {
           parseRawLrcIntoState(els.rawLyricsTextarea.value);
@@ -3231,11 +3561,10 @@
           pushUndoSnapshot();
           parseRawLrcIntoState(els.rawLyricsTextarea.value);
           updateKaraokeMonitor();
-          els.lineCountBadge.textContent = `${state.lyrics.length} ${state.lyrics.length === 1 ? 'verso' : 'versos'}`;
+          els.lineCountBadge.textContent = `${state.lyrics.length} ${state.lyrics.length === 1 ? 'verse' : 'verses'}`;
         }
       });
 
-      // Bottom Lyric Sheet Actions
       els.addLineBtn.addEventListener('click', () => {
         pushUndoSnapshot();
         const defaultTime = state.currentTime > 0.5
@@ -3261,13 +3590,13 @@
         setOffsetSeconds(0, { skipRender: true });
         els.rawLyricsTextarea.value = '';
         refreshAllLyricViews();
-        showToast('Letra vaciada (puedes pulsar Deshacer)', 'delete_sweep');
+        showToast('Lyrics cleared (puedes pulsar Undo)', 'delete_sweep');
       });
 
       els.copyLyricsBtn.addEventListener('click', copyLyricsToClipboard);
       els.downloadLrcBtn.addEventListener('click', downloadLrcFile);
 
-      // Settings Modal
+      // Settings, Themes & Accent Tone Events
       els.quickApiShortcutBtn.addEventListener('click', openModal);
       els.openSettingsBtn.addEventListener('click', openModal);
       els.closeSettingsBtn.addEventListener('click', closeModal);
@@ -3277,7 +3606,22 @@
       els.secondaryModelSelect.addEventListener('change', syncSecondaryInputsState);
 
       els.themePickBtns.forEach((btn) => {
-        btn.addEventListener('click', () => applyTheme(btn.dataset.themePick));
+        btn.addEventListener('click', () => {
+          // Switching theme adopts that theme's signature accent unless user adjusts the tone slider after
+          applyTheme(btn.dataset.themePick, { resetCustomAccent: true });
+        });
+      });
+
+      els.accentHueSlider.addEventListener('input', (e) => {
+        applyAccentTone(parseInt(e.target.value, 10));
+      });
+      els.accentHueSlider.addEventListener('dblclick', () => applyAccentTone(null));
+      els.resetAccentHueBtn.addEventListener('click', () => applyAccentTone(null));
+
+      els.huePresetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyAccentTone(parseInt(btn.dataset.huePreset, 10));
+        });
       });
 
       els.saveSettingsBtn.addEventListener('click', () => {
@@ -3296,7 +3640,7 @@
         updateApiStatusIndicators();
         clearApiError();
         closeModal();
-        showToast('Ajustes guardados', 'check_circle');
+        showToast('Settings saved', 'check_circle');
       });
 
       // -----------------------------------------------------------------------
