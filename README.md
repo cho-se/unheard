@@ -1,84 +1,100 @@
 <div align="center">
-  <img src="assets/unheard-icon.svg" alt="Unheard Logo" width="112" height="112" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/icon-white.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/brand/icon-black.svg" />
+    <img src="assets/brand/unheard-icon.svg" alt="Unheard Star-Guitar Logo" width="112" height="112" />
+  </picture>
 
-  <h1>unheard</h1>
-  <p><em>The place for unknown &amp; forgotten songs.</em></p>
+  <h1>Unheard</h1>
+  <p><strong><em>All songs deserve lyrics.</em></strong></p>
 
   <p>
-    <a href="https://cho-se.github.io/unheard/"><strong>Abrir Web App (v1.1.0) ↗</strong></a>
+    <a href="https://cho-se.github.io/unheard/"><strong>Abrir Web App (v2.0) ↗</strong></a>
+    &nbsp;·&nbsp;
+    <a href="https://cho-se.github.io/unheard/versions/v1.1.0/">Archivo v1.1.0</a>
     &nbsp;·&nbsp;
     <a href="https://cho-se.github.io/unheard/versions/v1.0/">Archivo v1.0</a>
   </p>
 
   <p>
-    <sub>Creada con <strong>Antigravity</strong> · Dirección e idea original por <a href="https://github.com/cho-se"><strong>cho-se</strong></a></sub>
+    <sub>Crafted with <strong>Antigravity</strong> · Identidad visual (No AI), dirección e idea original por <a href="https://github.com/cho-se"><strong>cho-se</strong></a></sub>
   </p>
 </div>
 
 ---
 
-## ¿En qué se basa Unheard?
+## ¿Qué es Unheard?
 
-Los catálogos de letras convencionales (como Musixmatch, Genius o LRCLIB) cubren muy bien la música comercial, pero dejan en silencio miles de canciones independientes, demos caseros, lados B, grabaciones en vivo, música regional o pistas olvidadas que jamás tuvieron letra publicada en internet.
+Los catálogos convencionales de letras cubren la música comercial, pero dejan en silencio miles de canciones independientes, demos caseros, lados B, grabaciones en vivo, música regional o pistas olvidadas que jamás tuvieron letra sincronizada en internet.
 
-**Unheard** nace para darles letra a esas canciones: es un estudio web ligero y gratuito que **escucha directamente el audio real de una pista** —ya sea desde un link de YouTube / YouTube Music o desde un archivo de audio local— aprovechando la comprensión multimodal nativa de la **API gratuita de Google Gemini** para transcribir la voz y sincronizarla con precisión acústica en formato `.lrc`.
-
-En lugar de buscar letras preexistentes o dividir matemáticamente la duración de una línea entre sus palabras, **Unheard** mide la cadencia real del cantante: detecta cada frase musical, separa automáticamente los versos según las pausas respiratorias y registra el instante exacto (`<mm:ss.xx>`) en que se canta cada palabra individual, ignorando silencios y secciones instrumentales.
+**Unheard** parte de una premisa simple —***All songs deserve lyrics.***—: es un estudio web ligero, gratuito y 100 % privado en el navegador que **escucha directamente el audio real de una pista** (desde un enlace de YouTube / YouTube Music o desde un archivo de audio local) usando la comprensión multimodal de **Google Gemini 3.5+** para transcribir y sincronizar cada verso y cada sílaba en formato `.lrc`.
 
 ---
 
-## Novedades en `v1.1.0`
+## Novedades en `v2.0`
 
-- **Segmentación multi-verso reforzada**: Nuevo prompt con ejemplos multi-línea estrictos (3 a 8 palabras por verso) respaldado por un **auto-segmentador acústico** en el parser que divide automáticamente frases largas según pausas respiratorias reales, puntuación y métrica vocal, evitando que una canción pueda colapsar en un solo verso.
-- **6 temas de estudio + Ajustador de Tono de Acento (360°)**: Paletas *Phosphor*, *Oxide*, *Midnight*, *Forest*, *Pure OLED* y *Paper* (modo claro), acompañadas de un deslizador de espectro completo (`0°–360°`) y muestras rápidas con cálculo automático de contraste WCAG.
-- **Identidad editorial Spanglish**: Interfaz limpia y natural con titulares editoriales (*Track Source*, *Live Monitor*, *Lyric Studio*, *Time Offset*) e indicaciones claras en español.
-- **Archivo histórico en el repositorio**: La versión inicial `v1.0` se conserva íntegra dentro del repositorio en [`versions/v1.0/`](versions/v1.0/index.html) y en los Releases oficiales.
+- **Nueva identidad artesanal (100 % hecha sin IA)**:
+  - Nuevo isotipo **Star-Guitar** diseñado a mano por **cho-se**, fusionando una guitarra con la estrella que simboliza la transcripción acústica mediante Gemini / IA, acompañado del nuevo lema *"All songs deserve lyrics."*
+  - **Favicon e iconografía SVG adaptativos**: cambian automáticamente entre blanco y negro según el tema claro u oscuro del navegador y de GitHub (`prefers-color-scheme`) para nunca perder contraste.
+- **Rediseño Neo-Brutalista Monocromático + Terminal Editorial**:
+  - Interfaz de alto contraste con bordes rectos (`0px`), sombras sólidas desplazadas y controles tipo estudio/terminal.
+  - **Sistema tipográfico local curado**:
+    - `Another Typewriter` para titulares editoriales y cabecera.
+    - `JetBrains Mono` (Variable + Italic) para subtítulos, etiquetas, acentos, medidores y marcas de tiempo.
+    - `Plus Jakarta Sans` (Variable + Italic) para controles de interfaz y edición cómoda de letras.
+- **Dynamic Ambient Blur (estilo *Better Lyrics*)**:
+  - Fondo reactivo fijo detrás del estudio que extrae la miniatura mediana (`mqdefault.jpg`) del video de YouTube activo en dos capas `120vmax` girando en sentidos opuestos (`45s` y `60s`) con mezcla `screen`, viñeta radial oscura de contraste, *crossfade* suave de `1s` entre canciones y retorno limpio a negro neutro si no hay video o el ID falla.
+- **Motor acústico Word-Sync v2.0**:
+  - **Cadencia vocal real no uniforme**: prompt e inferencia con razonamiento activo para medir el ataque acústico real de cada palabra a lo largo de todo el verso en lugar de espaciar palabras uniformemente al inicio.
+  - **Estiramiento silábico intra-palabra (melismas)**: soporte nativo en prompt, parser, monitor karaoke, inspector visual y exportador para vocales alargadas dentro de una misma palabra sin espacios intermedios (por ejemplo, `<00:20.00>am<00:20.05>o<00:21.00>r` renderiza la palabra única **`amor`** alterando únicamente la duración de la `o`).
+  - **Cierre obligatorio de verso (`<mm:ss.xx>`)**: cada línea cierra explícitamente cuando termina de sonar su última palabra (ej. `... <01:13.11> importarme <01:13.90>`), evitando que la última palabra quede encendida durante solos o puentes instrumentales largos.
+- **Actualización a Gemini 3.5 y variantes**:
+  - Soporte nativo para `gemini-3.5-flash-lite`, `gemini-3.6-flash` (sucesor activo de `3.5 Flash`), `gemini-3.5-flash`, `gemini-3.8-flash` y la familia `gemini-4` sobre la nueva **Interactions API** (con respaldo automático y eliminación de parámetros de muestreo obsoletos).
+- **Corrección de autocompletado de metadatos**: limpiar o reemplazar un enlace de YouTube ahora restablece y actualiza inmediatamente `Track Title` y `Artist` con los datos del nuevo enlace.
+- **Archivo histórico completo**: tanto [`v1.0`](versions/v1.0/index.html) como [`v1.1.0`](versions/v1.1.0/index.html) permanecen disponibles dentro del repositorio y en GitHub Pages.
 
 ---
 
 ## Características principales
 
-- **Motor acústico Word-Sync universal**: Una sola transcripción genera marcas reales palabra por palabra (`[mm:ss.xx] <mm:ss.xx> palabra...`), permitiendo exportar al instante como **Standard LRC** (verso por verso), **Word-Sync** (karaoke palabra por palabra real) o **Plain Text** (`.txt`).
+- **Exportación instantánea en 3 formatos**: **Word-Sync** (Enhanced LRC palabra por palabra y sílaba por sílaba con cierre de verso), **Standard LRC** (verso por verso) y **Plain Text** (`.txt`).
 - **YouTube + Local Audio**:
-  - **YouTube / YouTube Music**: Escucha el flujo directo sin descargar el video y autocompleta título y artista.
-  - **Local Audio** (`.mp3`, `.flac`, `.m4a`, `.wav`, `.ogg`, `.opus`): Sincroniza y transcribe pistas guardadas en tu dispositivo que ni siquiera existen en YouTube.
-- **Live Monitor bidireccional**: Reproductor sincronizado en vivo (*YouTube IFrame API* y *HTML5 Audio*) con resaltado palabra por palabra y salto instantáneo al hacer clic en cualquier verso.
-- **Lyric Studio cómodo para corregir**:
-  - Salto de línea automático, navegación fluida con teclado (`↑`/`↓`, `Enter` para dividir versos, `Backspace` para borrar vacíos), botón de cronómetro para estampar el segundo actual, micro-ajustes `±0.15s` e historial **Undo** (`Ctrl+Z`).
-  - **Preservación inteligente de tiempos**: Corregir errores ortográficos conserva intactos los tiempos `<mm:ss.xx>` originales de cada palabra, con inspector desplegable en modo *Word-Sync*.
-- **Time Offset (`-5s` a `+5s`) & Tags opcionales**: Deslizador global continuo no destructivo (`0.05s`) e interruptor `Tags [ti/ar]` para incluir u ocultar encabezados según tu reproductor.
-- **100 % privado en tu navegador**: Sin servidores propios ni bases de datos externas. Tu API Key gratuita de [Google AI Studio](https://aistudio.google.com/app/apikey) vive únicamente en `localStorage`, con modelo *Fallback* opcional ante límites `HTTP 429`.
+  - **YouTube / YouTube Music**: escucha el flujo directo, activa el *Ambient Blur* y autocompleta título y artista.
+  - **Local Audio** (`.mp3`, `.flac`, `.m4a`, `.wav`, `.ogg`, `.opus`): transcribe y sincroniza pistas locales que ni siquiera están subidas a internet.
+- **Live Monitor & Lyric Studio**:
+  - Reproductor sincronizado con resaltado en tiempo real (incluyendo sílabas intra-palabra e indicador de puentes instrumentales).
+  - Edición fluida por versos, inspector desplegable de sílabas y marca `END` de cierre de verso, *Time Offset* global no destructivo (`-5s` a `+5s`), interruptor `Tags [ti/ar]` e historial **Undo** (`Ctrl+Z`).
+- **100 % Client-Side**: tu API Key gratuita de [Google AI Studio](https://aistudio.google.com/app/apikey) se guarda exclusivamente en el `localStorage` de tu navegador, con modelo *Fallback* opcional ante límites `HTTP 429`.
 
 ---
 
-## Cómo usarla
-
-1. Abre **[cho-se.github.io/unheard](https://cho-se.github.io/unheard/)**.
-2. Entra en **Studio Settings** (icono de paleta arriba a la derecha), elige tu tema/tono de acento y pega tu API Key gratuita de [Google AI Studio](https://aistudio.google.com/app/apikey).
-3. En **Track Source**, pega un link de YouTube o sube un archivo en **Local Audio**, y pulsa **Transcribe Track**.
-4. Verifica el resultado en **Live Monitor**, afina cualquier verso en **Lyric Studio**, selecciona **Standard LRC**, **Word-Sync** o **Plain Text** y pulsa **Download `.lrc`**.
-
----
-
-## Estructura del repositorio
+## Estructura del proyecto
 
 ```text
 .
-├── index.html                  # Aplicación principal Unheard v1.1.0 (GitHub Pages)
-├── README.md                   # Documentación y créditos del proyecto
+├── index.html                  # Estudio principal Unheard v2.0 (GitHub Pages)
+├── Iniciar Unheard.sh          # Lanzador HTTP local (evita Error 153 de YouTube)
+├── README.md                   # Documentación oficial del proyecto
 ├── assets/
-│   ├── unheard-icon.svg        # Icono principal rediseñado (SVG)
-│   ├── unheard-icon.png        # Icono principal (1024×1024 PNG)
-│   ├── unheard-icon-mono.svg   # Edición monocromática (SVG)
-│   └── unheard-icon-mono.png   # Edición monocromática (1024×1024 PNG)
+│   ├── brand/                  # Logos artesanales v3.1 (No AI) y favicon adaptativo
+│   │   ├── favicon.svg
+│   │   ├── icon-white.svg
+│   │   ├── icon-black.svg
+│   │   ├── unheard-icon.svg
+│   │   ├── unheard-icon-transparent.png
+│   │   ├── unheard-icon-mono.png
+│   │   └── unheard-lockup-dark.png
+│   └── fonts/                  # Tipografías locales (Another Typewriter, JetBrains Mono, Plus Jakarta Sans)
 └── versions/
-    └── v1.0/
-        └── index.html          # Versión 1.0 preservada en el repositorio
+    ├── v1.0/
+    │   └── index.html          # Versión 1.0 preservada
+    └── v1.1.0/
+        └── index.html          # Versión 1.1.0 preservada
 ```
 
 ---
 
 ## Créditos
 
-- **Desarrollo, arquitectura y diseño de interfaz/iconografía**: Creado por **Antigravity** (asistente agéntico de ingeniería y diseño de Google DeepMind).
-- **Idea original, dirección creativa y curaduría del proyecto**: [**cho-se**](https://github.com/cho-se).
+- **Identidad visual v3.1 (logo Star-Guitar y lema sin IA), idea original, curaduría tipográfica y dirección creativa**: [**cho-se**](https://github.com/cho-se).
+- **Ingeniería de software, diseño de interfaz Neo-Brutalista y motor acústico**: Creado con **Antigravity** (Google DeepMind).
