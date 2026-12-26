@@ -9,7 +9,9 @@
   <p><strong><em>All songs deserve lyrics.</em></strong></p>
 
   <p>
-    <a href="https://cho-se.github.io/unheard/"><strong>Abrir Web App (v2.0) ↗</strong></a>
+    <a href="https://cho-se.github.io/unheard/"><strong>Abrir Web App (v2.1.0) ↗</strong></a>
+    &nbsp;·&nbsp;
+    <a href="https://cho-se.github.io/unheard/versions/v2.0/">Archivo v2.0</a>
     &nbsp;·&nbsp;
     <a href="https://cho-se.github.io/unheard/versions/v1.1.0/">Archivo v1.1.0</a>
     &nbsp;·&nbsp;
@@ -31,6 +33,16 @@ Los catálogos convencionales de letras cubren la música comercial, pero dejan 
 
 ---
 
+## Novedades en `v2.1.0`
+
+- **Botón `Re-Sync AI` (re-sincronización de tiempos sobre letras editadas)**:
+  - Permite que la IA vuelva a escuchar el audio y **reparta nuevamente los tiempos palabra por palabra, sílabas extendidas y cierres de verso** cuando el usuario haya corregido o editado la letra manualmente, **sin escribir nuevas letras ni alterar una sola palabra o salto de verso del usuario** (con respaldo completo de **Undo** / `Ctrl+Z`).
+- **Eliminación completa del fondo *Ambient Blur***:
+  - Se retiró por completo el sistema *Ambient Blur* para mantener una estética **100 % Neo-Brutalista monocromática pura** y de máximo contraste en todo momento.
+- **Archivo histórico ampliado**: Se conserva [`v2.0`](versions/v2.0/index.html) junto con [`v1.1.0`](versions/v1.1.0/index.html) y [`v1.0`](versions/v1.0/index.html) dentro del repositorio y en GitHub Pages.
+
+---
+
 ## Novedades en `v2.0`
 
 - **Nueva identidad artesanal (100 % hecha sin IA)**:
@@ -42,7 +54,7 @@ Los catálogos convencionales de letras cubren la música comercial, pero dejan 
     - `Another Typewriter` para titulares editoriales y cabecera.
     - `JetBrains Mono` (Variable + Italic) para subtítulos, etiquetas, acentos, medidores y marcas de tiempo.
     - `Plus Jakarta Sans` (Variable + Italic) para controles de interfaz y edición cómoda de letras.
-- **Dynamic Ambient Blur (estilo *Better Lyrics*)**:
+- **Dynamic Ambient Blur (estilo *Better Lyrics*)** *(eliminado en `v2.1.0`, conservado en [`versions/v2.0/`](versions/v2.0/index.html))*:
   - Fondo reactivo fijo detrás del estudio que extrae la miniatura mediana (`mqdefault.jpg`) del video de YouTube activo en dos capas `120vmax` girando en sentidos opuestos (`45s` y `60s`) con mezcla `screen`, viñeta radial oscura de contraste, *crossfade* suave de `1s` entre canciones y retorno limpio a negro neutro si no hay video o el ID falla.
 - **Motor acústico Word-Sync v2.0**:
   - **Cadencia vocal real no uniforme**: prompt e inferencia con razonamiento activo para medir el ataque acústico real de cada palabra a lo largo de todo el verso en lugar de espaciar palabras uniformemente al inicio.
@@ -58,8 +70,9 @@ Los catálogos convencionales de letras cubren la música comercial, pero dejan 
 ## Características principales
 
 - **Exportación instantánea en 3 formatos**: **Word-Sync** (Enhanced LRC palabra por palabra y sílaba por sílaba con cierre de verso), **Standard LRC** (verso por verso) y **Plain Text** (`.txt`).
+- **Re-Sync AI no destructivo**: edita libremente cualquier palabra o verso y pulsa **Re-Sync AI** para que Gemini vuelva a repartir los tiempos acústicos sobre tu texto exacto sin reescribirlo.
 - **YouTube + Local Audio**:
-  - **YouTube / YouTube Music**: escucha el flujo directo, activa el *Ambient Blur* y autocompleta título y artista.
+  - **YouTube / YouTube Music**: escucha el flujo directo y autocompleta título y artista.
   - **Local Audio** (`.mp3`, `.flac`, `.m4a`, `.wav`, `.ogg`, `.opus`): transcribe y sincroniza pistas locales que ni siquiera están subidas a internet.
 - **Live Monitor & Lyric Studio**:
   - Reproductor sincronizado con resaltado en tiempo real (incluyendo sílabas intra-palabra e indicador de puentes instrumentales).
@@ -72,7 +85,7 @@ Los catálogos convencionales de letras cubren la música comercial, pero dejan 
 
 ```text
 .
-├── index.html                  # Estudio principal Unheard v2.0 (GitHub Pages)
+├── index.html                  # Estudio principal Unheard v2.1.0 (GitHub Pages)
 ├── Iniciar Unheard.sh          # Lanzador HTTP local (evita Error 153 de YouTube)
 ├── README.md                   # Documentación oficial del proyecto
 ├── assets/
@@ -88,8 +101,10 @@ Los catálogos convencionales de letras cubren la música comercial, pero dejan 
 └── versions/
     ├── v1.0/
     │   └── index.html          # Versión 1.0 preservada
-    └── v1.1.0/
-        └── index.html          # Versión 1.1.0 preservada
+    ├── v1.1.0/
+    │   └── index.html          # Versión 1.1.0 preservada
+    └── v2.0/
+        └── index.html          # Versión 2.0 preservada
 ```
 
 ---

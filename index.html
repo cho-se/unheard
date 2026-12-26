@@ -26,7 +26,7 @@
 
   <style>
     /* =========================================================================
-       1. LOCAL CURATED TYPOGRAPHY (v2.0)
+       1. LOCAL CURATED TYPOGRAPHY (v2.1.0)
        - Another Typewriter : Titles & Editorial Headlines
        - JetBrains Mono     : Subtitles, Tags, Accents, Badges & Timestamps
        - Plus Jakarta Sans  : Core Interface & Lyric Editing
@@ -76,10 +76,10 @@
        ========================================================================= */
     :root {
       --bg-void: #050505;
-      --bg-panel: rgba(5, 5, 5, 0.92);
+      --bg-panel: #060606;
       --bg-panel-solid: #060606;
-      --bg-recessed: rgba(0, 0, 0, 0.72);
-      --bg-elevated: rgba(18, 18, 18, 0.9);
+      --bg-recessed: #000000;
+      --bg-elevated: #121212;
 
       --ink-primary: #ffffff;
       --ink-secondary: #c8c8c8;
@@ -95,15 +95,8 @@
       --shadow-cta: 3px 3px 0px #000000, 4.5px 4.5px 0px #ffffff;
 
       --danger-ink: #ff6b6b;
-      --danger-bg: rgba(40, 8, 8, 0.92);
+      --danger-bg: rgba(40, 8, 8, 0.95);
       --danger-line: #ff6b6b;
-    }
-
-    /* Subtle translucency when YouTube Ambient Blur is illuminated */
-    body.has-ambient-active {
-      --bg-panel: rgba(6, 6, 8, 0.74);
-      --bg-recessed: rgba(3, 3, 5, 0.62);
-      --bg-elevated: rgba(16, 16, 20, 0.78);
     }
 
     *, *::before, *::after {
@@ -119,7 +112,7 @@
     body {
       min-height: 100dvh;
       margin: 0;
-      background-color: transparent;
+      background-color: var(--bg-void);
       color: var(--ink-primary);
       font-family: 'Plus Jakarta Sans', 'Noto Sans', 'Noto Sans CJK JP', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
       overflow-x: hidden;
@@ -143,91 +136,12 @@
     }
 
     /* =========================================================================
-       3. DYNAMIC AMBIENT BLUR ENGINE (Better Lyrics Style)
-       ========================================================================= */
-    .ambient-stage {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      overflow: hidden;
-      background-color: var(--bg-void);
-    }
-
-    .ambient-slot {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity 1s ease;
-    }
-
-    .ambient-slot.is-visible {
-      opacity: 1;
-    }
-
-    .ambient-layer {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 120vmax;
-      height: 120vmax;
-      max-width: none;
-      object-fit: cover;
-      filter: blur(90px) saturate(1.8) brightness(0.65);
-      will-change: transform;
-      user-select: none;
-    }
-
-    .ambient-layer-cw {
-      transform: translate(-50%, -50%) rotate(0deg);
-      animation: ambientRotateCW 45s linear infinite;
-    }
-
-    .ambient-layer-ccw {
-      opacity: 0.5;
-      mix-blend-mode: screen;
-      transform: translate(-50%, -50%) rotate(360deg);
-      animation: ambientRotateCCW 60s linear infinite;
-    }
-
-    .ambient-overlay {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(
-          circle at 50% 38%,
-          rgba(5, 5, 5, 0.36) 0%,
-          rgba(5, 5, 5, 0.68) 58%,
-          rgba(5, 5, 5, 0.91) 100%
-        );
-    }
-
-    @keyframes ambientRotateCW {
-      from { transform: translate(-50%, -50%) rotate(0deg); }
-      to   { transform: translate(-50%, -50%) rotate(360deg); }
-    }
-
-    @keyframes ambientRotateCCW {
-      from { transform: translate(-50%, -50%) rotate(360deg); }
-      to   { transform: translate(-50%, -50%) rotate(0deg); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .ambient-layer-cw,
-      .ambient-layer-ccw {
-        animation: none;
-      }
-    }
-
-    /* =========================================================================
-       4. NEO-BRUTALIST SURFACES, INPUTS, BUTTONS & SLIDERS
+       3. NEO-BRUTALIST SURFACES, INPUTS, BUTTONS & SLIDERS
        ========================================================================= */
     .brutal-panel {
       background-color: var(--bg-panel);
       border: 1.5px solid var(--line-strong);
       box-shadow: var(--shadow-brutal-lg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
     }
 
     .brutal-input {
@@ -361,15 +275,9 @@
       cursor: pointer;
     }
 
-    /* Custom Select Arrow */
+    /* Clean Select Styling (uses crisp single native dark-scheme chevron) */
     select.brutal-select {
-      -webkit-appearance: none !important;
-      -moz-appearance: none !important;
-      appearance: none !important;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4z' fill='%23ffffff'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 10px center;
-      padding-right: 30px;
+      color-scheme: dark;
     }
 
     select.brutal-select option {
@@ -504,21 +412,6 @@
 
 <body class="antialiased">
 
-  <!-- =========================================================================
-       DYNAMIC YOUTUBE AMBIENT BLUR STAGE (Double-buffered 1s Crossfade)
-       ========================================================================= -->
-  <div id="ambientStage" class="ambient-stage" aria-hidden="true">
-    <div id="ambientSlotA" class="ambient-slot">
-      <img id="ambientImgA1" class="ambient-layer ambient-layer-cw" alt="" />
-      <img id="ambientImgA2" class="ambient-layer ambient-layer-ccw" alt="" />
-    </div>
-    <div id="ambientSlotB" class="ambient-slot">
-      <img id="ambientImgB1" class="ambient-layer ambient-layer-cw" alt="" />
-      <img id="ambientImgB2" class="ambient-layer ambient-layer-ccw" alt="" />
-    </div>
-    <div class="ambient-overlay"></div>
-  </div>
-
   <div class="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-36 lg:pb-10">
 
     <!-- =======================================================================
@@ -561,8 +454,8 @@
         </button>
 
         <!-- Brutalist Version Badge -->
-        <span class="font-mono-accent text-xs font-medium px-2.5 py-1 border border-white/60 bg-black/70 text-neutral-200 select-none">
-          v2.0
+        <span class="font-mono-accent text-xs font-medium px-2.5 py-1 border border-white/60 bg-black text-neutral-200 select-none">
+          v2.1.0
         </span>
       </div>
 
@@ -1037,9 +930,9 @@
             ></textarea>
           </div>
 
-          <!-- Bottom Bar: Editing Actions & Brutalist Export -->
+          <!-- Bottom Bar: Editing Actions, AI Re-Sync & Brutalist Export -->
           <div class="px-4 sm:px-5 py-3.5 border-t border-white/25 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <button
                 id="addLineBtn"
                 type="button"
@@ -1047,6 +940,17 @@
               >
                 <span class="material-symbols-sharp text-[15px]">add</span>
                 Add Verse
+              </button>
+
+              <button
+                id="resyncLyricsBtn"
+                type="button"
+                disabled
+                title="Volver a repartir los tiempos con IA sobre tu letra editada (sin cambiar ni inventar palabras)"
+                class="brutal-btn px-3 py-2 font-mono-accent text-xs font-semibold flex items-center gap-1.5 cursor-pointer border-white disabled:opacity-35 disabled:cursor-not-allowed"
+              >
+                <span id="resyncLyricsIcon" class="material-symbols-sharp text-[15px]">sync</span>
+                <span id="resyncLyricsLabel">Re-Sync AI</span>
               </button>
 
               <button
@@ -1060,7 +964,7 @@
                 <span class="hidden sm:inline">Undo</span>
               </button>
 
-              <span id="lineCountBadge" class="font-mono-accent text-xs pl-1.5 text-neutral-400">
+              <span id="lineCountBadge" class="font-mono-accent text-xs pl-1 text-neutral-400">
                 0 verses
               </span>
             </div>
@@ -1104,7 +1008,7 @@
     <!-- Editorial Terminal Footer -->
     <footer class="mt-9 pt-4 border-t border-white/25 flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-400">
       <span class="font-mono-accent">
-        <strong class="text-white">unheard</strong> v2.0 — All songs deserve lyrics.
+        <strong class="text-white">unheard</strong> v2.1.0 — All songs deserve lyrics.
       </span>
       <span class="font-mono-accent">
         Crafted with <strong class="text-white">Antigravity</strong>
@@ -1148,7 +1052,7 @@
   </nav>
 
   <!-- =========================================================================
-       STUDIO SETTINGS MODAL (Gemini 3.5+ API & Ambient Blur Control)
+       STUDIO SETTINGS MODAL (Gemini 3.5+ API)
        ========================================================================= -->
   <div
     id="settingsModal"
@@ -1162,7 +1066,7 @@
         <div>
           <h2 id="settingsModalTitle" class="font-title text-xl text-white">Studio Settings</h2>
           <p class="font-mono-accent text-[11px] text-neutral-400 mt-0.5">
-            Gemini 3.5+ Multimodal Engine &amp; Ambient Stage
+            Gemini 3.5+ Multimodal Transcription &amp; Alignment Engine
           </p>
         </div>
         <button
@@ -1172,25 +1076,6 @@
           class="brutal-btn w-8 h-8 flex items-center justify-center cursor-pointer"
         >
           <span class="material-symbols-sharp text-[18px]">close</span>
-        </button>
-      </div>
-
-      <!-- Ambient Blur Toggle -->
-      <div class="p-3.5 border border-white/30 bg-black/70 flex items-center justify-between gap-3">
-        <div>
-          <p class="font-mono-accent text-xs font-semibold text-white">Dynamic Ambient Blur</p>
-          <p class="text-[11px] text-neutral-400 mt-0.5">
-            Reacciona suavemente a la miniatura del video actual
-          </p>
-        </div>
-        <button
-          id="ambientToggleBtn"
-          type="button"
-          role="switch"
-          aria-checked="true"
-          class="brutal-btn px-3 py-1.5 font-mono-accent text-xs font-semibold cursor-pointer"
-        >
-          ON
         </button>
       </div>
 
@@ -1297,7 +1182,7 @@
   </div>
 
   <!-- =========================================================================
-       UNHEARD v2.0 APPLICATION ENGINE
+       UNHEARD v2.1.0 APPLICATION ENGINE
        ========================================================================= -->
   <script>
     (() => {
@@ -1338,17 +1223,11 @@
 
       let savedIncludeHeaders = false;
       let savedProfile = 'wordsync';
-      let savedAmbientEnabled = true;
       let savedPrimary = { model: 'gemini-3.5-flash-lite', key: '' };
       let savedSecondary = { model: 'none', key: '' };
 
       try {
         savedIncludeHeaders = localStorage.getItem('unheard_include_headers') === 'true';
-
-        const rawAmbient = localStorage.getItem('unheard_ambient_blur');
-        if (rawAmbient !== null) {
-          savedAmbientEnabled = rawAmbient !== 'false';
-        }
 
         const rawProfile = localStorage.getItem('unheard_profile') || 'wordsync';
         if (PROFILES[rawProfile]) {
@@ -1384,7 +1263,7 @@
         profile: savedProfile,
         includeMetadataHeaders: savedIncludeHeaders,
         viewMode: 'visual',
-        ambientEnabled: savedAmbientEnabled,
+        isAiBusy: false,
 
         videoId: null,
         metaSourceVideoId: null,
@@ -1417,14 +1296,6 @@
       // 2. DOM REFERENCES
       // -----------------------------------------------------------------------
       const els = {
-        ambientSlotA: document.getElementById('ambientSlotA'),
-        ambientSlotB: document.getElementById('ambientSlotB'),
-        ambientImgA1: document.getElementById('ambientImgA1'),
-        ambientImgA2: document.getElementById('ambientImgA2'),
-        ambientImgB1: document.getElementById('ambientImgB1'),
-        ambientImgB2: document.getElementById('ambientImgB2'),
-        ambientToggleBtn: document.getElementById('ambientToggleBtn'),
-
         brandLogoBtn: document.getElementById('brandLogoBtn'),
         headerStarMark: document.getElementById('headerStarMark'),
         ytUrlInput: document.getElementById('ytUrlInput'),
@@ -1480,6 +1351,9 @@
         rawLyricsTextarea: document.getElementById('rawLyricsTextarea'),
 
         addLineBtn: document.getElementById('addLineBtn'),
+        resyncLyricsBtn: document.getElementById('resyncLyricsBtn'),
+        resyncLyricsIcon: document.getElementById('resyncLyricsIcon'),
+        resyncLyricsLabel: document.getElementById('resyncLyricsLabel'),
         undoBtn: document.getElementById('undoBtn'),
         clearLyricsBtn: document.getElementById('clearLyricsBtn'),
         copyLyricsBtn: document.getElementById('copyLyricsBtn'),
@@ -1515,92 +1389,7 @@
       };
 
       // -----------------------------------------------------------------------
-      // 3. DYNAMIC AMBIENT BLUR CONTROLLER (Double-buffered ~1s Crossfade)
-      // -----------------------------------------------------------------------
-      let activeAmbientSlot = 'none'; // 'A' | 'B' | 'none'
-      let currentAmbientVideoId = null;
-      let ambientLoadToken = 0;
-
-      function clearAmbientBackground() {
-        ambientLoadToken++;
-        currentAmbientVideoId = null;
-        activeAmbientSlot = 'none';
-        els.ambientSlotA.classList.remove('is-visible');
-        els.ambientSlotB.classList.remove('is-visible');
-        document.body.classList.remove('has-ambient-active');
-      }
-
-      // Wire native onerror fallback on all layer <img> elements as safety net
-      [els.ambientImgA1, els.ambientImgA2, els.ambientImgB1, els.ambientImgB2].forEach((imgEl) => {
-        imgEl.addEventListener('error', () => {
-          clearAmbientBackground();
-        });
-      });
-
-      function updateAmbientBackground(videoId) {
-        if (!state.ambientEnabled || !videoId) {
-          clearAmbientBackground();
-          return;
-        }
-        if (videoId === currentAmbientVideoId && activeAmbientSlot !== 'none') {
-          return;
-        }
-
-        const token = ++ambientLoadToken;
-        const thumbUrl = `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/mqdefault.jpg`;
-
-        const probe = new Image();
-        probe.decoding = 'async';
-
-        probe.onload = () => {
-          if (token !== ambientLoadToken) return;
-          // YouTube returns a 120x90 placeholder on nonexistent video IDs even when HTTP 200/404 varies
-          if (probe.naturalWidth <= 120 && probe.naturalHeight <= 90) {
-            clearAmbientBackground();
-            return;
-          }
-
-          currentAmbientVideoId = videoId;
-          const nextSlot = activeAmbientSlot === 'A' ? 'B' : 'A';
-          if (nextSlot === 'A') {
-            els.ambientImgA1.src = thumbUrl;
-            els.ambientImgA2.src = thumbUrl;
-            els.ambientSlotA.classList.add('is-visible');
-            els.ambientSlotB.classList.remove('is-visible');
-          } else {
-            els.ambientImgB1.src = thumbUrl;
-            els.ambientImgB2.src = thumbUrl;
-            els.ambientSlotB.classList.add('is-visible');
-            els.ambientSlotA.classList.remove('is-visible');
-          }
-          activeAmbientSlot = nextSlot;
-          document.body.classList.add('has-ambient-active');
-        };
-
-        probe.onerror = () => {
-          if (token !== ambientLoadToken) return;
-          clearAmbientBackground();
-        };
-
-        probe.src = thumbUrl;
-      }
-
-      function renderAmbientToggleUI() {
-        els.ambientToggleBtn.setAttribute('aria-checked', String(state.ambientEnabled));
-        els.ambientToggleBtn.textContent = state.ambientEnabled ? 'ON' : 'OFF';
-        if (state.ambientEnabled) {
-          els.ambientToggleBtn.style.backgroundColor = '#ffffff';
-          els.ambientToggleBtn.style.color = '#000000';
-          els.ambientToggleBtn.style.borderColor = '#ffffff';
-        } else {
-          els.ambientToggleBtn.style.backgroundColor = 'transparent';
-          els.ambientToggleBtn.style.color = '#a3a3a3';
-          els.ambientToggleBtn.style.borderColor = 'rgba(255,255,255,0.35)';
-        }
-      }
-
-      // -----------------------------------------------------------------------
-      // 4. TIME, UNDO & TOAST UTILITIES
+      // 3. TIME, UNDO & TOAST UTILITIES
       // -----------------------------------------------------------------------
       let uidCounter = 0;
       function makeId() {
@@ -1906,7 +1695,6 @@
         if (newVideoId === prevVideoId) return;
 
         state.videoId = newVideoId;
-        updateAmbientBackground(newVideoId);
 
         if (newVideoId) {
           autoFetchYouTubeMetadata(newVideoId, {
@@ -2976,6 +2764,7 @@
             reconcileVerseWordsOnEdit(line, textArea.value, state.lyrics[idx + 1]?.baseTime);
             els.rawLyricsTextarea.value = buildExportText();
             updateKaraokeMonitor();
+            updateResyncBtnState();
           });
 
           textArea.addEventListener('keydown', (e) => {
@@ -3259,11 +3048,19 @@
         refreshAllLyricViews();
       }
 
+      function updateResyncBtnState() {
+        if (!els.resyncLyricsBtn) return;
+        const hasVisualLyrics = state.lyrics.some((l) => String(l.text || '').trim().length > 0);
+        const hasRawText = Boolean(els.rawLyricsTextarea && els.rawLyricsTextarea.value.trim().length > 0);
+        els.resyncLyricsBtn.disabled = state.isAiBusy || (!hasVisualLyrics && !hasRawText);
+      }
+
       function refreshAllLyricViews(focusOpts) {
         renderVisualLyrics(focusOpts);
         els.rawLyricsTextarea.value = buildExportText();
         renderTransportReadout();
         updateKaraokeMonitor();
+        updateResyncBtnState();
       }
 
       function setViewMode(mode) {
@@ -3491,6 +3288,8 @@
           applyYouTubeVideoSelection(videoId);
         }
 
+        state.isAiBusy = true;
+        updateResyncBtnState();
         els.generateBtn.disabled = true;
         els.generateIcon.classList.add('hidden');
         els.generateLoader.classList.remove('hidden');
@@ -3626,6 +3425,7 @@
           showApiError(statusLabel, hint, err.combinedRaw || err.raw || err.message);
           showToast('No se pudo transcribir la pista', 'warning');
         } finally {
+          state.isAiBusy = false;
           els.generateBtn.disabled = false;
           els.generateIcon.classList.remove('hidden');
           els.generateLoader.classList.add('hidden');
@@ -3637,6 +3437,384 @@
           els.loadingPanel.classList.add('hidden');
           els.loadingPanel.classList.remove('flex');
           setViewMode(state.viewMode);
+          updateResyncBtnState();
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // 8B. STRICT AI TIME RE-DISTRIBUTION ON USER-EDITED LYRICS (NO NEW WORDS!)
+      // -----------------------------------------------------------------------
+      function extractLockedUserVerses() {
+        if (state.viewMode === 'raw') {
+          const rawVal = String(els.rawLyricsTextarea.value || '').trim();
+          if (!rawVal) return [];
+          const out = [];
+          const lineTagRegex = /\[(\d{1,3}:\d{1,2}(?:[.,:]\d{1,3})?)\]/g;
+          for (const rawLine of rawVal.split(/\r?\n/)) {
+            const trimmed = rawLine.trim();
+            if (!trimmed) continue;
+            if (/^\[(ti|ar|al|by|offset):.*\]$/i.test(trimmed)) continue;
+            const body = trimmed.replace(lineTagRegex, '').trim();
+            if (/<\d{1,3}:\d{1,2}/.test(body)) {
+              const extracted = extractWordsFromTaggedBody(body, 0);
+              const joined = extracted.words.map((w) => w.text).join(' ').replace(/\s+/g, ' ').trim();
+              if (joined) out.push(joined);
+            } else {
+              const plain = body.replace(/<\d{1,3}:\d{1,2}(?:[.,:]\d{1,3})?>/g, '').replace(/\s+/g, ' ').trim();
+              if (plain) out.push(plain);
+            }
+          }
+          return out;
+        }
+        return state.lyrics
+          .map((l) => String(l.text || '').replace(/\s+/g, ' ').trim())
+          .filter(Boolean);
+      }
+
+      function normalizeCompareToken(str) {
+        return String(str || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9]/gi, '');
+      }
+
+      function computeLineSimilarity(userText, aiText) {
+        const uToks = String(userText || '').split(/\s+/).map(normalizeCompareToken).filter(Boolean);
+        const aToks = String(aiText || '').split(/\s+/).map(normalizeCompareToken).filter(Boolean);
+        if (!uToks.length || !aToks.length) return 0;
+        const aSet = new Set(aToks);
+        let hits = 0;
+        for (const t of uToks) {
+          if (aSet.has(t)) hits++;
+        }
+        return hits / Math.max(uToks.length, aToks.length);
+      }
+
+      function parseAiAlignmentLinesNoSplit(rawText) {
+        let cleaned = String(rawText || '')
+          .replace(/```[a-zA-Z]*\n?/g, '')
+          .replace(/```/g, '')
+          .trim();
+        if (!cleaned) return [];
+
+        cleaned = cleaned.replace(/([^\r\n\[\]])\s*(\[\d{1,3}:\d{1,2}(?:[.,:]\d{1,3})?\])/g, '$1\n$2');
+        const lineTagRegex = /\[(\d{1,3}:\d{1,2}(?:[.,:]\d{1,3})?)\]/g;
+        const out = [];
+
+        for (const rawLine of cleaned.split(/\r?\n/)) {
+          const trimmed = rawLine.trim().replace(/^(?:L?\d+[.):\-]\s*)/i, '');
+          if (!trimmed || /^\[(ti|ar|al|by|offset):.*\]$/i.test(trimmed)) continue;
+
+          const lineTimestamps = [];
+          let m;
+          lineTagRegex.lastIndex = 0;
+          while ((m = lineTagRegex.exec(trimmed)) !== null) {
+            const t = parseTime(m[1]);
+            if (t !== null) lineTimestamps.push(t);
+          }
+
+          const body = trimmed.replace(lineTagRegex, '').trim();
+          let words = [];
+          let endTime = null;
+          if (/<\d{1,3}:\d{1,2}/.test(body)) {
+            const res = extractWordsFromTaggedBody(body, 0);
+            words = res.words;
+            endTime = res.trailingEndTime;
+          }
+
+          if (!lineTimestamps.length && words.length) {
+            lineTimestamps.push(words[0].baseTime);
+          }
+          if (!lineTimestamps.length) continue;
+
+          const baseTime = round2(lineTimestamps[0]);
+          const textStr = words.length
+            ? words.map((w) => w.text).join(' ').trim()
+            : body.replace(/<\d{1,3}:\d{1,2}(?:[.,:]\d{1,3})?>\s*/g, '').trim();
+
+          out.push({
+            baseTime,
+            endTime: endTime !== null ? round2(endTime) : null,
+            text: textStr,
+            words: words.length ? words : null
+          });
+        }
+        return out;
+      }
+
+      function alignLockedVersesToAiLines(lockedVerses, aiLines) {
+        const n = lockedVerses.length;
+        const m = aiLines.length;
+        if (!m) return new Array(n).fill(null);
+        if (n === m) return aiLines.map((line) => line);
+
+        // Monotonic DP sequence alignment when line counts differ
+        const GAP_PENALTY = -0.22;
+        const dp = Array.from({ length: n + 1 }, () => new Float64Array(m + 1));
+        const ptr = Array.from({ length: n + 1 }, () => new Uint8Array(m + 1)); // 1=diag, 2=up(skip user), 3=left(skip ai)
+
+        for (let i = 1; i <= n; i++) {
+          dp[i][0] = i * GAP_PENALTY;
+          ptr[i][0] = 2;
+        }
+        for (let j = 1; j <= m; j++) {
+          dp[0][j] = j * GAP_PENALTY;
+          ptr[0][j] = 3;
+        }
+
+        for (let i = 1; i <= n; i++) {
+          for (let j = 1; j <= m; j++) {
+            const sim = computeLineSimilarity(lockedVerses[i - 1], aiLines[j - 1].text);
+            const diag = dp[i - 1][j - 1] + sim;
+            const up = dp[i - 1][j] + GAP_PENALTY;
+            const left = dp[i][j - 1] + GAP_PENALTY;
+            if (diag >= up && diag >= left) {
+              dp[i][j] = diag;
+              ptr[i][j] = 1;
+            } else if (up >= left) {
+              dp[i][j] = up;
+              ptr[i][j] = 2;
+            } else {
+              dp[i][j] = left;
+              ptr[i][j] = 3;
+            }
+          }
+        }
+
+        const matched = new Array(n).fill(null);
+        let i = n;
+        let j = m;
+        while (i > 0 && j > 0) {
+          const move = ptr[i][j];
+          if (move === 1) {
+            matched[i - 1] = aiLines[j - 1];
+            i--;
+            j--;
+          } else if (move === 2) {
+            i--;
+          } else {
+            j--;
+          }
+        }
+        return matched;
+      }
+
+      function buildStrictlyLockedLyricsFromAi(aiRawOutput, lockedVerses) {
+        const aiLines = parseAiAlignmentLinesNoSplit(aiRawOutput);
+        if (!aiLines.length) {
+          throw new Error('Gemini no devolvió marcas de tiempo válidas para re-sincronizar.');
+        }
+
+        const paired = alignLockedVersesToAiLines(lockedVerses, aiLines);
+        const rebuilt = lockedVerses.map((exactUserText, idx) => {
+          const aiMatch = paired[idx];
+          if (aiMatch) {
+            return {
+              id: makeId(),
+              baseTime: aiMatch.baseTime,
+              endTime: aiMatch.endTime,
+              text: exactUserText,
+              words: aiMatch.words ? JSON.parse(JSON.stringify(aiMatch.words)) : null
+            };
+          }
+          // Fallback interpolation if an edited verse had no direct AI line
+          let prevTime = 0;
+          for (let p = idx - 1; p >= 0; p--) {
+            if (paired[p]) {
+              prevTime = paired[p].endTime || (paired[p].baseTime + 2.2);
+              break;
+            }
+          }
+          let nextTime = prevTime + 3.0;
+          for (let q = idx + 1; q < lockedVerses.length; q++) {
+            if (paired[q]) {
+              nextTime = paired[q].baseTime;
+              break;
+            }
+          }
+          const interpStart = round2(Math.min(prevTime + 0.35, (prevTime + nextTime) * 0.5));
+          return {
+            id: makeId(),
+            baseTime: Math.max(0, interpStart),
+            endTime: round2(Math.max(interpStart + 0.8, nextTime - 0.06)),
+            text: exactUserText,
+            words: null
+          };
+        });
+
+        // Reconcile EVERY single verse strictly onto the user's exact words (zero new/altered words!)
+        rebuilt.forEach((line, idx) => {
+          const nextBase = rebuilt[idx + 1]?.baseTime ?? null;
+          if (Array.isArray(line.words) && line.words.length) {
+            reconcileVerseWordsOnEdit(line, lockedVerses[idx], nextBase);
+          } else {
+            const est = getEffectiveWordsForLine(
+              { baseTime: line.baseTime, endTime: line.endTime, text: lockedVerses[idx], words: null },
+              rebuilt[idx + 1] || null
+            );
+            line.words = est.map((w) => ({ baseTime: w.time, text: w.text, segments: null }));
+          }
+          line.text = lockedVerses[idx];
+          if (Array.isArray(line.words) && line.words.length) {
+            line.baseTime = Math.min(line.baseTime, line.words[0].baseTime);
+          }
+          line.endTime = computeFallbackVerseEndBase(line, nextBase);
+        });
+
+        return rebuilt;
+      }
+
+      async function handleResyncLyrics() {
+        if (state.isAiBusy) return;
+
+        const lockedVerses = extractLockedUserVerses();
+        if (!lockedVerses.length) {
+          showToast('Primero escribe o genera una letra para repartir sus tiempos', 'info');
+          return;
+        }
+
+        const rawUrl = els.ytUrlInput.value.trim();
+        const videoId = extractYouTubeId(rawUrl);
+        const hasLocalAudio = Boolean(state.localAudioFile);
+
+        if (!videoId && !hasLocalAudio) {
+          showToast('Pega el link de YouTube o sube el audio local para medir los tiempos', 'warning');
+          switchTab('enlace');
+          els.ytUrlInput.focus();
+          return;
+        }
+
+        if (!videoId && hasLocalAudio && state.localAudioFile.size > 20 * 1024 * 1024) {
+          showToast('Para audio local sin link de YouTube usa un archivo menor a 20 MB (MP3/M4A)', 'warning');
+          return;
+        }
+
+        const primaryKey = (state.apiPrimary.key || '').trim();
+        const secondaryModel = state.apiSecondary.model || 'none';
+        const secondaryKey = (state.apiSecondary.key || '').trim() || primaryKey;
+        const hasPrimary = Boolean(primaryKey);
+        const hasSecondary = Boolean(secondaryModel !== 'none' && secondaryKey);
+
+        if (!hasPrimary && !hasSecondary) {
+          showToast('Configura tu API Key gratuita de Gemini primero', 'key');
+          openModal();
+          return;
+        }
+
+        clearApiError();
+        if (videoId && videoId !== state.videoId) {
+          applyYouTubeVideoSelection(videoId);
+        }
+
+        state.isAiBusy = true;
+        updateResyncBtnState();
+        els.generateBtn.disabled = true;
+        els.resyncLyricsLabel.textContent = 'Syncing...';
+        els.resyncLyricsIcon.classList.add('animate-spin');
+        els.headerStarMark.classList.add('is-pulsing');
+
+        els.visualLyricsContainer.classList.add('hidden');
+        els.rawEditorWrapper.classList.add('hidden');
+        els.loadingPanel.classList.remove('hidden');
+        els.loadingPanel.classList.add('flex');
+
+        try {
+          let mediaSource;
+          if (videoId) {
+            mediaSource = { kind: 'youtube', uri: `https://www.youtube.com/watch?v=${videoId}` };
+          } else {
+            els.loadingSubtext.textContent = 'Codificando audio local para re-sincronizar tiempos...';
+            const b64 = await fileToBase64(state.localAudioFile);
+            const mime = state.localAudioFile.type || 'audio/mpeg';
+            mediaSource = { kind: 'audio', mimeType: mime, data: b64 };
+          }
+
+          const systemPrompt = [
+            'You are a precision acoustic forced-alignment engine for Enhanced LRC (Word-Sync) karaoke files.',
+            'The user has already edited and locked the EXACT lyrics and verse lines of this song.',
+            '',
+            'STRICT VERBATIM LOCK (CRITICAL RULE #1 — DO NOT WRITE NEW LYRICS!):',
+            '- You MUST use ONLY the exact words, spelling, punctuation, and verse line breaks provided by the user.',
+            '- NEVER add, delete, translate, paraphrase, correct, split, or merge any word or any line!',
+            '- If the user provides N numbered lines (L1 through LN), you MUST output EXACTLY N Enhanced LRC lines in the exact same order (without the "L1:" prefix).',
+            '',
+            'ACOUSTIC TIMING REDISTRIBUTION RULES:',
+            '1. Listen carefully to the audio and redistribute all timestamps accurately onto the user\'s locked words.',
+            '2. Start each line with [mm:ss.xx] <mm:ss.xx> at the exact vocal onset of that verse.',
+            '3. NEVER space words uniformly! Measure the true non-uniform onset <mm:ss.xx> of every individual word across the full span of the verse.',
+            '4. INTRA-WORD SYLLABLE STRETCHING: When a single word in the user\'s text has a held vowel or melisma (e.g. "am-oooo-r"), place intra-word <mm:ss.xx> tags INSIDE that exact word WITHOUT spaces between its letters (e.g. <00:20.00>am<00:20.05>o<00:21.00>r) so it still spells the exact single word "amor".',
+            '5. MANDATORY VERSE CLOSING TAG: ALWAYS end every verse line with a trailing <mm:ss.xx> timestamp right when the final word of that verse stops sounding (crucial before instrumental gaps).',
+            '6. Output ONLY the N Enhanced LRC lines — no markdown fences (```), no L1/L2 prefixes, no [ti:]/[ar:] headers, and no commentary.'
+          ].join('\n');
+
+          const numberedPayload = lockedVerses.map((lineText, i) => `L${i + 1}: ${lineText}`).join('\n');
+          const userPrompt = [
+            `Re-distribute and align exact Enhanced LRC (Word-Sync) timestamps from the audio onto these EXACT ${lockedVerses.length} locked lyric lines.`,
+            'Do NOT change, add, or remove a single word, and keep the exact same line divisions:',
+            '',
+            numberedPayload
+          ].join('\n');
+
+          let textOutput = '';
+          let usedLabel = '';
+          let primaryError = null;
+
+          if (hasPrimary) {
+            const pModel = normalizeModelId(state.apiPrimary.model, 'gemini-3.5-flash-lite');
+            els.loadingSubtext.textContent = `Re-distribuyendo tiempos con ${pModel} sobre tus ${lockedVerses.length} versos...`;
+            try {
+              textOutput = await callGeminiApi({ model: pModel, key: primaryKey }, { mediaSource, systemPrompt, userPrompt });
+              usedLabel = pModel;
+            } catch (err) {
+              primaryError = err;
+              if (hasSecondary) {
+                els.loadingSubtext.textContent = `Relevo automático activado (${secondaryModel})...`;
+                showToast(`Fallback activo (${secondaryModel})`, 'swap_horiz');
+              } else {
+                throw err;
+              }
+            }
+          }
+
+          if (!textOutput && hasSecondary) {
+            try {
+              textOutput = await callGeminiApi({ model: secondaryModel, key: secondaryKey }, { mediaSource, systemPrompt, userPrompt });
+              usedLabel = `${secondaryModel} (fallback)`;
+            } catch (secErr) {
+              secErr.combinedRaw = primaryError
+                ? `Primary:\n${primaryError.raw || primaryError.message}\n\nFallback:\n${secErr.raw || secErr.message}`
+                : (secErr.raw || secErr.message);
+              throw secErr;
+            }
+          }
+
+          const strictlyAlignedLyrics = buildStrictlyLockedLyricsFromAi(textOutput, lockedVerses);
+
+          pushUndoSnapshot();
+          setOffsetSeconds(0, { skipRender: true });
+          state.lyrics = strictlyAlignedLyrics;
+          state.expandedWordRowId = null;
+
+          refreshAllLyricViews();
+          showToast(`Tiempos re-sincronizados // ${state.lyrics.length} versos intactos · ${usedLabel}`, 'sync');
+        } catch (err) {
+          const statusLabel = err.status ? `ERROR ${err.status}` : 'RE-SYNC ERROR';
+          const hint = buildFriendlyErrorHint(err.status, err.message);
+          showApiError(statusLabel, hint, err.combinedRaw || err.raw || err.message);
+          showToast('No se pudieron recalcular los tiempos', 'warning');
+        } finally {
+          state.isAiBusy = false;
+          els.generateBtn.disabled = false;
+          els.resyncLyricsLabel.textContent = 'Re-Sync AI';
+          els.resyncLyricsIcon.classList.remove('animate-spin');
+          if (!state.isPlaying) {
+            els.headerStarMark.classList.remove('is-pulsing');
+          }
+          els.loadingPanel.classList.add('hidden');
+          els.loadingPanel.classList.remove('flex');
+          setViewMode(state.viewMode);
+          updateResyncBtnState();
         }
       }
 
@@ -3771,7 +3949,6 @@
             ? 'none'
             : normalizeModelId(state.apiSecondary.model, 'gemini-3.5-flash-lite');
         els.secondaryApiKeyInput.value = state.apiSecondary.key || '';
-        renderAmbientToggleUI();
         syncSecondaryInputsState();
 
         els.settingsModal.classList.remove('hidden');
@@ -3910,6 +4087,10 @@
       });
       els.tabRawBtn.addEventListener('click', () => setViewMode('raw'));
 
+      els.rawLyricsTextarea.addEventListener('input', () => {
+        updateResyncBtnState();
+      });
+
       els.rawLyricsTextarea.addEventListener('change', () => {
         if (PROFILES[state.profile].mode !== 'plain') {
           pushUndoSnapshot();
@@ -3917,6 +4098,7 @@
           updateKaraokeMonitor();
           els.lineCountBadge.textContent = `${state.lyrics.length} ${state.lyrics.length === 1 ? 'verse' : 'verses'}`;
         }
+        updateResyncBtnState();
       });
 
       els.addLineBtn.addEventListener('click', () => {
@@ -3935,6 +4117,7 @@
         refreshAllLyricViews({ focusRowIndex: newIdx, cursorPos: 0 });
       });
 
+      els.resyncLyricsBtn.addEventListener('click', handleResyncLyrics);
       els.undoBtn.addEventListener('click', performUndo);
 
       els.clearLyricsBtn.addEventListener('click', () => {
@@ -3960,13 +4143,6 @@
       });
       els.secondaryModelSelect.addEventListener('change', syncSecondaryInputsState);
 
-      els.ambientToggleBtn.addEventListener('click', () => {
-        state.ambientEnabled = !state.ambientEnabled;
-        try { localStorage.setItem('unheard_ambient_blur', String(state.ambientEnabled)); } catch (_) {}
-        renderAmbientToggleUI();
-        updateAmbientBackground(state.videoId);
-      });
-
       els.saveSettingsBtn.addEventListener('click', () => {
         state.apiPrimary = {
           model: normalizeModelId(els.primaryModelSelect.value, 'gemini-3.5-flash-lite'),
@@ -3991,7 +4167,6 @@
       // -----------------------------------------------------------------------
       // 11. INITIALIZATION
       // -----------------------------------------------------------------------
-      renderAmbientToggleUI();
       updateApiStatusIndicators();
       renderMetadataToggleUI();
       setOffsetSeconds(0, { skipRender: true });
@@ -3999,6 +4174,7 @@
       setViewMode('visual');
       switchTab('enlace');
       refreshMonitorStage();
+      updateResyncBtnState();
     })();
   </script>
 </body>
