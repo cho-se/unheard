@@ -9,7 +9,9 @@
   <p><strong><em>All songs deserve lyrics.</em></strong></p>
 
   <p>
-    <a href="https://cho-se.github.io/unheard/"><strong>Abrir Web App (v2.1.0) ↗</strong></a>
+    <a href="https://cho-se.github.io/unheard/"><strong>Abrir Web App (v2.1.1) ↗</strong></a>
+    &nbsp;·&nbsp;
+    <a href="https://cho-se.github.io/unheard/versions/v2.1.0/">Archivo v2.1.0</a>
     &nbsp;·&nbsp;
     <a href="https://cho-se.github.io/unheard/versions/v2.0/">Archivo v2.0</a>
     &nbsp;·&nbsp;
@@ -30,6 +32,13 @@
 Los catálogos convencionales de letras cubren la música comercial, pero dejan en silencio miles de canciones independientes, demos caseros, lados B, grabaciones en vivo, música regional o pistas olvidadas que jamás tuvieron letra sincronizada en internet.
 
 **Unheard** parte de una premisa simple —***All songs deserve lyrics.***—: es un estudio web ligero, gratuito y 100 % privado en el navegador que **escucha directamente el audio real de una pista** (desde un enlace de YouTube / YouTube Music o desde un archivo de audio local) usando la comprensión multimodal de **Google Gemini 3.5+** para transcribir y sincronizar cada verso y cada sílaba en formato `.lrc`.
+
+---
+
+## Novedades en `v2.1.1`
+
+- **Corrección del error `HTTP 403` en llamadas a la API de Gemini**: Se reemplazó la llamada inicial a `/v1beta/interactions` (que devolvía `403 PERMISSION_DENIED` en claves estándar de Google AI Studio desde navegador) por el endpoint directo `:generateContent` compatible con Gemini 3.5+ (sin parámetros obsoletos `temperature`/`topP`, filtrando bloques `thought` y con reintento automático si un modelo no acepta `thinkingConfig`).
+- **Archivo completo en `versions/`**: Se añadieron [`versions/v2.1.0/`](versions/v2.1.0/index.html) y [`versions/v2.1.1/`](versions/v2.1.1/index.html) junto a `v2.0`, `v1.1.0` y `v1.0`.
 
 ---
 
@@ -85,7 +94,7 @@ Los catálogos convencionales de letras cubren la música comercial, pero dejan 
 
 ```text
 .
-├── index.html                  # Estudio principal Unheard v2.1.0 (GitHub Pages)
+├── index.html                  # Estudio principal Unheard v2.1.1 (GitHub Pages)
 ├── Iniciar Unheard.sh          # Lanzador HTTP local (evita Error 153 de YouTube)
 ├── README.md                   # Documentación oficial del proyecto
 ├── assets/
@@ -103,8 +112,12 @@ Los catálogos convencionales de letras cubren la música comercial, pero dejan 
     │   └── index.html          # Versión 1.0 preservada
     ├── v1.1.0/
     │   └── index.html          # Versión 1.1.0 preservada
-    └── v2.0/
-        └── index.html          # Versión 2.0 preservada
+    ├── v2.0/
+    │   └── index.html          # Versión 2.0 preservada
+    ├── v2.1.0/
+    │   └── index.html          # Versión 2.1.0 preservada
+    └── v2.1.1/
+        └── index.html          # Versión 2.1.1 preservada
 ```
 
 ---

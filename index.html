@@ -26,7 +26,7 @@
 
   <style>
     /* =========================================================================
-       1. LOCAL CURATED TYPOGRAPHY (v2.1.0)
+       1. LOCAL CURATED TYPOGRAPHY (v2.1.1)
        - Another Typewriter : Titles & Editorial Headlines
        - JetBrains Mono     : Subtitles, Tags, Accents, Badges & Timestamps
        - Plus Jakarta Sans  : Core Interface & Lyric Editing
@@ -455,7 +455,7 @@
 
         <!-- Brutalist Version Badge -->
         <span class="font-mono-accent text-xs font-medium px-2.5 py-1 border border-white/60 bg-black text-neutral-200 select-none">
-          v2.1.0
+          v2.1.1
         </span>
       </div>
 
@@ -1008,7 +1008,7 @@
     <!-- Editorial Terminal Footer -->
     <footer class="mt-9 pt-4 border-t border-white/25 flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-400">
       <span class="font-mono-accent">
-        <strong class="text-white">unheard</strong> v2.1.0 — All songs deserve lyrics.
+        <strong class="text-white">unheard</strong> v2.1.1 — All songs deserve lyrics.
       </span>
       <span class="font-mono-accent">
         Crafted with <strong class="text-white">Antigravity</strong>
@@ -1182,7 +1182,7 @@
   </div>
 
   <!-- =========================================================================
-       UNHEARD v2.1.0 APPLICATION ENGINE
+       UNHEARD v2.1.1 APPLICATION ENGINE
        ========================================================================= -->
   <script>
     (() => {
@@ -3165,81 +3165,57 @@
       }
 
       /**
-       * Calls Gemini 3.5+ using modern Interactions API (/v1beta/interactions) with
-       * Gemini 3.x compliant parameters (no deprecated temperature/topP, medium thinking),
-       * plus automatic fallback to Gemini 3.5+ compliant generateContent if needed.
+       * Calls Gemini 3.5+ directly via the browser-compatible :generateContent endpoint
+       * (avoids HTTP 403 from /v1beta/interactions on standard AI Studio keys),
+       * using Gemini 3.x compliant parameters (no deprecated temperature/topP, filters thought parts),
+       * with automatic retry without thinkingConfig if a specific model variant rejects it.
        */
       async function callGeminiApi(slot, { mediaSource, systemPrompt, userPrompt }) {
         const model = normalizeModelId((slot.model || '').trim(), 'gemini-3.5-flash-lite');
         const apiKey = (slot.key || '').trim();
-
-        // 1. Modern Interactions REST API
-        const interactionsUrl = `https://generativelanguage.googleapis.com/v1beta/interactions?key=${encodeURIComponent(apiKey)}`;
-        const interactionMediaBlock = mediaSource.kind === 'youtube'
-          ? { type: 'video', uri: mediaSource.uri }
-          : { type: 'audio', data: mediaSource.data, mime_type: mediaSource.mimeType };
-
-        try {
-          const intRes = await fetch(interactionsUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              model,
-              system_instruction: systemPrompt,
-              input: [
-                interactionMediaBlock,
-                { type: 'text', text: userPrompt }
-              ],
-              generation_config: {
-                thinking_level: 'medium',
-                max_output_tokens: 16384
-              },
-              store: false
-            })
-          });
-
-          if (intRes.ok) {
-            const intData = await intRes.json();
-            const intText = extractTextFromInteractionsPayload(intData);
-            if (intText) return intText;
-          } else if ([401, 403, 429].includes(intRes.status)) {
-            throw await extractErrorFromResponse(intRes, model);
-          }
-        } catch (intErr) {
-          if (intErr && [401, 403, 429].includes(intErr.status)) {
-            throw intErr;
-          }
-          // Fall through to Gemini 3.5+ compliant generateContent endpoint on CORS/revision mismatch
-        }
-
-        // 2. Gemini 3.5+ Compliant generateContent Endpoint (no temperature/topP; filters thought parts)
         const gcEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
         const gcMediaPart = mediaSource.kind === 'youtube'
           ? { file_data: { file_uri: mediaSource.uri } }
           : { inline_data: { mime_type: mediaSource.mimeType, data: mediaSource.data } };
 
-        const response = await fetch(gcEndpoint, {
+        const makeBody = (includeThinking) => JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: systemPrompt }]
+          },
+          contents: [{
+            role: 'user',
+            parts: [
+              gcMediaPart,
+              { text: userPrompt }
+            ]
+          }],
+          generationConfig: includeThinking
+            ? {
+                thinkingConfig: { thinkingLevel: 'MEDIUM' },
+                maxOutputTokens: 16384
+              }
+            : {
+                maxOutputTokens: 16384
+              }
+        });
+
+        let response = await fetch(gcEndpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            systemInstruction: {
-              parts: [{ text: systemPrompt }]
-            },
-            contents: [{
-              role: 'user',
-              parts: [
-                gcMediaPart,
-                { text: userPrompt }
-              ]
-            }],
-            generationConfig: {
-              thinkingConfig: {
-                thinkingLevel: 'MEDIUM'
-              },
-              maxOutputTokens: 16384
-            }
-          })
+          body: makeBody(true)
         });
+
+        if (!response.ok && response.status === 400) {
+          const errPreview = await response.clone().text().catch(() => '');
+          if (/thinking/i.test(errPreview)) {
+            response = await fetch(gcEndpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: makeBody(false)
+            });
+          }
+        }
 
         if (!response.ok) throw await extractErrorFromResponse(response, model);
         const data = await response.json();
