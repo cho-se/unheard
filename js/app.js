@@ -1,6 +1,6 @@
-import { STORAGE_THEME_KEY, ECOSYSTEM_LINKS } from "./config.js";
-import { detectInitialLanguage, applyTranslations, onLanguageChange } from "./i18n.js";
-import { initAccountSystem } from "./auth.js";
+import { STORAGE_THEME_KEY, ECOSYSTEM_LINKS } from "./config.js?v=20261227c";
+import { detectInitialLanguage, applyTranslations, onLanguageChange } from "./i18n.js?v=20261227c";
+import { initAccountSystem } from "./auth.js?v=20261227c";
 
 const THEME_ICONS = {
   simple: "./assets/brand/icon-white.svg",
@@ -85,7 +85,7 @@ export function fitHeroSlogan() {
   }
 }
 
-function applyTheme(theme, animateTransition = false) {
+function applyTheme(theme, animateTransition = false, persistChoice = false) {
   const validTheme = theme === "m3" ? "m3" : "simple";
   const root = document.documentElement;
 
@@ -95,11 +95,13 @@ function applyTheme(theme, animateTransition = false) {
     clearTimeout(themeSwitchTimer);
     themeSwitchTimer = setTimeout(() => {
       root.classList.remove("is-theme-switching");
-    }, 340);
+    }, 380);
   }
 
   root.setAttribute("data-theme", validTheme);
-  localStorage.setItem(STORAGE_THEME_KEY, validTheme);
+  if (persistChoice) {
+    localStorage.setItem(STORAGE_THEME_KEY, validTheme);
+  }
 
   const iconSrc = THEME_ICONS[validTheme];
   document.querySelectorAll(".js-theme-brand-icon").forEach((img) => {
@@ -123,17 +125,17 @@ function applyTheme(theme, animateTransition = false) {
 }
 
 function initThemeSwitcher() {
-  // Default theme for new visitors (no localStorage preference) is Simple
+  // Default theme is Simple unless user explicitly saved M3 Expressive
   const saved = localStorage.getItem(STORAGE_THEME_KEY);
   const initialTheme = saved === "m3" ? "m3" : "simple";
-  applyTheme(initialTheme, false);
+  applyTheme(initialTheme, false, false);
 
   document.querySelectorAll("[data-set-theme]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const targetTheme = btn.getAttribute("data-set-theme");
       const currentTheme = document.documentElement.getAttribute("data-theme");
       if (targetTheme && targetTheme !== currentTheme) {
-        applyTheme(targetTheme, true);
+        applyTheme(targetTheme, true, true);
       }
     });
   });
@@ -222,25 +224,31 @@ function initSettingsPopover() {
   const setOpen = (open) => {
     clearTimeout(closeTimer);
     trigger.setAttribute("aria-expanded", String(open));
+    trigger.classList.toggle("is-active", open);
     if (open) {
       popover.hidden = false;
-      requestAnimationFrame(() => popover.classList.add("is-open"));
+      // Force layout reflow so CSS transition always plays smoothly
+      void popover.offsetWidth;
+      popover.classList.add("is-open");
     } else {
       popover.classList.remove("is-open");
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       closeTimer = setTimeout(() => {
-        popover.hidden = true;
-      }, reduced ? 0 : 180);
+        if (trigger.getAttribute("aria-expanded") !== "true") {
+          popover.hidden = true;
+        }
+      }, reduced ? 0 : 220);
     }
   };
 
   trigger.addEventListener("click", (e) => {
+    e.preventDefault();
     e.stopPropagation();
     const isOpen = trigger.getAttribute("aria-expanded") === "true";
     setOpen(!isOpen);
   });
 
-  document.addEventListener("click", (e) => {
+  document.addEventListener("pointerdown", (e) => {
     if (trigger.getAttribute("aria-expanded") === "true" && !menu.contains(e.target)) {
       setOpen(false);
     }
