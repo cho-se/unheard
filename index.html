@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="simple">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unheard — Simple, para Todos.</title>
+  <meta name="description" content="Cliente ligero de YouTube Music sin anuncios, pensado para funcionar fluido incluso en teléfonos sencillos. Sin rastreo y con código abierto para cualquiera." />
+  <meta name="theme-color" content="#000000" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Unheard — Simple, for Everyone." />
+  <meta property="og:description" content="Lightweight, ad-free YouTube Music client crafted even for modest phones. Transparent code, zero tracking." />
+  <meta property="og:url" content="https://cho-se.github.io/unheard/" />
+  <meta property="og:image" content="https://cho-se.github.io/unheard/assets/brand/unheard-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://cho-se.github.io/unheard/assets/brand/unheard-logo.png" />
+
+  <!-- Icons & Manifest (relative paths for /unheard/) -->
+  <link rel="icon" type="image/svg+xml" href="./assets/brand/favicon.svg" />
+  <link rel="apple-touch-icon" href="./assets/brand/unheard-icon-mono.png" />
+  <link rel="manifest" href="./site.webmanifest" />
+
+  <!-- Google Fonts (Latin + Cyrillic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Pre-paint saved theme to prevent visual flash -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("unheard_theme");
+        if (t === "m3" || t === "simple") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- ====================================================================
+       1. HEADER
+       ==================================================================== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="./" class="brand-lockup brand-lockup--header" aria-label="Unheard">
+        <span class="brand-lockup__text">
+          <span class="brand-lockup__wordmark">Unheard</span>
+          <span class="brand-lockup__rule" aria-hidden="true"></span>
+          <span class="brand-lockup__slogan" data-i18n="slogan">Simple, para Todos.</span>
+        </span>
+        <img
+          class="brand-lockup__icon js-theme-brand-icon"
+          src="./assets/brand/icon-white.svg"
+          alt=""
+          width="38"
+          height="38"
+        />
+      </a>
+
+      <div class="header-controls">
+        <!-- 5-Language Selector -->
+        <div class="control-select-wrap">
+          <select id="lang-select" class="control-select" data-i18n-aria="langLabel" aria-label="Idioma">
+            <option value="es">ES · Español</option>
+            <option value="en">EN · English</option>
+            <option value="pt">PT · Português</option>
+            <option value="id">ID · Indonesia</option>
+            <option value="ru">RU · Русский</option>
+          </select>
+        </div>
+
+        <!-- Theme Switcher: Simple / M3 Expressive -->
+        <div class="theme-switch" role="group" data-i18n-aria="themeToggleAria" aria-label="Cambiar estilo visual">
+          <button
+            type="button"
+            class="theme-switch__btn is-active"
+            data-set-theme="simple"
+            aria-pressed="true"
+            data-i18n="themeSimple"
+          >
+            Simple
+          </button>
+          <button
+            type="button"
+            class="theme-switch__btn"
+            data-set-theme="m3"
+            aria-pressed="false"
+            data-i18n="themeM3"
+          >
+            M3 Expressive
+          </button>
+        </div>
+
+        <!-- Account Trigger -->
+        <button type="button" id="account-trigger-btn" class="account-btn">
+          <span data-i18n="btnCreateAccount">Crear cuenta</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         2. HERO
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__brand-showcase">
+          <div class="brand-lockup brand-lockup--hero">
+            <div class="brand-lockup__text">
+              <span class="brand-lockup__wordmark">Unheard</span>
+              <span class="brand-lockup__rule" aria-hidden="true"></span>
+              <span class="brand-lockup__slogan" data-i18n="slogan">Simple, para Todos.</span>
+            </div>
+            <img
+              class="brand-lockup__icon js-theme-brand-icon"
+              src="./assets/brand/icon-white.svg"
+              alt="Unheard"
+              width="132"
+              height="132"
+            />
+          </div>
+        </div>
+
+        <div class="hero__content">
+          <span class="mono-tag" data-i18n="heroTag">ANDROID · LIGERO · SIN ANUNCIOS</span>
+          <h1 class="hero__title" data-i18n="heroTitle">Tu música, sin ruido ni peso extra.</h1>
+          <p class="hero__lead" data-i18n="heroLead">
+            Unheard es un reproductor ligero de YouTube Music sin anuncios, diseñado para sentirse rápido incluso en teléfonos sencillos. No rastrea lo que escuchas y cualquier persona puede revisar cómo está hecha la app línea por línea.
+          </p>
+
+          <div class="hero__actions">
+            <a
+              href="https://github.com/cho-se/unheard/releases/latest"
+              data-link="apk"
+              class="btn btn--primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src="./assets/brand/icon-black.svg" alt="" class="btn-icon btn-star-icon--dark" width="18" height="18" />
+              <img src="./assets/brand/icon-white.svg" alt="" class="btn-icon btn-star-icon--light" width="18" height="18" />
+              <span data-i18n="heroDownloadBtn">Descargar APK para Android</span>
+            </a>
+
+            <a href="#guide" class="btn btn--secondary">
+              <span data-i18n="heroGuideBtn">Ver guía rápida</span>
+            </a>
+          </div>
+
+          <ul class="hero__pillars">
+            <li class="hero__pillar" data-i18n="heroPillLight">Funciona fluido en teléfonos modestos</li>
+            <li class="hero__pillar" data-i18n="heroPillPrivacy">Sin rastreadores ni cuentas forzadas</li>
+            <li class="hero__pillar" data-i18n="heroPillTransparent">Código público: cualquiera puede revisarlo</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. ECOSISTEMA UNHEARD
+         ==================================================================== -->
+    <section id="ecosystem" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono-tag" data-i18n="ecoSectionTag">01 / ECOSISTEMA</span>
+          <h2 class="section-head__title" data-i18n="ecoSectionTitle">Tres herramientas, una misma filosofía.</h2>
+          <p class="section-head__sub" data-i18n="ecoSectionSub">
+            Cada parte de Unheard hace una sola cosa bien y comparte tu misma llave opcional si decides participar.
+          </p>
+        </div>
+
+        <div class="eco-grid">
+          <!-- Card 1: Unheard App -->
+          <a
+            href="https://github.com/cho-se/unheard/releases/latest"
+            data-link="apk"
+            class="eco-card"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div>
+              <div class="eco-card__top">
+                <span class="eco-card__badge" data-i18n="ecoAppBadge">APP ANDROID</span>
+              </div>
+              <h3 class="eco-card__title">Unheard</h3>
+              <p class="eco-card__desc" data-i18n="ecoAppDesc">
+                Reproductor diario de YouTube Music sin anuncios, con modo ahorro de recursos, reproducción en segundo plano y letras sincronizadas.
+              </p>
+            </div>
+            <span class="eco-card__cta" data-i18n="ecoAppLink">Ir a descargas APK</span>
+          </a>
+
+          <!-- Card 2: Unheard Lyrics -->
+          <a
+            href="https://cho-se.github.io/unheard-lyrics/"
+            data-link="lyrics"
+            class="eco-card"
+          >
+            <div>
+              <div class="eco-card__top">
+                <span class="eco-card__badge eco-card__badge--soon" data-i18n="ecoLyricsBadge">PRÓXIMAMENTE</span>
+              </div>
+              <h3 class="eco-card__title">Unheard Lyrics</h3>
+              <p class="eco-card__desc" data-i18n="ecoLyricsDesc">
+                Catálogo comunitario de letras sincronizadas compartidas por oyentes reales, conectadas directamente con tu cuenta Unheard.
+              </p>
+            </div>
+            <span class="eco-card__cta" data-i18n="ecoLyricsLink">Visitar avance</span>
+          </a>
+
+          <!-- Card 3: Unwritten -->
+          <a
+            href="https://cho-se.github.io/unwritten/"
+            data-link="unwritten"
+            class="eco-card"
+          >
+            <div>
+              <div class="eco-card__top">
+                <span class="eco-card__badge" data-i18n="ecoUnwrittenBadge">ESTUDIO WEB</span>
+              </div>
+              <h3 class="eco-card__title">Unwritten</h3>
+              <p class="eco-card__desc" data-i18n="ecoUnwrittenDesc">
+                Estudio ligero en tu navegador que escucha el audio real de una canción para transcribir y sincronizar su letra cuando nadie más la escribió.
+              </p>
+            </div>
+            <span class="eco-card__cta" data-i18n="ecoUnwrittenLink">Abrir Unwritten</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. GUÍA RÁPIDA PASO A PASO
+         ==================================================================== -->
+    <section id="guide" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono-tag" data-i18n="guideSectionTag">02 / GUÍA RÁPIDA</span>
+          <h2 class="section-head__title" data-i18n="guideSectionTitle">Todo listo en tres pasos sencillos.</h2>
+          <p class="section-head__sub" data-i18n="guideSectionSub">
+            Sin configuraciones complicadas. Elige lo que necesites saber antes de empezar.
+          </p>
+        </div>
+
+        <div class="guide-list">
+          <!-- Accordion 1: APK -->
+          <article class="guide-item is-open">
+            <button
+              type="button"
+              class="guide-accordion-trigger"
+              aria-expanded="true"
+              aria-controls="guide-panel-1"
+              id="guide-trigger-1"
+            >
+              <span class="guide-trigger__left">
+                <span class="guide-item__num" data-i18n="guide1Num">PASO 01</span>
+                <span class="guide-item__title" data-i18n="guide1Title">Cómo instalar el APK de forma segura en Android</span>
+              </span>
+              <span class="guide-item__chevron" aria-hidden="true">+</span>
+            </button>
+            <div id="guide-panel-1" class="guide-panel" role="region" aria-labelledby="guide-trigger-1">
+              <p class="guide-panel__intro" data-i18n="guide1Intro">
+                Unheard se distribuye directamente desde su página oficial en GitHub para evitar intermediarios o tiendas con publicidad.
+              </p>
+              <ol class="guide-steps">
+                <li data-i18n="guide1Step1">Toca «Descargar APK para Android» arriba y baja el archivo `.apk` de la versión más reciente.</li>
+                <li data-i18n="guide1Step2">Al abrir el archivo descargado, Android te pedirá permiso por única vez para instalar desde tu navegador. Actívalo con tranquilidad y puedes desactivarlo justo después.</li>
+                <li data-i18n="guide1Step3">Abre Unheard y empieza a escuchar al instante: no hace falta iniciar sesión para buscar y reproducir música.</li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- Accordion 2: YT Music & Spotify -->
+          <article class="guide-item">
+            <button
+              type="button"
+              class="guide-accordion-trigger"
+              aria-expanded="false"
+              aria-controls="guide-panel-2"
+              id="guide-trigger-2"
+            >
+              <span class="guide-trigger__left">
+                <span class="guide-item__num" data-i18n="guide2Num">PASO 02</span>
+                <span class="guide-item__title" data-i18n="guide2Title">Conectar YouTube Music o traer tus playlists de Spotify</span>
+              </span>
+              <span class="guide-item__chevron" aria-hidden="true">+</span>
+            </button>
+            <div id="guide-panel-2" class="guide-panel" role="region" aria-labelledby="guide-trigger-2" hidden>
+              <p class="guide-panel__intro" data-i18n="guide2Intro">
+                Si quieres conservar tu biblioteca personal o migrar tus listas favoritas, puedes conectarlas en segundos.
+              </p>
+              <ol class="guide-steps">
+                <li data-i18n="guide2Step1">Para YouTube Music: entra a Ajustes → Cuenta en la app e inicia sesión. Tu sesión se guarda únicamente dentro de tu teléfono; nunca pasa por servidores nuestros.</li>
+                <li data-i18n="guide2Step2">Para playlists de Spotify: copia el enlace público de tu playlist o usa la opción de importación dentro de la app para emparejar cada canción automáticamente.</li>
+                <li data-i18n="guide2Step3">Si algún día cierras sesión o borras la app, tus credenciales desaparecen por completo de tu dispositivo.</li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- Accordion 3: Optional AI (Google AI Studio / OpenRouter) -->
+          <article class="guide-item">
+            <button
+              type="button"
+              class="guide-accordion-trigger"
+              aria-expanded="false"
+              aria-controls="guide-panel-3"
+              id="guide-trigger-3"
+            >
+              <span class="guide-trigger__left">
+                <span class="guide-item__num" data-i18n="guide3Num">PASO 03</span>
+                <span class="guide-item__title" data-i18n="guide3Title">Activar funciones opcionales de IA (Google AI Studio u OpenRouter)</span>
+              </span>
+              <span class="guide-item__chevron" aria-hidden="true">+</span>
+            </button>
+            <div id="guide-panel-3" class="guide-panel" role="region" aria-labelledby="guide-trigger-3" hidden>
+              <p class="guide-panel__intro" data-i18n="guide3Intro">
+                Las funciones inteligentes (como traducción contextual o ayuda con letras) son 100 % opcionales y usan tu propia llave gratuita.
+              </p>
+              <ol class="guide-steps">
+                <li data-i18n="guide3Step1">Opción recomendada — Google AI Studio: entra a aistudio.google.com, inicia sesión con Google, pulsa «Get API key» → «Create API key» y copia la clave gratuita.</li>
+                <li data-i18n="guide3Step2">Alternativa — OpenRouter: crea una cuenta en openrouter.ai, ve a la sección «Keys», genera una clave nueva y elige cualquiera de sus modelos gratuitos.</li>
+                <li data-i18n="guide3Step3">Pega tu clave en Ajustes → Inteligencia Artificial dentro de Unheard (o en Unwritten). Esa clave también se queda guardada solo en tu dispositivo.</li>
+              </ol>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       6. FOOTER
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__top">
+        <p class="site-footer__note" data-i18n="footerTransparency">
+          Sin anuncios, sin rastreadores ocultos. Cualquier persona puede abrir el repositorio en GitHub y revisar exactamente cómo funciona todo.
+        </p>
+        <a
+          href="https://github.com/cho-se/unheard"
+          data-link="repo"
+          class="btn btn--secondary btn--compact"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span data-i18n="footerRepoLink">Revisar código en GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="site-footer__bottom">
+        <div>
+          <span data-i18n="footerVersion">Versión web v1.0</span>
+          <span> · </span>
+          <span data-i18n="footerCredits">Creado por cho-se para el ecosistema Unheard.</span>
+        </div>
+
+        <nav class="footer-links" aria-label="Ecosystem">
+          <a href="https://github.com/cho-se/unheard/releases/latest" data-link="apk" target="_blank" rel="noopener noreferrer">Unheard APK</a>
+          <a href="https://cho-se.github.io/unheard-lyrics/" data-link="lyrics">Unheard Lyrics</a>
+          <a href="https://cho-se.github.io/unwritten/" data-link="unwritten">Unwritten</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       5. MODAL DE CUENTA UNHEARD
+       ==================================================================== -->
+  <div
+    id="account-modal-backdrop"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="account-modal-title"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="account-modal-title" class="modal-title" data-i18n="modalTitle">Cuenta Unheard</h2>
+        <button
+          type="button"
+          id="modal-close-btn"
+          class="modal-close"
+          data-i18n-aria="modalCloseAria"
+          aria-label="Cerrar ventana de cuenta"
+        >
+          ×
+        </button>
+      </div>
+
+      <!-- VIEW A: Register / Restore Tabs -->
+      <div id="modal-view-auth">
+        <p class="modal-subtitle" data-i18n="modalSubtitle">
+          Sin correo ni contraseña. Una sola llave ligera para firmar letras en el ecosistema Unheard.
+        </p>
+
+        <div class="modal-tabs" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            id="tab-btn-register"
+            class="modal-tab is-active"
+            aria-selected="true"
+            aria-controls="panel-register"
+            data-i18n="tabRegister"
+          >
+            Crear cuenta
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-btn-restore"
+            class="modal-tab"
+            aria-selected="false"
+            aria-controls="panel-restore"
+            data-i18n="tabRestore"
+          >
+            Ya tengo un código
+          </button>
+        </div>
+
+        <!-- TAB PANEL 1: Crear cuenta -->
+        <section id="panel-register" role="tabpanel" aria-labelledby="tab-btn-register">
+          <form id="register-form" novalidate>
+            <div class="form-field">
+              <label for="register-username-input" class="form-label" data-i18n="labelUsername">
+                Elige tu @usuario
+              </label>
+              <div class="input-prefix-wrap">
+                <span class="input-prefix" aria-hidden="true">@</span>
+                <input
+                  id="register-username-input"
+                  class="text-input"
+                  type="text"
+                  minlength="3"
+                  maxlength="20"
+                  autocomplete="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  data-i18n-placeholder="usernamePlaceholder"
+                  placeholder="tu_nombre"
+                  required
+                />
+              </div>
+              <p class="field-hint" data-i18n="usernameHint">
+                De 3 a 20 caracteres: letras, números o guion bajo (_).
+              </p>
+            </div>
+
+            <div class="form-field">
+              <span class="form-label" data-i18n="labelAvatar">Elige un ícono o sube tu foto</span>
+              <div id="avatar-preset-grid" class="preset-grid" role="radiogroup" data-i18n-aria="labelAvatar"></div>
+
+              <div class="upload-row">
+                <input id="register-photo-input" type="file" accept="image/*" hidden />
+                <button type="button" id="register-photo-btn" class="btn btn--secondary btn--compact">
+                  <span data-i18n="btnUploadPhoto">Subir foto propia</span>
+                </button>
+              </div>
+
+              <div id="custom-photo-preview" class="custom-photo-preview" hidden>
+                <img id="custom-photo-img" src="" alt="" width="40" height="40" />
+                <span id="custom-photo-note"></span>
+              </div>
+            </div>
+
+            <div id="register-status" class="status-banner" role="alert" hidden></div>
+
+            <button type="submit" id="register-submit-btn" class="btn btn--primary btn--full">
+              <span data-i18n="btnSubmitRegister">Generar mi cuenta y código</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- TAB PANEL 2: Ya tengo un código -->
+        <section id="panel-restore" role="tabpanel" aria-labelledby="tab-btn-restore" hidden>
+          <form id="restore-form" novalidate>
+            <div class="form-field">
+              <label for="restore-token-input" class="form-label" data-i18n="labelTokenInput">
+                Tu código de respaldo
+              </label>
+              <input
+                id="restore-token-input"
+                class="text-input"
+                type="text"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                data-i18n-placeholder="tokenPlaceholder"
+                placeholder="UNH-XXXX-XXXX"
+                required
+              />
+              <p class="field-hint" data-i18n="tokenRestoreHint">
+                Pega el código UNH-XXXX-XXXX que guardaste al crear tu cuenta.
+              </p>
+            </div>
+
+            <div id="restore-status" class="status-banner" role="alert" hidden></div>
+
+            <button type="submit" id="restore-submit-btn" class="btn btn--primary btn--full">
+              <span data-i18n="btnSubmitRestore">Restaurar sesión</span>
+            </button>
+          </form>
+        </section>
+      </div>
+
+      <!-- VIEW B: One-Time Backup Key Screen -->
+      <div id="modal-view-key" hidden>
+        <span class="mono-tag" data-i18n="keyCreatedBadge">CUENTA CREADA · GUARDA TU LLAVE</span>
+        <h3 class="eco-card__title" style="margin-top: 0.9rem;" data-i18n="keyCreatedTitle">
+          Este es tu único código de acceso
+        </h3>
+        <p class="modal-subtitle" data-i18n="keyCreatedDesc">
+          Como no pedimos correo ni contraseña, no tenemos forma de recuperar este código si lo pierdes. Guárdalo en un lugar seguro.
+        </p>
+
+        <div class="key-box">
+          <code id="created-key-code">UNH-0000-0000</code>
+        </div>
+
+        <div class="key-actions">
+          <button type="button" id="btn-copy-created-key" class="btn btn--secondary btn--compact" data-i18n="btnCopyKey">
+            Copiar código
+          </button>
+          <button type="button" id="btn-download-created-key" class="btn btn--secondary btn--compact" data-i18n="btnDownloadKey">
+            Descargar unheard-key.txt
+          </button>
+        </div>
+
+        <button type="button" id="btn-finish-created-key" class="btn btn--primary btn--full" data-i18n="btnContinueAccount">
+          Listo, ya lo guardé
+        </button>
+      </div>
+
+      <!-- VIEW C: Active Session Profile -->
+      <div id="modal-view-profile" hidden>
+        <div class="profile-card">
+          <img id="profile-view-avatar" class="profile-card__avatar" src="./assets/avatars/star-guitar.svg" alt="" width="56" height="56" />
+          <div>
+            <p class="profile-card__sub" data-i18n="profileSignedInAs">Sesión activa en este navegador</p>
+            <p id="profile-view-handle" class="profile-card__handle">@unheard</p>
+          </div>
+        </div>
+
+        <div class="upload-row">
+          <input id="profile-photo-input" type="file" accept="image/*" hidden />
+          <button type="button" id="profile-photo-btn" class="btn btn--secondary btn--compact btn--full" data-i18n="profileChangePhoto">
+            Cambiar foto de perfil (WebP &lt; 50 KB)
+          </button>
+        </div>
+
+        <div id="profile-status" class="status-banner" role="status" hidden></div>
+
+        <hr class="profile-divider" />
+
+        <span class="form-label" data-i18n="profileBackupLabel">Tu código de respaldo actual</span>
+        <div class="key-box">
+          <code id="profile-view-token">UNH-0000-0000</code>
+        </div>
+
+        <div class="key-actions">
+          <button type="button" id="btn-copy-profile-key" class="btn btn--secondary btn--compact" data-i18n="btnCopyKey">
+            Copiar código
+          </button>
+          <button type="button" id="btn-download-profile-key" class="btn btn--secondary btn--compact" data-i18n="btnDownloadKey">
+            Descargar unheard-key.txt
+          </button>
+        </div>
+
+        <hr class="profile-divider" />
+
+        <p class="field-hint" style="margin-bottom: 0.65rem;" data-i18n="profileLogoutWarn">
+          Asegúrate de haber guardado tu código UNH antes de cerrar sesión.
+        </p>
+        <button type="button" id="btn-logout-account" class="btn btn--secondary btn--compact btn--full" data-i18n="profileLogoutBtn">
+          Cerrar sesión en este navegador
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
