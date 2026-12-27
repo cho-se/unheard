@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="m3">
+<html lang="es" data-theme="simple">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Unheard — Simple, para Todos.</title>
   <meta name="description" content="Cliente ligero de YouTube Music sin anuncios, pensado para funcionar fluido incluso en teléfonos sencillos. Sin rastreo y con código abierto para cualquiera." />
-  <meta name="theme-color" content="#141218" />
+  <meta name="theme-color" content="#000000" />
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
@@ -26,12 +26,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Pre-paint saved theme (defaults to M3 Expressive for new visitors) -->
+  <!-- Pre-paint saved theme (defaults to Simple for new visitors) -->
   <script>
     (function () {
       try {
         var t = localStorage.getItem("unheard_theme");
-        var active = t === "simple" ? "simple" : "m3";
+        var active = t === "m3" ? "m3" : "simple";
         document.documentElement.setAttribute("data-theme", active);
       } catch (_) {}
     })();
@@ -49,7 +49,7 @@
         <span class="brand-lockup__wordmark">Unheard</span>
         <img
           class="brand-lockup__icon js-theme-brand-icon"
-          src="./assets/brand/icon-m3.svg"
+          src="./assets/brand/icon-white.svg"
           alt=""
           width="48"
           height="48"
@@ -57,37 +57,62 @@
       </a>
 
       <div class="header-controls">
-        <!-- 5-Language Selector -->
-        <div class="control-select-wrap">
-          <select id="lang-select" class="control-select" data-i18n-aria="langLabel" aria-label="Idioma">
-            <option value="es">ES · Español</option>
-            <option value="en">EN · English</option>
-            <option value="pt">PT · Português</option>
-            <option value="id">ID · Indonesia</option>
-            <option value="ru">RU · Русский</option>
-          </select>
-        </div>
+        <!-- Compact Settings Popover (Language + Theme) -->
+        <div class="settings-menu" id="settings-menu">
+          <button
+            type="button"
+            id="settings-trigger-btn"
+            class="settings-trigger-btn"
+            aria-expanded="false"
+            aria-controls="settings-popover"
+            aria-haspopup="true"
+            data-i18n-aria="settingsLabel"
+            aria-label="Configuración"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
 
-        <!-- Theme Switcher: Simple / M3 Expressive -->
-        <div class="theme-switch" role="group" data-i18n-aria="themeToggleAria" aria-label="Cambiar estilo visual">
-          <button
-            type="button"
-            class="theme-switch__btn"
-            data-set-theme="simple"
-            aria-pressed="false"
-            data-i18n="themeSimple"
-          >
-            Simple
-          </button>
-          <button
-            type="button"
-            class="theme-switch__btn is-active"
-            data-set-theme="m3"
-            aria-pressed="true"
-            data-i18n="themeM3"
-          >
-            M3 Expressive
-          </button>
+          <div id="settings-popover" class="settings-popover" role="region" data-i18n-aria="settingsLabel" aria-label="Configuración" hidden>
+            <div class="settings-popover__group">
+              <label for="lang-select" class="settings-popover__label" data-i18n="langLabel">Idioma</label>
+              <div class="control-select-wrap">
+                <select id="lang-select" class="control-select" data-i18n-aria="langLabel" aria-label="Idioma">
+                  <option value="es">ES · Español</option>
+                  <option value="en">EN · English</option>
+                  <option value="pt">PT · Português</option>
+                  <option value="id">ID · Indonesia</option>
+                  <option value="ru">RU · Русский</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="settings-popover__group">
+              <span class="settings-popover__label" data-i18n="themeLabel">Modo visual</span>
+              <div class="theme-switch" role="group" data-i18n-aria="themeToggleAria" aria-label="Cambiar estilo visual">
+                <button
+                  type="button"
+                  class="theme-switch__btn is-active"
+                  data-set-theme="simple"
+                  aria-pressed="true"
+                  data-i18n="themeSimple"
+                >
+                  Simple
+                </button>
+                <button
+                  type="button"
+                  class="theme-switch__btn"
+                  data-set-theme="m3"
+                  aria-pressed="false"
+                  data-i18n="themeM3"
+                >
+                  M3 Expressive
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- Account Trigger -->
@@ -113,7 +138,7 @@
             </div>
             <img
               class="brand-lockup__icon js-theme-brand-icon"
-              src="./assets/brand/icon-m3.svg"
+              src="./assets/brand/icon-white.svg"
               alt="Unheard"
               width="156"
               height="156"

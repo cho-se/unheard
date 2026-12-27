@@ -86,7 +86,7 @@ export function fitHeroSlogan() {
 }
 
 function applyTheme(theme, animateTransition = false) {
-  const validTheme = theme === "simple" ? "simple" : "m3";
+  const validTheme = theme === "m3" ? "m3" : "simple";
   const root = document.documentElement;
 
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -123,9 +123,9 @@ function applyTheme(theme, animateTransition = false) {
 }
 
 function initThemeSwitcher() {
-  // Default theme for new visitors (no localStorage preference) is M3 Expressive
+  // Default theme for new visitors (no localStorage preference) is Simple
   const saved = localStorage.getItem(STORAGE_THEME_KEY);
-  const initialTheme = saved === "simple" ? "simple" : "m3";
+  const initialTheme = saved === "m3" ? "m3" : "simple";
   applyTheme(initialTheme, false);
 
   document.querySelectorAll("[data-set-theme]").forEach((btn) => {
@@ -211,10 +211,54 @@ function syncEcosystemLinks() {
   });
 }
 
+function initSettingsPopover() {
+  const menu = document.getElementById("settings-menu");
+  const trigger = document.getElementById("settings-trigger-btn");
+  const popover = document.getElementById("settings-popover");
+  if (!menu || !trigger || !popover) return;
+
+  let closeTimer = null;
+
+  const setOpen = (open) => {
+    clearTimeout(closeTimer);
+    trigger.setAttribute("aria-expanded", String(open));
+    if (open) {
+      popover.hidden = false;
+      requestAnimationFrame(() => popover.classList.add("is-open"));
+    } else {
+      popover.classList.remove("is-open");
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      closeTimer = setTimeout(() => {
+        popover.hidden = true;
+      }, reduced ? 0 : 180);
+    }
+  };
+
+  trigger.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = trigger.getAttribute("aria-expanded") === "true";
+    setOpen(!isOpen);
+  });
+
+  document.addEventListener("click", (e) => {
+    if (trigger.getAttribute("aria-expanded") === "true" && !menu.contains(e.target)) {
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && trigger.getAttribute("aria-expanded") === "true") {
+      setOpen(false);
+      trigger.focus();
+    }
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   syncEcosystemLinks();
   initThemeSwitcher();
   initLanguageSelector();
+  initSettingsPopover();
   initHeroSloganObserver();
   initGuideAccordions();
   initAccountSystem();
