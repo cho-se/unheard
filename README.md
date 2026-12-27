@@ -1,6 +1,12 @@
-<div align="center">
-  <img src="assets/brand/unheard-logo.png" alt="Unheard — Simple, for Everyone." width="420" />
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/brand/icon-white.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/brand/icon-black.svg">
+    <img alt="Unheard" src="./assets/brand/icon-white.svg" width="110">
+  </picture>
+</p>
 
+<div align="center">
   <h1>Unheard</h1>
   <p><strong><em>Simple, for Everyone.</em></strong></p>
 

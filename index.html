@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="simple">
+<html lang="es" data-theme="m3">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Unheard — Simple, para Todos.</title>
   <meta name="description" content="Cliente ligero de YouTube Music sin anuncios, pensado para funcionar fluido incluso en teléfonos sencillos. Sin rastreo y con código abierto para cualquiera." />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#141218" />
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
@@ -21,19 +21,18 @@
   <link rel="apple-touch-icon" href="./assets/brand/unheard-icon-mono.png" />
   <link rel="manifest" href="./site.webmanifest" />
 
-  <!-- Google Fonts (Latin + Cyrillic) -->
+  <!-- Google Fonts: Albert Sans (500-800), Noto Serif, Plus Jakarta Sans, Noto Sans (Cyrillic), JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Pre-paint saved theme to prevent visual flash -->
+  <!-- Pre-paint saved theme (defaults to M3 Expressive for new visitors) -->
   <script>
     (function () {
       try {
         var t = localStorage.getItem("unheard_theme");
-        if (t === "m3" || t === "simple") {
-          document.documentElement.setAttribute("data-theme", t);
-        }
+        var active = t === "simple" ? "simple" : "m3";
+        document.documentElement.setAttribute("data-theme", active);
       } catch (_) {}
     })();
   </script>
@@ -42,22 +41,18 @@
 </head>
 <body>
   <!-- ====================================================================
-       1. HEADER
+       1. HEADER (Compacto: "Unheard" + guitarra SVG transparente)
        ==================================================================== -->
   <header class="site-header">
     <div class="container site-header__inner">
       <a href="./" class="brand-lockup brand-lockup--header" aria-label="Unheard">
-        <span class="brand-lockup__text">
-          <span class="brand-lockup__wordmark">Unheard</span>
-          <span class="brand-lockup__rule" aria-hidden="true"></span>
-          <span class="brand-lockup__slogan" data-i18n="slogan">Simple, para Todos.</span>
-        </span>
+        <span class="brand-lockup__wordmark">Unheard</span>
         <img
           class="brand-lockup__icon js-theme-brand-icon"
-          src="./assets/brand/icon-white.svg"
+          src="./assets/brand/icon-m3.svg"
           alt=""
-          width="38"
-          height="38"
+          width="48"
+          height="48"
         />
       </a>
 
@@ -77,18 +72,18 @@
         <div class="theme-switch" role="group" data-i18n-aria="themeToggleAria" aria-label="Cambiar estilo visual">
           <button
             type="button"
-            class="theme-switch__btn is-active"
+            class="theme-switch__btn"
             data-set-theme="simple"
-            aria-pressed="true"
+            aria-pressed="false"
             data-i18n="themeSimple"
           >
             Simple
           </button>
           <button
             type="button"
-            class="theme-switch__btn"
+            class="theme-switch__btn is-active"
             data-set-theme="m3"
-            aria-pressed="false"
+            aria-pressed="true"
             data-i18n="themeM3"
           >
             M3 Expressive
@@ -109,31 +104,31 @@
          ==================================================================== -->
     <section class="hero">
       <div class="container">
-        <div class="hero__brand-showcase">
-          <div class="brand-lockup brand-lockup--hero">
+        <div class="hero__brand-showcase stagger-item" style="--stagger: 0;">
+          <div class="brand-lockup brand-lockup--hero" id="hero-brand-lockup">
             <div class="brand-lockup__text">
-              <span class="brand-lockup__wordmark">Unheard</span>
+              <span class="brand-lockup__wordmark" id="hero-wordmark">Unheard</span>
               <span class="brand-lockup__rule" aria-hidden="true"></span>
-              <span class="brand-lockup__slogan" data-i18n="slogan">Simple, para Todos.</span>
+              <span class="brand-lockup__slogan" id="hero-slogan" data-i18n="slogan">Simple, para Todos.</span>
             </div>
             <img
               class="brand-lockup__icon js-theme-brand-icon"
-              src="./assets/brand/icon-white.svg"
+              src="./assets/brand/icon-m3.svg"
               alt="Unheard"
-              width="132"
-              height="132"
+              width="156"
+              height="156"
             />
           </div>
         </div>
 
         <div class="hero__content">
-          <span class="mono-tag" data-i18n="heroTag">ANDROID · LIGERO · SIN ANUNCIOS</span>
-          <h1 class="hero__title" data-i18n="heroTitle">Tu música, sin ruido ni peso extra.</h1>
-          <p class="hero__lead" data-i18n="heroLead">
+          <span class="mono-tag stagger-item" style="--stagger: 1;" data-i18n="heroTag">ANDROID · LIGERO · SIN ANUNCIOS</span>
+          <h1 class="hero__title stagger-item" style="--stagger: 2;" data-i18n="heroTitle">Tu música, sin ruido ni peso extra.</h1>
+          <p class="hero__lead stagger-item" style="--stagger: 3;" data-i18n="heroLead">
             Unheard es un reproductor ligero de YouTube Music sin anuncios, diseñado para sentirse rápido incluso en teléfonos sencillos. No rastrea lo que escuchas y cualquier persona puede revisar cómo está hecha la app línea por línea.
           </p>
 
-          <div class="hero__actions">
+          <div class="hero__actions stagger-item" style="--stagger: 4;">
             <a
               href="https://github.com/cho-se/unheard/releases/latest"
               data-link="apk"
@@ -151,7 +146,7 @@
             </a>
           </div>
 
-          <ul class="hero__pillars">
+          <ul class="hero__pillars stagger-item" style="--stagger: 5;">
             <li class="hero__pillar" data-i18n="heroPillLight">Funciona fluido en teléfonos modestos</li>
             <li class="hero__pillar" data-i18n="heroPillPrivacy">Sin rastreadores ni cuentas forzadas</li>
             <li class="hero__pillar" data-i18n="heroPillTransparent">Código público: cualquiera puede revisarlo</li>
@@ -165,7 +160,7 @@
          ==================================================================== -->
     <section id="ecosystem" class="section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head stagger-item" style="--stagger: 6;">
           <span class="mono-tag" data-i18n="ecoSectionTag">01 / ECOSISTEMA</span>
           <h2 class="section-head__title" data-i18n="ecoSectionTitle">Tres herramientas, una misma filosofía.</h2>
           <p class="section-head__sub" data-i18n="ecoSectionSub">
@@ -178,7 +173,8 @@
           <a
             href="https://github.com/cho-se/unheard/releases/latest"
             data-link="apk"
-            class="eco-card"
+            class="eco-card stagger-item"
+            style="--stagger: 7;"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -198,7 +194,8 @@
           <a
             href="https://cho-se.github.io/unheard-lyrics/"
             data-link="lyrics"
-            class="eco-card"
+            class="eco-card stagger-item"
+            style="--stagger: 8;"
           >
             <div>
               <div class="eco-card__top">
@@ -216,7 +213,8 @@
           <a
             href="https://cho-se.github.io/unwritten/"
             data-link="unwritten"
-            class="eco-card"
+            class="eco-card stagger-item"
+            style="--stagger: 9;"
           >
             <div>
               <div class="eco-card__top">
@@ -258,19 +256,23 @@
             >
               <span class="guide-trigger__left">
                 <span class="guide-item__num" data-i18n="guide1Num">PASO 01</span>
-                <span class="guide-item__title" data-i18n="guide1Title">Cómo instalar el APK de forma segura en Android</span>
+                <h3 class="guide-item__title" data-i18n="guide1Title">Cómo instalar el APK de forma segura en Android</h3>
               </span>
               <span class="guide-item__chevron" aria-hidden="true">+</span>
             </button>
             <div id="guide-panel-1" class="guide-panel" role="region" aria-labelledby="guide-trigger-1">
-              <p class="guide-panel__intro" data-i18n="guide1Intro">
-                Unheard se distribuye directamente desde su página oficial en GitHub para evitar intermediarios o tiendas con publicidad.
-              </p>
-              <ol class="guide-steps">
-                <li data-i18n="guide1Step1">Toca «Descargar APK para Android» arriba y baja el archivo `.apk` de la versión más reciente.</li>
-                <li data-i18n="guide1Step2">Al abrir el archivo descargado, Android te pedirá permiso por única vez para instalar desde tu navegador. Actívalo con tranquilidad y puedes desactivarlo justo después.</li>
-                <li data-i18n="guide1Step3">Abre Unheard y empieza a escuchar al instante: no hace falta iniciar sesión para buscar y reproducir música.</li>
-              </ol>
+              <div class="guide-panel__inner">
+                <div class="guide-panel__body">
+                  <p class="guide-panel__intro" data-i18n="guide1Intro">
+                    Unheard se distribuye directamente desde su página oficial en GitHub para evitar intermediarios o tiendas con publicidad.
+                  </p>
+                  <ol class="guide-steps">
+                    <li data-i18n="guide1Step1">Toca «Descargar APK para Android» arriba y baja el archivo `.apk` de la versión más reciente.</li>
+                    <li data-i18n="guide1Step2">Al abrir el archivo descargado, Android te pedirá permiso por única vez para instalar desde tu navegador. Actívalo con tranquilidad y puedes desactivarlo justo después.</li>
+                    <li data-i18n="guide1Step3">Abre Unheard y empieza a escuchar al instante: no hace falta iniciar sesión para buscar y reproducir música.</li>
+                  </ol>
+                </div>
+              </div>
             </div>
           </article>
 
@@ -285,19 +287,23 @@
             >
               <span class="guide-trigger__left">
                 <span class="guide-item__num" data-i18n="guide2Num">PASO 02</span>
-                <span class="guide-item__title" data-i18n="guide2Title">Conectar YouTube Music o traer tus playlists de Spotify</span>
+                <h3 class="guide-item__title" data-i18n="guide2Title">Conectar YouTube Music o traer tus playlists de Spotify</h3>
               </span>
               <span class="guide-item__chevron" aria-hidden="true">+</span>
             </button>
-            <div id="guide-panel-2" class="guide-panel" role="region" aria-labelledby="guide-trigger-2" hidden>
-              <p class="guide-panel__intro" data-i18n="guide2Intro">
-                Si quieres conservar tu biblioteca personal o migrar tus listas favoritas, puedes conectarlas en segundos.
-              </p>
-              <ol class="guide-steps">
-                <li data-i18n="guide2Step1">Para YouTube Music: entra a Ajustes → Cuenta en la app e inicia sesión. Tu sesión se guarda únicamente dentro de tu teléfono; nunca pasa por servidores nuestros.</li>
-                <li data-i18n="guide2Step2">Para playlists de Spotify: copia el enlace público de tu playlist o usa la opción de importación dentro de la app para emparejar cada canción automáticamente.</li>
-                <li data-i18n="guide2Step3">Si algún día cierras sesión o borras la app, tus credenciales desaparecen por completo de tu dispositivo.</li>
-              </ol>
+            <div id="guide-panel-2" class="guide-panel" role="region" aria-labelledby="guide-trigger-2" inert>
+              <div class="guide-panel__inner">
+                <div class="guide-panel__body">
+                  <p class="guide-panel__intro" data-i18n="guide2Intro">
+                    Si quieres conservar tu biblioteca personal o migrar tus listas favoritas, puedes conectarlas en segundos.
+                  </p>
+                  <ol class="guide-steps">
+                    <li data-i18n="guide2Step1">Para YouTube Music: entra a Ajustes → Cuenta en la app e inicia sesión. Tu sesión se guarda únicamente dentro de tu teléfono; nunca pasa por servidores nuestros.</li>
+                    <li data-i18n="guide2Step2">Para playlists de Spotify: copia el enlace público de tu playlist o usa la opción de importación dentro de la app para emparejar cada canción automáticamente.</li>
+                    <li data-i18n="guide2Step3">Si algún día cierras sesión o borras la app, tus credenciales desaparecen por completo de tu dispositivo.</li>
+                  </ol>
+                </div>
+              </div>
             </div>
           </article>
 
@@ -312,19 +318,23 @@
             >
               <span class="guide-trigger__left">
                 <span class="guide-item__num" data-i18n="guide3Num">PASO 03</span>
-                <span class="guide-item__title" data-i18n="guide3Title">Activar funciones opcionales de IA (Google AI Studio u OpenRouter)</span>
+                <h3 class="guide-item__title" data-i18n="guide3Title">Activar funciones opcionales de IA (Google AI Studio u OpenRouter)</h3>
               </span>
               <span class="guide-item__chevron" aria-hidden="true">+</span>
             </button>
-            <div id="guide-panel-3" class="guide-panel" role="region" aria-labelledby="guide-trigger-3" hidden>
-              <p class="guide-panel__intro" data-i18n="guide3Intro">
-                Las funciones inteligentes (como traducción contextual o ayuda con letras) son 100 % opcionales y usan tu propia llave gratuita.
-              </p>
-              <ol class="guide-steps">
-                <li data-i18n="guide3Step1">Opción recomendada — Google AI Studio: entra a aistudio.google.com, inicia sesión con Google, pulsa «Get API key» → «Create API key» y copia la clave gratuita.</li>
-                <li data-i18n="guide3Step2">Alternativa — OpenRouter: crea una cuenta en openrouter.ai, ve a la sección «Keys», genera una clave nueva y elige cualquiera de sus modelos gratuitos.</li>
-                <li data-i18n="guide3Step3">Pega tu clave en Ajustes → Inteligencia Artificial dentro de Unheard (o en Unwritten). Esa clave también se queda guardada solo en tu dispositivo.</li>
-              </ol>
+            <div id="guide-panel-3" class="guide-panel" role="region" aria-labelledby="guide-trigger-3" inert>
+              <div class="guide-panel__inner">
+                <div class="guide-panel__body">
+                  <p class="guide-panel__intro" data-i18n="guide3Intro">
+                    Las funciones inteligentes (como traducción contextual o ayuda con letras) son 100 % opcionales y usan tu propia llave gratuita.
+                  </p>
+                  <ol class="guide-steps">
+                    <li data-i18n="guide3Step1">Opción recomendada — Google AI Studio: entra a aistudio.google.com, inicia sesión con Google, pulsa «Get API key» → «Create API key» y copia la clave gratuita.</li>
+                    <li data-i18n="guide3Step2">Alternativa — OpenRouter: crea una cuenta en openrouter.ai, ve a la sección «Keys», genera una clave nueva y elige cualquiera de sus modelos gratuitos.</li>
+                    <li data-i18n="guide3Step3">Pega tu clave en Ajustes → Inteligencia Artificial dentro de Unheard (o en Unwritten). Esa clave también se queda guardada solo en tu dispositivo.</li>
+                  </ol>
+                </div>
+              </div>
             </div>
           </article>
         </div>

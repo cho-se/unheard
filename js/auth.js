@@ -14,6 +14,7 @@ let selectedPreset = "star-guitar";
 let pendingCustomWebpBlob = null;
 let pendingCustomPreviewUrl = null;
 let lastFocusedBeforeModal = null;
+let modalCloseTimer = null;
 
 /**
  * Compresses any browser-readable image into a square 128x128 .webp Blob (< 50 KB) using <canvas>.
@@ -250,6 +251,7 @@ export function openAccountModal() {
   const backdrop = document.getElementById("account-modal-backdrop");
   if (!backdrop) return;
 
+  clearTimeout(modalCloseTimer);
   lastFocusedBeforeModal = document.activeElement;
   backdrop.hidden = false;
   document.body.classList.add("modal-open");
@@ -262,6 +264,10 @@ export function openAccountModal() {
     switchAuthTab("register");
   }
 
+  requestAnimationFrame(() => {
+    backdrop.classList.add("is-visible");
+  });
+
   const closeBtn = document.getElementById("modal-close-btn");
   closeBtn?.focus();
 }
@@ -270,8 +276,18 @@ export function closeAccountModal() {
   const backdrop = document.getElementById("account-modal-backdrop");
   if (!backdrop || backdrop.hidden) return;
 
-  backdrop.hidden = true;
+  backdrop.classList.remove("is-visible");
   document.body.classList.remove("modal-open");
+
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isSimple = document.documentElement.getAttribute("data-theme") === "simple";
+  const delay = prefersReduced ? 0 : isSimple ? 150 : 280;
+
+  clearTimeout(modalCloseTimer);
+  modalCloseTimer = setTimeout(() => {
+    backdrop.hidden = true;
+  }, delay);
+
   if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
     lastFocusedBeforeModal.focus();
   }

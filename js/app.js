@@ -1,5 +1,5 @@
 import { STORAGE_THEME_KEY, ECOSYSTEM_LINKS } from "./config.js";
-import { detectInitialLanguage, applyTranslations } from "./i18n.js";
+import { detectInitialLanguage, applyTranslations, onLanguageChange } from "./i18n.js";
 import { initAccountSystem } from "./auth.js";
 
 const THEME_ICONS = {
@@ -12,9 +12,93 @@ const THEME_COLORS = {
   m3: "#141218",
 };
 
-function applyTheme(theme) {
-  const validTheme = theme === "m3" ? "m3" : "simple";
-  document.documentElement.setAttribute("data-theme", validTheme);
+let themeSwitchTimer = null;
+
+/**
+ * Dynamically fits the Hero slogan ("Simple, para Todos.", etc.) so its rendered ink
+ * spans the exact visual width of the "Unheard" wordmark and horizontal rule across
+ * all 5 languages (ES, EN, PT, ID, RU), both themes (M3 / Simple), and all viewports.
+ */
+export function fitHeroSlogan() {
+  const wordmark = document.getElementById("hero-wordmark");
+  const slogan = document.getElementById("hero-slogan");
+  const rule = document.querySelector("#hero-brand-lockup .brand-lockup__rule");
+  if (!wordmark || !slogan) return;
+
+  const targetWidth = wordmark.getBoundingClientRect().width;
+  if (targetWidth <= 0) return;
+
+  if (rule) {
+    rule.style.width = `${targetWidth.toFixed(2)}px`;
+  }
+
+  const wordmarkFontSize = parseFloat(getComputedStyle(wordmark).fontSize) || 56;
+  const text = (slogan.textContent || "").trim();
+  const charCount = Array.from(text).length;
+  const gaps = Math.max(1, charCount - 1);
+
+  // Reset overrides to measure natural width at base proportional size
+  let fontSize = Math.max(10.5, wordmarkFontSize * 0.285);
+  slogan.style.letterSpacing = "0px";
+  slogan.style.marginRight = "0px";
+  slogan.style.fontSize = `${fontSize.toFixed(2)}px`;
+
+  let naturalWidth = slogan.getBoundingClientRect().width;
+  if (naturalWidth <= 0) return;
+
+  // 1. If natural width is wider than (or too tight against) "Unheard", scale font-size down cleanly
+  if (naturalWidth > targetWidth * 0.975) {
+    fontSize = Math.max(9.5, fontSize * ((targetWidth * 0.965) / naturalWidth));
+    slogan.style.fontSize = `${fontSize.toFixed(2)}px`;
+    naturalWidth = slogan.getBoundingClientRect().width;
+  } else {
+    // 2. If natural width is much narrower, nudge font-size up moderately before adding letter-spacing
+    const maxComfortableTracking = fontSize * 0.115;
+    const maxTrackingGain = maxComfortableTracking * gaps;
+    if (naturalWidth + maxTrackingGain < targetWidth) {
+      const desiredNatural = targetWidth / (1 + 0.095 * (gaps / Math.max(1, charCount)) * (charCount / 14));
+      const bumpedSize = Math.min(
+        wordmarkFontSize * 0.355,
+        fontSize * (Math.min(targetWidth * 0.92, desiredNatural) / naturalWidth)
+      );
+      if (bumpedSize > fontSize) {
+        fontSize = bumpedSize;
+        slogan.style.fontSize = `${fontSize.toFixed(2)}px`;
+        naturalWidth = slogan.getBoundingClientRect().width;
+      }
+    }
+  }
+
+  // 3. Distribute remaining difference across character gaps, then refine once for kerning shifts
+  const delta = targetWidth - naturalWidth;
+  if (Math.abs(delta) > 0.2 && gaps > 0) {
+    let tracking = delta / gaps;
+    slogan.style.letterSpacing = `${tracking.toFixed(3)}px`;
+
+    const inkWidth = slogan.getBoundingClientRect().width - tracking;
+    const residual = targetWidth - inkWidth;
+    if (Math.abs(residual) > 0.2) {
+      tracking += residual / gaps;
+      slogan.style.letterSpacing = `${tracking.toFixed(3)}px`;
+    }
+    slogan.style.marginRight = `${(-tracking).toFixed(3)}px`;
+  }
+}
+
+function applyTheme(theme, animateTransition = false) {
+  const validTheme = theme === "simple" ? "simple" : "m3";
+  const root = document.documentElement;
+
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (animateTransition && !prefersReduced) {
+    root.classList.add("is-theme-switching");
+    clearTimeout(themeSwitchTimer);
+    themeSwitchTimer = setTimeout(() => {
+      root.classList.remove("is-theme-switching");
+    }, 340);
+  }
+
+  root.setAttribute("data-theme", validTheme);
   localStorage.setItem(STORAGE_THEME_KEY, validTheme);
 
   const iconSrc = THEME_ICONS[validTheme];
@@ -32,17 +116,24 @@ function applyTheme(theme) {
     btn.classList.toggle("is-active", active);
     btn.setAttribute("aria-pressed", String(active));
   });
+
+  requestAnimationFrame(() => {
+    fitHeroSlogan();
+  });
 }
 
 function initThemeSwitcher() {
-  const saved = localStorage.getItem(STORAGE_THEME_KEY) || "simple";
-  applyTheme(saved);
+  // Default theme for new visitors (no localStorage preference) is M3 Expressive
+  const saved = localStorage.getItem(STORAGE_THEME_KEY);
+  const initialTheme = saved === "simple" ? "simple" : "m3";
+  applyTheme(initialTheme, false);
 
   document.querySelectorAll("[data-set-theme]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const targetTheme = btn.getAttribute("data-set-theme");
-      if (targetTheme) {
-        applyTheme(targetTheme);
+      const currentTheme = document.documentElement.getAttribute("data-theme");
+      if (targetTheme && targetTheme !== currentTheme) {
+        applyTheme(targetTheme, true);
       }
     });
   });
@@ -52,24 +143,54 @@ function initLanguageSelector() {
   const initialLang = detectInitialLanguage();
   applyTranslations(initialLang);
 
+  onLanguageChange(() => {
+    requestAnimationFrame(fitHeroSlogan);
+  });
+
   const select = document.getElementById("lang-select");
   select?.addEventListener("change", (e) => {
     applyTranslations(e.target.value);
   });
 }
 
+function initHeroSloganObserver() {
+  fitHeroSlogan();
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      fitHeroSlogan();
+    });
+  }
+
+  const wordmark = document.getElementById("hero-wordmark");
+  if (wordmark && typeof ResizeObserver !== "undefined") {
+    const ro = new ResizeObserver(() => {
+      fitHeroSlogan();
+    });
+    ro.observe(wordmark);
+  } else {
+    window.addEventListener("resize", fitHeroSlogan, { passive: true });
+  }
+}
+
 function initGuideAccordions() {
   const triggers = document.querySelectorAll(".guide-accordion-trigger");
   triggers.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const expanded = btn.getAttribute("aria-expanded") === "true";
+      const isCurrentlyOpen = btn.getAttribute("aria-expanded") === "true";
+      const nextOpen = !isCurrentlyOpen;
       const panelId = btn.getAttribute("aria-controls");
       const panel = panelId ? document.getElementById(panelId) : null;
 
-      btn.setAttribute("aria-expanded", String(!expanded));
-      btn.closest(".guide-item")?.classList.toggle("is-open", !expanded);
+      btn.setAttribute("aria-expanded", String(nextOpen));
+      btn.closest(".guide-item")?.classList.toggle("is-open", nextOpen);
+
       if (panel) {
-        panel.hidden = expanded;
+        if (nextOpen) {
+          panel.removeAttribute("inert");
+        } else {
+          panel.setAttribute("inert", "");
+        }
       }
     });
   });
@@ -94,6 +215,7 @@ document.addEventListener("DOMContentLoaded", () => {
   syncEcosystemLinks();
   initThemeSwitcher();
   initLanguageSelector();
+  initHeroSloganObserver();
   initGuideAccordions();
   initAccountSystem();
 });
