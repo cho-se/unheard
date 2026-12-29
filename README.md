@@ -30,5 +30,5 @@
 ### Ecosistema
 
 - **[Unheard](https://cho-se.github.io/unheard/)** — Página oficial, guía rápida y gestión de llave única `UNH-XXXX-XXXX`.
-- **[Unheard Lyrics](https://cho-se.github.io/unheard-lyrics/)** *(Próximamente)* — Catálogo comunitario abierto de letras sincronizadas.
+- **[Unheard Lyrics](https://cho-se.github.io/unheard-lyrics/)** — Catálogo comunitario abierto de letras sincronizadas.
 - **[Unwritten](https://cho-se.github.io/unwritten/)** — Estudio web ligero que escucha el audio real de una canción para transcribir y sincronizar letras `.lrc`.

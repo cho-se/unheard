@@ -1,6 +1,6 @@
-import { STORAGE_THEME_KEY, ECOSYSTEM_LINKS } from "./config.js?v=20261227c";
-import { detectInitialLanguage, applyTranslations, onLanguageChange } from "./i18n.js?v=20261227c";
-import { initAccountSystem } from "./auth.js?v=20261227c";
+import { STORAGE_THEME_KEY, ECOSYSTEM_LINKS } from "./config.js?v=20261228d";
+import { detectInitialLanguage, applyTranslations, onLanguageChange } from "./i18n.js?v=20261228d";
+import { initAccountSystem } from "./auth.js?v=20261228d";
 
 const THEME_ICONS = {
   simple: "./assets/brand/icon-white.svg",

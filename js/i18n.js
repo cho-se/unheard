@@ -1,4 +1,4 @@
-import { STORAGE_LANG_KEY } from "./config.js?v=20261227c";
+import { STORAGE_LANG_KEY } from "./config.js?v=20261228d";
 
 export const SUPPORTED_LANGS = ["es", "en", "pt", "id", "ru"];
 
@@ -32,9 +32,9 @@ export const TRANSLATIONS = {
     ecoAppDesc: "Reproductor diario de YouTube Music sin anuncios, con modo ahorro de recursos, reproducción en segundo plano y letras sincronizadas.",
     ecoAppLink: "Ir a descargas APK",
 
-    ecoLyricsBadge: "PRÓXIMAMENTE",
+    ecoLyricsBadge: "CATÁLOGO WEB",
     ecoLyricsDesc: "Catálogo comunitario de letras sincronizadas compartidas por oyentes reales, conectadas directamente con tu cuenta Unheard.",
-    ecoLyricsLink: "Visitar avance",
+    ecoLyricsLink: "Abrir Unheard Lyrics",
 
     ecoUnwrittenBadge: "ESTUDIO WEB",
     ecoUnwrittenDesc: "Estudio ligero en tu navegador que escucha el audio real de una canción para transcribir y sincronizar su letra cuando nadie más la escribió.",
@@ -148,9 +148,9 @@ export const TRANSLATIONS = {
     ecoAppDesc: "Everyday ad-free YouTube Music player with low-resource mode, background playback, and synchronized lyrics.",
     ecoAppLink: "Go to APK releases",
 
-    ecoLyricsBadge: "COMING SOON",
+    ecoLyricsBadge: "WEB CATALOG",
     ecoLyricsDesc: "Community catalog of synchronized lyrics shared by real listeners, linked straight to your Unheard account.",
-    ecoLyricsLink: "View preview",
+    ecoLyricsLink: "Open Unheard Lyrics",
 
     ecoUnwrittenBadge: "WEB STUDIO",
     ecoUnwrittenDesc: "Lightweight browser studio that listens directly to a song's audio to transcribe and sync lyrics when nobody else has written them.",
@@ -264,9 +264,9 @@ export const TRANSLATIONS = {
     ecoAppDesc: "Reprodutor diário do YouTube Music sem anúncios, com economia de recursos, reprodução em segundo plano e letras sincronizadas.",
     ecoAppLink: "Ir para downloads do APK",
 
-    ecoLyricsBadge: "EM BREVE",
+    ecoLyricsBadge: "CATÁLOGO WEB",
     ecoLyricsDesc: "Catálogo comunitário de letras sincronizadas enviadas por ouvintes reais, conectado direto à sua conta Unheard.",
-    ecoLyricsLink: "Ver prévia",
+    ecoLyricsLink: "Abrir Unheard Lyrics",
 
     ecoUnwrittenBadge: "ESTÚDIO WEB",
     ecoUnwrittenDesc: "Estúdio leve no navegador que escuta o áudio real da música para transcrever e sincronizar a letra quando ninguém mais escreveu.",
@@ -380,9 +380,9 @@ export const TRANSLATIONS = {
     ecoAppDesc: "Pemutar harian YouTube Music tanpa iklan dengan mode hemat daya, putar di latar belakang, dan lirik tersinkronisasi.",
     ecoAppLink: "Lihat rilis APK",
 
-    ecoLyricsBadge: "SEGERA HADIR",
+    ecoLyricsBadge: "KATALOG WEB",
     ecoLyricsDesc: "Katalog lirik tersinkronisasi dari komunitas pendengar, terhubung langsung dengan akun Unheard milikmu.",
-    ecoLyricsLink: "Lihat halaman awal",
+    ecoLyricsLink: "Buka Unheard Lyrics",
 
     ecoUnwrittenBadge: "STUDIO WEB",
     ecoUnwrittenDesc: "Studio ringan di browser yang mendengarkan audio asli lagu untuk menyalin dan menyinkronkan lirik yang belum pernah ditulis orang lain.",
@@ -496,9 +496,9 @@ export const TRANSLATIONS = {
     ecoAppDesc: "Ежедневный плеер YouTube Music без рекламы с бережным расходом батареи, фоновым воспроизведением и синхронными текстами.",
     ecoAppLink: "Перейти к загрузке APK",
 
-    ecoLyricsBadge: "СКОРО",
+    ecoLyricsBadge: "ВЕБ-КАТАЛОГ",
     ecoLyricsDesc: "Общий каталог синхронизированных текстов песен от слушателей, напрямую связанный с вашим профилем Unheard.",
-    ecoLyricsLink: "Открыть страницу",
+    ecoLyricsLink: "Открыть Unheard Lyrics",
 
     ecoUnwrittenBadge: "ВЕБ-СТУДИЯ",
     ecoUnwrittenDesc: "Лёгкая студия в браузере, которая слушает живое аудио песни и создаёт синхронный текст там, где его ещё никто не написал.",
