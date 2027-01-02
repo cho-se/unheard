@@ -25,10 +25,17 @@
 
 ## ¿Qué es Unheard?
 
-**Unheard** es un cliente ligero de YouTube Music sin anuncios pensado para funcionar rápido incluso en teléfonos sencillos. Sin rastreadores ocultos, sin cuentas obligatorias y con código público para que cualquiera pueda revisar cómo funciona.
+**Unheard** es un cliente ligero de YouTube Music para Android, sin anuncios, pensado para funcionar rápido incluso en teléfonos sencillos. No pide cuenta y su código es público, para que cualquiera pueda revisar cómo funciona.
+
+- **Tu música completa**: canciones, álbumes, artistas y listas propias, también con la pantalla apagada.
+- **Letras palabra por palabra**, con las que sube la comunidad en Unheard Lyrics.
+- **Tres estilos** (Simple, Expresivo y Liquid Glass) y temas que puedes crear, importar o compartir.
+- **IA opcional** para traducir letras y crear temas, con tu propia llave de Google AI Studio o tu cuenta de OpenRouter.
+
+Necesita Android 8 o superior. El APK pesa unos 21 MB. El código de la app está en [unheard-android](https://github.com/cho-se/unheard-android).
 
 ### Ecosistema
 
-- **[Unheard](https://cho-se.github.io/unheard/)** — Página oficial, guía rápida y gestión de llave única `UNH-XXXX-XXXX`.
+- **[Unheard](https://cho-se.github.io/unheard/)** — Página oficial: qué hace la app, cómo instalarla y tu cuenta opcional `UNH-XXXX-XXXX`.
 - **[Unheard Lyrics](https://cho-se.github.io/unheard-lyrics/)** — Catálogo comunitario abierto de letras sincronizadas.
 - **[Unwritten](https://cho-se.github.io/unwritten/)** — Estudio web ligero que escucha el audio real de una canción para transcribir y sincronizar letras `.lrc`.

@@ -1,7 +1,6 @@
 export const API_BASE_URL = "https://unheard-api.chose-idgf.workers.dev";
 
 export const STORAGE_TOKEN_KEY = "unheard_token";
-export const STORAGE_THEME_KEY = "unheard_theme_v2";
 export const STORAGE_LANG_KEY = "unheard_lang";
 
 export const ECOSYSTEM_LINKS = Object.freeze({
