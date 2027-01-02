@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <!-- The address holds a one-time login code, so it must not reach any other site. -->
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'" />
+  <title>Unheard</title>
+  <style>
+    body { margin: 0; min-height: 100dvh; display: grid; place-content: center; justify-items: start; gap: 1.2rem; padding: 2rem; box-sizing: border-box; background: #000; color: #fff; font: 500 1.15rem/1.5 system-ui, sans-serif; }
+    h1 { margin: 0; font-size: 2.4rem; line-height: 1.05; letter-spacing: -0.03em; }
+    p { margin: 0; max-width: 26rem; color: #c9c9c9; }
+    a { display: inline-block; padding: 0.9rem 1.5rem; border: 3px solid #fff; background: #fff; color: #000; font-weight: 700; text-decoration: none; box-shadow: 7px 7px 0 #6a6a6a; }
+    a[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <img src="../assets/brand/icon-white.svg" alt="" width="96" height="96" />
+  <h1 id="title"></h1>
+  <p id="text"></p>
+  <a id="open" hidden></a>
+  <script>
+    // Last step of connecting OpenRouter in the Unheard app: it passes the login code on to the app.
+    // The code is useless without the secret that only the app has, and nothing is stored or sent from here.
+    const words = {
+      es: ["Vuelve a Unheard", "OpenRouter ya dio permiso. Toca el botón para terminar en la app.", "Abrir Unheard", "No se conectó", "OpenRouter no dio permiso. Vuelve a la app e inténtalo otra vez."],
+      en: ["Go back to Unheard", "OpenRouter gave its permission. Tap the button to finish in the app.", "Open Unheard", "Not connected", "OpenRouter did not give permission. Go back to the app and try again."],
+      pt: ["Volte ao Unheard", "O OpenRouter já deu permissão. Toque no botão para terminar no app.", "Abrir Unheard", "Não conectado", "O OpenRouter não deu permissão. Volte ao app e tente de novo."],
+      id: ["Kembali ke Unheard", "OpenRouter sudah memberi izin. Ketuk tombol untuk menyelesaikan di aplikasi.", "Buka Unheard", "Tidak terhubung", "OpenRouter tidak memberi izin. Kembali ke aplikasi dan coba lagi."],
+      ru: ["Вернитесь в Unheard", "OpenRouter дал разрешение. Нажмите кнопку, чтобы закончить в приложении.", "Открыть Unheard", "Не подключено", "OpenRouter не дал разрешение. Вернитесь в приложение и попробуйте снова."],
+    };
+    const lang = navigator.language.slice(0, 2);
+    const w = words[lang] || words.en;
+    document.documentElement.lang = words[lang] ? lang : "en";
+    const query = new URLSearchParams(location.search);
+    const code = query.get("code");
+    const state = query.get("state");
+    const title = document.getElementById("title");
+    const text = document.getElementById("text");
+    if (code && state) {
+      const pass = new URLSearchParams({ code, state });
+      const link = document.getElementById("open");
+      // Naming the package keeps any other app from answering the link.
+      link.href = `intent://openrouter?${pass}#Intent;scheme=unheard;package=com.chose.unheard;end`;
+      link.textContent = w[2];
+      link.hidden = false;
+      title.textContent = w[0];
+      text.textContent = w[1];
+      history.replaceState(null, "", location.pathname);
+      location.href = link.href;
+    } else {
+      title.textContent = w[3];
+      text.textContent = w[4];
+    }
+  </script>
+</body>
+</html>
